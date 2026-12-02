@@ -5,6 +5,10 @@ import 'package:wallet_unsaac/firebase_options.dart';
 abstract final class FirebaseBootstrap {
   static Future<BackendStatus> initialize() async {
     try {
+      // La plantilla del repositorio no tiene credenciales: modo local.
+      if (DefaultFirebaseOptions.currentPlatform.apiKey == 'REEMPLAZAR') {
+        return const BackendStatus.failed('Firebase sin configurar');
+      }
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
       );

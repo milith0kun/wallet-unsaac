@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wallet_unsaac/features/auth/presentation/widgets/account_menu.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
 import 'package:wallet_unsaac/core/theme/theme_cubit.dart';
 import 'package:wallet_unsaac/core/theme/theme_state.dart';
@@ -71,6 +72,7 @@ class WalletHomePage extends StatelessWidget {
               );
             },
           ),
+          const AccountMenu(),
           const SizedBox(width: 8),
         ],
       ),

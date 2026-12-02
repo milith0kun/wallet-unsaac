@@ -1,13 +1,15 @@
-# Wallet UNSAAC - Sesión 2: flujo BLoC y pruebas unitarias
+# Wallet UNSAAC - Sesión 3: autenticación con Firebase y AuthBloc
 
-Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
+Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II. Avance de D2.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 30 pruebas aprobadas
+- flutter test: 60 pruebas aprobadas (sin conexión a Firebase)
+- Prueba manual contra Firebase: registro, sesión persistente, nombre, cierre,
+  contraseña incorrecta y recuperación de contraseña
 
 ## Puesta en marcha
-Requiere Flutter 3.44 o superior.
+Probado con Flutter 3.41.4.
 
     flutter pub get
     flutter analyze
@@ -17,52 +19,54 @@ Requiere Flutter 3.44 o superior.
 ## Configuración de Firebase
 1. Crear un proyecto en Firebase Console.
 2. Registrar la app Android con el id pe.edu.unsaac.wallet_unsaac.
-3. Ejecutar flutterfire configure para generar lib/firebase_options.dart.
+3. En Authentication > Sign-in method, habilitar Email/Password.
+4. Ejecutar flutterfire configure para generar lib/firebase_options.dart.
 
-google-services.json y las claves de firma están en .gitignore y no se versionan.
+google-services.json y las claves de firma no se versionan.
 
-## Estructura y regla de dependencia
-    lib/core/                       tema, configuración, utilidades
-    lib/features/wallet/domain/     entidades y contrato del repositorio
-    lib/features/wallet/data/       repositorio en memoria
-    lib/features/wallet/presentation/  blocs, cubits, páginas y widgets
+## Modo local
+Sin configuración de Firebase la app usa un repositorio en memoria.
+Cuenta de demostración: estudiante@unsaac.edu.pe / wallet123.
+No es autenticación real y no guarda nada en disco.
 
-presentation y data dependen de domain; domain no depende de ellas.
+## Errores y mensajes
+| Código de Firebase | Mensaje |
+|---|---|
+| user-not-found, wrong-password, invalid-credential, user-disabled | Correo o contraseña incorrectos. |
+| email-already-in-use | Ese correo ya está registrado. |
+| weak-password | La contraseña es demasiado débil. |
+| invalid-email | El correo no es válido. |
+| operation-not-allowed | El acceso con correo no está habilitado. |
+| network-request-failed | Sin conexión. Revisa tu red. |
+| too-many-requests | Demasiados intentos. Espera. |
+| otros | Ocurrió un error inesperado. |
 
-## Flujo BLoC
-Eventos: MovementsStarted, MovementAdded, MovementUpdated, MovementRemoved,
-MovementsCleared, MovementsFilterChanged.
-
-Estados: MovementsInitial, MovementsLoading, MovementsReady (summary, isSaving,
-filter), MovementsFailure (message, previous).
-
-Decisiones:
-- El saldo se calcula en el dominio (WalletSummary), no en la pantalla.
-- Si falla un alta, edición o baja, MovementsFailure conserva los datos
-  anteriores: la lista sigue visible y se muestra un SnackBar con Reintentar.
-  La vista de error completa solo aparece si falla la carga inicial.
-- El filtro es estado de presentación y se conserva al modificar la lista.
+## Estructura
+    lib/core/                  tema, configuración, utilidades
+    lib/features/auth/         domain, data, presentation
+    lib/features/wallet/       domain, data, presentation
 
 ## Retos
-1. Edición de movimientos (título y monto).
-2. Indicador "Guardando..." al registrar.
-3. Error visible y reintento.
-4. Filtro por tipo con BlocSelector.
+1. Recuperación de contraseña con mensaje genérico.
+2. Nombre para mostrar. Un nombre vacío no se guarda y se avisa.
+3. Distinción entre cierre voluntario y sesión expirada. El token no se guarda
+   en la app: lo administra el SDK de Firebase.
 
 ## Pruebas
 | Archivo | Cubre |
 |---|---|
-| test/movements_bloc_test.dart | estado inicial, carga, alta, baja, limpieza, edición, errores, filtro |
-| test/features/wallet/presentation/pages/ | saldo privado y SnackBar de error |
-| test/features/wallet/presentation/cubits/ | privacidad |
-| test/core/theme/ | tema y preferencias |
-| test/movements_state_test.dart | igualdad de entidades y estados |
+| test/auth_bloc_test.dart | sesión, acceso, registro, cierre y retos |
+| test/auth_widget_test.dart | formularios e integración |
+| test/auth_validators_test.dart | validaciones |
+| test/auth_error_mapper_test.dart | traducción de errores |
+| test/movements_bloc_test.dart y otras | billetera (sesiones anteriores) |
 
-## Errores frecuentes
-- ProviderNotFoundException: la prueba debe construir WalletApp.
-- Firebase no configurado: la app funciona igual en modo local.
-
-## Fuentes
-- https://bloclibrary.dev/
-- https://docs.flutter.dev/testing/overview
-- https://firebase.google.com/docs/flutter/setup
+## Lista de D2 parcial
+- [x] Registro, acceso y cierre
+- [x] Sesión persistente
+- [x] AuthGate decide la pantalla
+- [x] Mensajes comprensibles
+- [x] Pruebas del bloc y de widget
+- [x] analyze y test en verde
+- [x] README sin credenciales
+- [ ] Rutas protegidas y pruebas de navegación (Sesión 4)
