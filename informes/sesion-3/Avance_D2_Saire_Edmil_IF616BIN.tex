@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
+  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}\vspace*{2cm}
+\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
+{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
+Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
+{\Large\bfseries\color{unsaacred} Autenticación con Firebase y sesión con BLoC (avance de D2)}\\[2mm]
+Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 3\\
+Edmil Jampier Saire Bustamante -- Código 174449\\
+Docente: Mtro. Ing. Yover Collantes Valer
+\end{center}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 3 (16 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Avance de D2 y tres retos \\
+\bottomrule
+\end{tabularx}
+
+\section{Resumen del trabajo}
+A la aplicación Wallet UNSAAC se le agregó registro, acceso y cierre de sesión con Firebase Authentication (proveedor Email/Password). La sesión se gobierna con un \texttt{AuthBloc} de eventos y estados sellados, y \texttt{AuthGate} decide entre el acceso y la billetera. El dominio no depende de Firebase: hay un repositorio para Firebase y otro en memoria para el modo local. Se resolvieron los tres retos. La verificación consta de análisis estático sin observaciones, 60 pruebas aprobadas y una prueba manual contra Firebase en un emulador Android. Las rutas protegidas corresponden a la Sesión 4.
+
+\section{Entorno y verificaciones}
+\begin{tabular}{ll}
+\toprule Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 \\ Dart & 3.11.1 \\ firebase\_core & 5.1.0 \\ firebase\_auth & 7.0.1 \\ flutter\_bloc & 9.1.1 \\ bloc\_test & 10.0.0 \\ Kotlin & 2.3.20 \\
+\bottomrule
+\end{tabular}
+
+\subsection{Análisis estático}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Pruebas}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+\noindent{\small Imagen generada con las últimas líneas de la salida real. Las pruebas automatizadas usan repositorios falsos o en memoria y no se conectan a Firebase.}
+
+\subsection{Prueba manual contra Firebase}
+Se usó una cuenta ficticia, eliminada al terminar.
+
+\begin{tabularx}{\textwidth}{Xl}
+\toprule Caso & Resultado \\ \midrule
+Registro de una cuenta nueva & Entra a la billetera \\
+Cerrar la app y volver a abrirla & La sesión se conserva \\
+Cambiar el nombre para mostrar & Se guarda en la cuenta \\
+Cerrar sesión con confirmación & Vuelve al acceso \\
+Contraseña incorrecta & Mensaje y no entra \\
+Contraseña correcta & Entra a la billetera \\
+Pedir recuperación de contraseña & Mensaje genérico \\
+\bottomrule
+\end{tabularx}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/registro.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/sesion_iniciada.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/sesion_persistente.png}
+\caption{Registro, sesión iniciada y sesión conservada tras reiniciar.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/confirmar_salida.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/sesion_cerrada.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/error_clave.png}
+\caption{Confirmación de cierre, regreso al acceso y contraseña incorrecta.}
+\end{figure}
+\subsection{Flujo de autenticación}
+Eventos: \texttt{AuthStarted}, \texttt{AuthLoginRequested}, \texttt{AuthRegisterRequested}, \texttt{AuthLogoutRequested}, \texttt{AuthPasswordResetRequested} y \texttt{AuthDisplayNameChanged}. Estados: \texttt{AuthInitial}, \texttt{AuthLoading}, \texttt{AuthAuthenticated} y \texttt{AuthUnauthenticated}.
+\newpage
+\section{Reto 1 -- Recuperación de contraseña}
+\subsection{Objetivo y alcance}
+Permitir pedir un enlace de restablecimiento sin revelar si el correo existe.
+\subsection{Diseño de la solución}
+El contrato incorpora \texttt{sendPasswordResetEmail}. El bloc responde con el mismo mensaje cuando el correo se envía y cuando la cuenta no existe.
+\subsection{Implementación}
+\begin{lstlisting}
+final hidden = error.reason == AuthFailureReason.invalidCredentials;
+emit(AuthUnauthenticated(message: hidden ? resetMessage : error.message));
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Pruebas del bloc para el caso correcto y para el error, con repositorio falso.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/recuperar_clave.png}
+\caption{Mensaje genérico. No se comprobó la recepción del correo porque la dirección es ficticia.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+Los errores de red sí se muestran, porque no revelan nada sobre la cuenta.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El mensaje es genérico & $\boxtimes$ & Figura \\
+La prueba no depende de Firebase & $\boxtimes$ & Repositorio falso \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 2 -- Nombre para mostrar}
+\subsection{Objetivo y alcance}
+Mostrar un nombre y su inicial en lugar de solo el correo.
+\subsection{Diseño de la solución}
+\texttt{updateDisplayName} devuelve un \texttt{AuthUser} nuevo con el mismo \texttt{uid}. Un nombre vacío, o solo con espacios, no se guarda: se conserva el usuario y se muestra «El nombre no puede ir vacío.»
+\subsection{Implementación}
+\begin{lstlisting}
+final name = event.name.trim();
+if (name.isEmpty) {
+  emit(AuthAuthenticated(current.user, message: emptyNameMessage));
+  return;
+}
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+La prueba del bloc verifica que cambia el nombre sin perder el uid.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/menu_cuenta.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/cambiar_nombre.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/nombre_actualizado.png}
+\caption{Menú de cuenta, edición y nombre actualizado.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+La inicial se calcula del nombre y, si no hay, del correo.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El uid no cambia & $\boxtimes$ & Prueba del bloc \\
+El estado se actualiza por valor & $\boxtimes$ & Equatable \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 3 -- Mensajes de sesión y expiración}
+\subsection{Objetivo y alcance}
+Explicar por qué se volvió al acceso y no confundir un cierre voluntario con una expiración.
+\subsection{Diseño de la solución}
+El bloc marca \texttt{\_signingOut} antes de cerrar. Si el stream entrega un usuario nulo sin esa marca y había sesión, el estado es de expiración y el aviso ofrece «Volver a iniciar sesión».
+\subsection{Implementación}
+\begin{lstlisting}
+if (_signingOut) {
+  return const AuthUnauthenticated(message: loggedOutMessage);
+}
+if (current is AuthAuthenticated) {
+  return const AuthUnauthenticated(message: expiredMessage, expired: true);
+}
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Una prueba del bloc y una de widget para la expiración, simulada con el stream del repositorio falso.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/sesion_cerrada.png}
+\caption{Cierre voluntario. La expiración se verificó solo con pruebas automatizadas, no contra Firebase.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+La app no guarda el token: el SDK de Firebase lo almacena y lo renueva. Una copia propia sería una segunda fuente de verdad, podría quedar desactualizada y aumentaría el riesgo de filtración.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Distingue cierre de expiración & $\boxtimes$ & Prueba del bloc \\
+Aviso con acción & $\boxtimes$ & Prueba de widget \\
+No se guarda el token & $\boxtimes$ & Justificación \\
+\bottomrule
+\end{tabularx}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Un contrato de autenticación permite probar la sesión sin conectarse a Firebase.
+\item La prueba contra el servicio real es necesaria: las pruebas con dobles no detectan que el proveedor está deshabilitado.
+\item Ignorar el estado de carga en \texttt{AuthGate} evita que el formulario pierda lo escrito.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los tres retos, las pruebas, habilitar el proveedor en Firebase, ejecutar la prueba manual en el emulador, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+
+\section{Referencias}
+Bloc Library. (s. f.). \emph{Bloc library documentation}. \url{https://bloclibrary.dev/}
+
+Firebase. (2026). \emph{Authenticate with Firebase using password-based accounts on Flutter}. \url{https://firebase.google.com/docs/auth/flutter/password-auth}
+
+OWASP Foundation. (2026). \emph{Authentication cheat sheet}. \url{https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html}
+\end{document}

@@ -1,0 +1,11 @@
+import 'package:wallet_unsaac/features/auth/domain/auth_user.dart';
+
+abstract interface class AuthRepository {
+  AuthUser? get currentUser;
+  Stream<AuthUser?> authStateChanges();
+  Future<AuthUser> signIn(String email, String password);
+  Future<AuthUser> register(String email, String password);
+  Future<void> signOut();
+  Future<void> sendPasswordResetEmail(String email);
+  Future<AuthUser> updateDisplayName(String name);
+}

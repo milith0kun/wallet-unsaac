@@ -19,7 +19,8 @@ flutter run
 | Sesión | Código | Informe |
 |---|---|---|
 | 1 | etiqueta `sesion-01-retos` | `informes/sesion-1/informe_wallet_unsaac.pdf` |
-| 2 (D1) | rama `sesion-02`, integrada en `main` | `informes/sesion-2/D1_Saire_Edmil_IF616BIN.pdf` |
+| 2 (D1) | etiqueta `sesion-02` | `informes/sesion-2/D1_Saire_Edmil_IF616BIN.pdf` |
+| 3 (avance D2) | rama `sesion-03`, integrada en `main` | `informes/sesion-3/Avance_D2_Saire_Edmil_IF616BIN.pdf` |
 
-La documentación de D1 (flujo BLoC, pruebas y configuración de Firebase) está en [`wallet_unsaac/README.md`](wallet_unsaac/README.md).
-`google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local. `wallet_unsaac.apk` corresponde a la Sesión 2.
+La documentación vigente (autenticación, configuración de Firebase y pruebas) está en [`wallet_unsaac/README.md`](wallet_unsaac/README.md).
+`google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local (`estudiante@unsaac.edu.pe` / `wallet123`). `wallet_unsaac.apk` corresponde a la Sesión 3.

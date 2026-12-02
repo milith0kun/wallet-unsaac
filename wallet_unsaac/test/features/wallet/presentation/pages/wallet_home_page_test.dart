@@ -7,6 +7,9 @@ import 'package:wallet_unsaac/core/theme/app_theme.dart';
 import 'package:wallet_unsaac/core/theme/theme_preferences.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
 
+import 'package:wallet_unsaac/features/auth/data/in_memory_auth_repository.dart';
+import 'package:wallet_unsaac/features/auth/domain/auth_user.dart';
+
 import '../../../../support/fixtures.dart';
 
 void main() {
@@ -25,6 +28,9 @@ void main() {
         initialSeed: AppTheme.seed,
         backendStatus: const BackendStatus.notConfigured(),
         walletRepository: repo,
+        authRepository: InMemoryAuthRepository(
+          signedIn: const AuthUser(uid: 'u1', email: 'a@unsaac.edu.pe'),
+        ),
       ),
     );
     await tester.pumpAndSettle();
