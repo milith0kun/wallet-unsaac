@@ -19,7 +19,11 @@ const List<ColorSeedOption> seedColorPalette = [
 ];
 
 class ColorSeedCircleButton extends StatelessWidget {
-  const ColorSeedCircleButton({super.key, required this.option, required this.onTap});
+  const ColorSeedCircleButton({
+    super.key,
+    required this.option,
+    required this.onTap,
+  });
   final ColorSeedOption option;
   final VoidCallback onTap;
 
@@ -37,14 +41,33 @@ class ColorSeedCircleButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 250),
-              width: 44, height: 44,
+              width: 44,
+              height: 44,
               margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
-                color: option.color, shape: BoxShape.circle,
-                border: Border.all(color: selected ? onSurface : Colors.transparent, width: 3.5),
-                boxShadow: selected ? [BoxShadow(color: option.color.withValues(alpha: 0.4), blurRadius: 8, offset: const Offset(0, 3))] : null,
+                color: option.color,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected ? onSurface : Colors.transparent,
+                  width: 3.5,
+                ),
+                boxShadow: selected
+                    ? [
+                        BoxShadow(
+                          color: option.color.withValues(alpha: 0.4),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ]
+                    : null,
               ),
-              child: selected ? const Icon(Icons.check_rounded, color: Colors.white, size: 22) : null,
+              child: selected
+                  ? const Icon(
+                      Icons.check_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    )
+                  : null,
             ),
           ),
         );
@@ -59,9 +82,15 @@ class ColorSeedSelectorSheet extends StatelessWidget {
   static Future<void> show(BuildContext context) {
     final themeCubit = context.read<ThemeCubit>();
     return showModalBottomSheet<void>(
-      context: context, showDragHandle: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (ctx) => BlocProvider.value(value: themeCubit, child: const ColorSeedSelectorSheet()),
+      context: context,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => BlocProvider.value(
+        value: themeCubit,
+        child: const ColorSeedSelectorSheet(),
+      ),
     );
   }
 
@@ -70,17 +99,39 @@ class ColorSeedSelectorSheet extends StatelessWidget {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Color de énfasis', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          Text('Personaliza la paleta Material 3 a partir de un color semilla.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-          const SizedBox(height: 20),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: seedColorPalette.map((o) => ColorSeedCircleButton(option: o,
-                  onTap: () => context.read<ThemeCubit>().setSeedColor(o.color))).toList()),
-          const SizedBox(height: 12),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Color de énfasis',
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Personaliza la paleta Material 3 a partir de un color semilla.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: seedColorPalette
+                  .map(
+                    (o) => ColorSeedCircleButton(
+                      option: o,
+                      onTap: () =>
+                          context.read<ThemeCubit>().setSeedColor(o.color),
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
       ),
     );
   }

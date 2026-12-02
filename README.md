@@ -13,3 +13,13 @@ flutter analyze
 flutter test
 flutter run
 ```
+
+## Sesiones
+
+| Sesión | Código | Informe |
+|---|---|---|
+| 1 | etiqueta `sesion-01-retos` | `informe/informe_wallet_unsaac.pdf` |
+| 2 (D1) | rama `sesion-02`, integrada en `main` | `informe/sesion-02/D1_Saire_Edmil_IF616BIN.pdf` |
+
+La documentación de D1 (flujo BLoC, pruebas y configuración de Firebase) está en [`wallet_unsaac/README.md`](wallet_unsaac/README.md).
+`google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local. `wallet_unsaac.apk` corresponde a la Sesión 2.

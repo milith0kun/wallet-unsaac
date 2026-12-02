@@ -29,14 +29,19 @@ class BackendStatusCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Firebase: ${status.label}',
-                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text(
+                    'Firebase: ${status.label}',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   const SizedBox(height: 4),
-                  Text(status.hint,
-                      style: TextStyle(
-                          color: scheme.onSurfaceVariant,
-                          fontSize: 12.5,
-                          height: 1.35)),
+                  Text(
+                    status.hint,
+                    style: TextStyle(
+                      color: scheme.onSurfaceVariant,
+                      fontSize: 12.5,
+                      height: 1.35,
+                    ),
+                  ),
                 ],
               ),
             ),

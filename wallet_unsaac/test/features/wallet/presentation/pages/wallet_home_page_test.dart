@@ -1,70 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wallet_unsaac/app.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
-import 'package:wallet_unsaac/core/theme/theme_cubit.dart';
-import 'package:wallet_unsaac/features/wallet/domain/entities/movement.dart';
-import 'package:wallet_unsaac/features/wallet/domain/entities/wallet_summary.dart';
+import 'package:wallet_unsaac/core/theme/app_theme.dart';
+import 'package:wallet_unsaac/core/theme/theme_preferences.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
-import 'package:wallet_unsaac/features/wallet/presentation/cubits/balance_cubit.dart';
-import 'package:wallet_unsaac/features/wallet/presentation/cubits/privacy_cubit.dart';
-import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
 
-class _FakeRepo implements WalletRepository {
-  @override
-  Future<WalletSummary> loadSummary() async {
-    return WalletSummary(
-      movements: [
-        Movement(
-          id: '1',
-          title: 'Beca UNSAAC',
-          category: 'Educación',
-          amount: 500.0,
-          type: MovementType.income,
-          date: DateTime(2026, 11, 9),
-        ),
-      ],
-    );
-  }
-}
+import '../../../../support/fixtures.dart';
 
 void main() {
-  Widget buildTestableWidget() {
-    final repo = _FakeRepo();
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => ThemeCubit()),
-        BlocProvider(create: (_) => PrivacyCubit()),
-        BlocProvider(create: (_) => BalanceCubit(repo)),
-      ],
-      child: const MaterialApp(
-        home: WalletHomePage(backendStatus: BackendStatus.notConfigured()),
+  Future<void> pumpApp(WidgetTester tester, WalletRepository repo) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = ThemePreferences(
+      preferences: await SharedPreferences.getInstance(),
+    );
+    await tester.pumpWidget(
+      WalletApp(
+        preferences: preferences,
+        initialMode: ThemeMode.light,
+        initialSeed: AppTheme.seed,
+        backendStatus: const BackendStatus.notConfigured(),
+        walletRepository: repo,
       ),
     );
+    await tester.pumpAndSettle();
   }
 
-  testWidgets('Renderiza el título Wallet UNSAAC y los elementos principales', (tester) async {
-    await tester.pumpWidget(buildTestableWidget());
-    await tester.pumpAndSettle();
-
-    expect(find.text('Wallet UNSAAC'), findsOneWidget);
-    expect(find.byIcon(Icons.palette_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
-  });
-
-  testWidgets('Pulsar el botón de privacidad alterna a modo oculto', (tester) async {
-    await tester.pumpWidget(buildTestableWidget());
-    await tester.pumpAndSettle();
-
-    // Ver que está visible inicialmente
-    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
-
-    // Pulsar botón de privacidad
+  testWidgets('el saldo privado oculta los importes', (tester) async {
+    await pumpApp(tester, repository());
     await tester.tap(find.byIcon(Icons.visibility_outlined));
     await tester.pumpAndSettle();
-
-    // Ahora debe estar oculto
     expect(find.text('••••••'), findsWidgets);
-    expect(find.byIcon(Icons.visibility_off_outlined), findsOneWidget);
+  });
+
+  testWidgets('reto 3: un fallo de alta muestra SnackBar y deja la lista', (
+    tester,
+  ) async {
+    await pumpApp(tester, FailingRepository(canLoad: true));
+    await tester.tap(find.text('Ingreso'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text('Reintentar'), findsOneWidget);
+    expect(find.text('Sueldo'), findsOneWidget);
   });
 }

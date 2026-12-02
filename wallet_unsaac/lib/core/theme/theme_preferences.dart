@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemePreferences {
   ThemePreferences({SharedPreferences? preferences})
-      : _preferences = preferences;
+    : _preferences = preferences;
 
   static const String themeKey = 'wallet.theme_mode';
   static const String seedColorKey = 'wallet.seed_color';
