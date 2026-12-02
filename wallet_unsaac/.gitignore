@@ -44,3 +44,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+
+# Credenciales y firma
+google-services.json
+key.properties
+*.jks
+*.keystore
+serviceAccountKey.json

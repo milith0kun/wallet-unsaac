@@ -1,6 +1,8 @@
+import 'package:equatable/equatable.dart';
+
 enum MovementType { income, expense }
 
-class Movement {
+class Movement extends Equatable {
   const Movement({
     required this.id,
     required this.title,
@@ -19,4 +21,23 @@ class Movement {
 
   bool get isIncome => type == MovementType.income;
   double get signedAmount => isIncome ? amount : -amount;
+
+  /// El identificador no se puede cambiar.
+  Movement copyWith({
+    String? title,
+    String? category,
+    double? amount,
+    MovementType? type,
+    DateTime? date,
+  }) => Movement(
+    id: id,
+    title: title ?? this.title,
+    category: category ?? this.category,
+    amount: amount ?? this.amount,
+    type: type ?? this.type,
+    date: date ?? this.date,
+  );
+
+  @override
+  List<Object?> get props => [id, title, category, amount, type, date];
 }

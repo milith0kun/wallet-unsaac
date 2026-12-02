@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
+  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}\vspace*{2cm}
+\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
+{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
+Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
+{\Large\bfseries\color{unsaacred} Entregable D1 -- Primer flujo BLoC y pruebas unitarias}\\[2mm]
+Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 2\\
+Edmil Jampier Saire Bustamante -- Código 174449\\
+Docente: Mtro. Ing. Yover Collantes Valer
+\end{center}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 2 (11 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable D1 y cuatro retos \\
+\bottomrule
+\end{tabularx}
+
+\section{Resumen del trabajo}
+Sobre la aplicación Wallet UNSAAC de la Sesión 1 se reemplazó el Cubit del saldo por un \texttt{MovementsBloc} con eventos y estados sellados. El repositorio ofrece ahora lectura, alta, edición, baja y limpieza, y devuelve en cada caso el resumen actualizado. La pantalla dejó de llamar al repositorio: envía eventos y dibuja estados. Las entidades y los estados comparan por valor con \texttt{Equatable}, de modo que no se emiten estados repetidos. Se resolvieron los cuatro retos: edición de un movimiento, indicador de guardado, error visible con reintento y filtro por tipo. Se conservaron el tema persistente, el color semilla y el saldo privado de la sesión anterior. La verificación consta de análisis estático sin observaciones, 30 pruebas automatizadas aprobadas y capturas tomadas en un emulador Android.
+
+\section{Entorno y verificaciones}
+\begin{tabular}{ll}
+\toprule Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 \\ Dart & 3.11.1 \\ flutter\_bloc & 9.1.1 \\ bloc\_test & 10.0.0 \\ equatable & 3.0.0 \\
+\bottomrule
+\end{tabular}
+
+\subsection{Análisis estático}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Pruebas}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Aplicación en el emulador}
+\begin{figure}[H]\centering
+\includegraphics[width=0.38\textwidth]{imagenes/app_inicio.png}
+\caption{Saldo y lista de movimientos.}
+\end{figure}
+\subsection{Flujo BLoC}
+Eventos: \texttt{MovementsStarted}, \texttt{MovementAdded}, \texttt{MovementUpdated}, \texttt{MovementRemoved}, \texttt{MovementsCleared} y \texttt{MovementsFilterChanged}. Estados: \texttt{MovementsInitial}, \texttt{MovementsLoading}, \texttt{MovementsReady} y \texttt{MovementsFailure}.
+\newpage
+\section{Reto 1 -- Edición de un movimiento}
+\subsection{Objetivo y alcance}
+Permitir corregir el título y el monto de un movimiento sin eliminarlo.
+\subsection{Diseño de la solución}
+\texttt{Movement.copyWith} no admite cambiar el identificador. El repositorio reemplaza el elemento en su misma posición y el saldo se recalcula en \texttt{WalletSummary}.
+\subsection{Implementación}
+\begin{lstlisting}
+on<MovementUpdated>(
+  (event, emit) => _change(
+    emit,
+    () => _repository.updateMovement(event.movement),
+    'No se pudo editar el movimiento.',
+  ),
+);
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+La prueba del bloc verifica que se conserva el orden de los identificadores y que el saldo cambia a 180.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/app_edicion.png}\hfill\includegraphics[width=0.42\textwidth]{imagenes/reto1_editado.png}
+\caption{Formulario de edición y resultado tras cambiar un sueldo de S/ 1200 a S/ 1500.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+Al añadir el menú de opciones, los títulos quedaban cortados. Se permitieron dos líneas y se redujo el margen derecho.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El identificador no cambia & $\boxtimes$ & copyWith \\
+El saldo se calcula en el dominio & $\boxtimes$ & WalletSummary \\
+No se duplica el movimiento & $\boxtimes$ & Prueba del bloc \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 2 -- Guardado visible}
+\subsection{Objetivo y alcance}
+Informar que un alta está en curso sin ocultar la lista.
+\subsection{Diseño de la solución}
+\texttt{MovementsReady} incorpora \texttt{isSaving}, incluido en \texttt{props}. El alta emite primero una copia con \texttt{isSaving: true} y al terminar el resumen nuevo.
+\subsection{Implementación}
+\begin{lstlisting}
+if (showSaving && before != null) {
+  emit(before.copyWith(isSaving: true));
+}
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+La prueba espera la secuencia \texttt{isSaving: true} y luego \texttt{false}.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/reto2_guardando.png}
+\caption{Indicador «Guardando…». Captura obtenida con un repositorio temporal que retrasa el alta.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+El alta en memoria dura muy poco; para la captura se usó un repositorio temporal con retardo, retirado después del proyecto.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+La lista no desaparece & $\boxtimes$ & Figura \\
+Se verifica la secuencia & $\boxtimes$ & Prueba del bloc \\
+El estado es inmutable & $\boxtimes$ & copyWith \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 3 -- Error visible y reintento}
+\subsection{Objetivo y alcance}
+Avisar de un fallo sin que el usuario pierda la lista.
+\subsection{Diseño de la solución}
+\texttt{MovementsFailure} guarda el mensaje y los datos anteriores. Un \texttt{BlocListener} muestra el aviso; la vista de error completa queda para la carga inicial.
+\subsection{Implementación}
+\begin{lstlisting}
+listenWhen: (previous, current) =>
+    current is MovementsFailure &&
+    current.previous != null &&
+    previous != current,
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Pruebas del bloc para los fallos de carga, alta y baja, y una prueba de widget que comprueba el aviso y la lista.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/reto3_error.png}
+\caption{Aviso con «Reintentar». Captura obtenida con un repositorio temporal que falla al guardar.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+Dos fallos iguales seguidos producirían estados iguales y el segundo aviso no aparecería. Antes de cada operación se vuelve a emitir el estado con datos.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Un aviso por fallo & $\boxtimes$ & listenWhen \\
+La lista no se pierde & $\boxtimes$ & Prueba de widget \\
+La prueba no depende de la red & $\boxtimes$ & Repositorio falso \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 4 -- Filtro por tipo}
+\subsection{Objetivo y alcance}
+Ver solo ingresos o egresos sin alterar el saldo total.
+\subsection{Diseño de la solución}
+El filtro pertenece al estado de presentación. \texttt{BlocSelector} reconstruye la lista sin tocar la tarjeta de saldo.
+\subsection{Implementación}
+\begin{lstlisting}
+List<Movement> get visibleMovements => switch (filter) {
+  MovementFilter.all => summary.movements,
+  MovementFilter.income =>
+    summary.movements.where((m) => m.isIncome).toList(),
+  MovementFilter.expense =>
+    summary.movements.where((m) => !m.isIncome).toList(),
+};
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Tres pruebas de filtro y una que verifica que se conserva al agregar un movimiento.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.42\textwidth]{imagenes/app_filtro.png}
+\caption{Filtro de egresos; el saldo total no cambia.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+No se añadió el filtro a WalletSummary porque el dominio no necesita saber qué mira el usuario.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El saldo no cambia al filtrar & $\boxtimes$ & Pruebas y figura \\
+El filtro se conserva & $\boxtimes$ & Prueba del bloc \\
+La tarjeta no se reconstruye & $\boxtimes$ & BlocSelector \\
+\bottomrule
+\end{tabularx}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Modelar intenciones como eventos permite probar la lógica sin construir la interfaz.
+\item La igualdad por valor es necesaria para que el bloc no emita estados repetidos.
+\item Conservar los datos anteriores en el estado de error mejora la experiencia ante un fallo.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los cuatro retos, las pruebas, el README, las capturas y la redacción de este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+
+\section{Referencias}
+Bloc Library. (s. f.). \emph{Bloc library documentation}. \url{https://bloclibrary.dev/}
+
+Flutter Team. (2026). \emph{Testing Flutter apps}. \url{https://docs.flutter.dev/testing/overview}
+
+Google. (2026). \emph{Add Firebase to your Flutter app}. \url{https://firebase.google.com/docs/flutter/setup}
+\end{document}

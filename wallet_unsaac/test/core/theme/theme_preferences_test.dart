@@ -24,16 +24,19 @@ void main() {
       expect(mode, equals(ThemeMode.dark));
     });
 
-    test('retorna ThemeMode.system ante un valor corrupto en storage', () async {
-      SharedPreferences.setMockInitialValues({
-        ThemePreferences.themeKey: 'invalid_mode_value',
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final themePrefs = ThemePreferences(preferences: prefs);
+    test(
+      'retorna ThemeMode.system ante un valor corrupto en storage',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          ThemePreferences.themeKey: 'invalid_mode_value',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final themePrefs = ThemePreferences(preferences: prefs);
 
-      final mode = await themePrefs.loadThemeMode();
-      expect(mode, equals(ThemeMode.system));
-    });
+        final mode = await themePrefs.loadThemeMode();
+        expect(mode, equals(ThemeMode.system));
+      },
+    );
 
     test('persiste y recupera seedColor correctamente', () async {
       SharedPreferences.setMockInitialValues({});
@@ -49,4 +52,3 @@ void main() {
     });
   });
 }
-

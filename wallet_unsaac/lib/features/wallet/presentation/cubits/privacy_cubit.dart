@@ -3,7 +3,7 @@ import 'package:wallet_unsaac/features/wallet/presentation/cubits/privacy_state.
 
 class PrivacyCubit extends Cubit<PrivacyState> {
   PrivacyCubit({bool initialHidden = false})
-      : super(PrivacyState(hidden: initialHidden));
+    : super(PrivacyState(hidden: initialHidden));
 
   void toggle() => emit(state.copyWith(hidden: !state.hidden));
   void hide() => emit(state.copyWith(hidden: true));

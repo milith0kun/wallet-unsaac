@@ -9,16 +9,16 @@ class ThemeCubit extends Cubit<ThemeState> {
     ThemeMode initialMode = ThemeMode.system,
     Color initialSeed = AppTheme.seed,
     ThemePreferences? preferences,
-  })  : _preferences = preferences,
-        super(ThemeState(mode: initialMode, seedColor: initialSeed));
+  }) : _preferences = preferences,
+       super(ThemeState(mode: initialMode, seedColor: initialSeed));
 
   final ThemePreferences? _preferences;
 
   ThemeMode _nextMode(ThemeMode current) => switch (current) {
-        ThemeMode.light => ThemeMode.dark,
-        ThemeMode.dark => ThemeMode.system,
-        ThemeMode.system => ThemeMode.light,
-      };
+    ThemeMode.light => ThemeMode.dark,
+    ThemeMode.dark => ThemeMode.system,
+    ThemeMode.system => ThemeMode.light,
+  };
 
   Future<void> toggle() => setMode(_nextMode(state.mode));
 

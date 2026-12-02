@@ -7,7 +7,8 @@ import 'package:wallet_unsaac/core/theme/theme_preferences.dart';
 import 'package:wallet_unsaac/core/theme/theme_state.dart';
 import 'package:wallet_unsaac/features/wallet/data/repositories/in_memory_wallet_repository.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
-import 'package:wallet_unsaac/features/wallet/presentation/cubits/balance_cubit.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_bloc.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_event.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/cubits/privacy_cubit.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
 
@@ -29,10 +30,8 @@ class WalletApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repo = walletRepository ?? InMemoryWalletRepository();
-
-    return RepositoryProvider<WalletRepository>.value(
-      value: repo,
+    return RepositoryProvider<WalletRepository>(
+      create: (_) => walletRepository ?? InMemoryWalletRepository(),
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
@@ -42,11 +41,12 @@ class WalletApp extends StatelessWidget {
               preferences: preferences,
             ),
           ),
+          BlocProvider(create: (_) => PrivacyCubit()),
           BlocProvider(
-            create: (_) => PrivacyCubit(),
-          ),
-          BlocProvider(
-            create: (_) => BalanceCubit(repo)..load(),
+            lazy: false,
+            create: (context) =>
+                MovementsBloc(context.read<WalletRepository>())
+                  ..add(const MovementsStarted()),
           ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeState>(
