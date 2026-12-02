@@ -3,7 +3,7 @@
 Taller de la Sesión 1 (Desarrollo de Software II, UNSAAC, 2026-II): aplicación Android en Flutter con arquitectura por capas, patrón BLoC/Cubit, tema claro/oscuro persistente y Firebase, más los cuatro retos individuales.
 
 - `wallet_unsaac/`: código fuente Flutter.
-- `informe/`: informe en LaTeX y PDF con las 8 capturas.
+- `informes/sesion-N/`: informe de cada sesión.
 - `wallet_unsaac.apk`: APK release.
 
 ```
@@ -18,8 +18,8 @@ flutter run
 
 | Sesión | Código | Informe |
 |---|---|---|
-| 1 | etiqueta `sesion-01-retos` | `informe/informe_wallet_unsaac.pdf` |
-| 2 (D1) | rama `sesion-02`, integrada en `main` | `informe/sesion-02/D1_Saire_Edmil_IF616BIN.pdf` |
+| 1 | etiqueta `sesion-01-retos` | `informes/sesion-1/informe_wallet_unsaac.pdf` |
+| 2 (D1) | rama `sesion-02`, integrada en `main` | `informes/sesion-2/D1_Saire_Edmil_IF616BIN.pdf` |
 
 La documentación de D1 (flujo BLoC, pruebas y configuración de Firebase) está en [`wallet_unsaac/README.md`](wallet_unsaac/README.md).
 `google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local. `wallet_unsaac.apk` corresponde a la Sesión 2.
