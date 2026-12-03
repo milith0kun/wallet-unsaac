@@ -49,6 +49,13 @@ void main() {
     await pumpApp(tester, FailingRepository(canLoad: true));
     await tester.tap(find.text('Ingreso'));
     await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Título'), 'X');
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Monto (S/)'),
+      '5',
+    );
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text('Reintentar'), findsOneWidget);
     expect(find.text('Sueldo'), findsOneWidget);

@@ -31,12 +31,15 @@ void main() {
   );
 
   blocTest<MovementsBloc, MovementsState>(
-    'reto 2: alta con isSaving true y luego false',
+    'alta optimista y confirmación',
     build: () => MovementsBloc(repository()),
     seed: () => ready,
     act: (b) => b.add(MovementAdded(added)),
     expect: () => [
-      ready.copyWith(isSaving: true),
+      MovementsReady(
+        WalletSummary(movements: [salary, bus, added]),
+        isSaving: true,
+      ),
       MovementsReady(WalletSummary(movements: [salary, bus, added])),
     ],
   );
@@ -47,6 +50,7 @@ void main() {
     seed: () => ready,
     act: (b) => b.add(const MovementRemoved('b')),
     expect: () => [
+      MovementsReady(WalletSummary(movements: [salary]), isSaving: true),
       MovementsReady(WalletSummary(movements: [salary])),
     ],
   );
@@ -64,7 +68,10 @@ void main() {
     build: () => MovementsBloc(repository()),
     seed: () => ready,
     act: (b) => b.add(const MovementsCleared()),
-    expect: () => [const MovementsReady(WalletSummary(movements: []))],
+    expect: () => [
+      const MovementsReady(WalletSummary(movements: []), isSaving: true),
+      const MovementsReady(WalletSummary(movements: [])),
+    ],
   );
 
   blocTest<MovementsBloc, MovementsState>(
@@ -95,7 +102,10 @@ void main() {
     seed: () => ready,
     act: (b) => b.add(MovementAdded(added)),
     expect: () => [
-      ready.copyWith(isSaving: true),
+      MovementsReady(
+        WalletSummary(movements: [salary, bus, added]),
+        isSaving: true,
+      ),
       MovementsFailure('No se pudo registrar el movimiento.', previous: ready),
     ],
   );
@@ -106,6 +116,7 @@ void main() {
     seed: () => ready,
     act: (b) => b.add(const MovementRemoved('a')),
     expect: () => [
+      MovementsReady(WalletSummary(movements: [bus]), isSaving: true),
       MovementsFailure('No se pudo eliminar el movimiento.', previous: ready),
     ],
   );
@@ -133,5 +144,44 @@ void main() {
     seed: () => ready.copyWith(filter: MovementFilter.expense),
     act: (b) => b.add(MovementAdded(added)),
     verify: (b) => expect(b.state.data!.filter, MovementFilter.expense),
+  );
+
+  blocTest<MovementsBloc, MovementsState>(
+    'S6 reto 1: una edición fallida revierte el dato',
+    build: () => MovementsBloc(FailingRepository()),
+    seed: () => ready,
+    act: (b) => b.add(MovementUpdated(salary.copyWith(amount: 999))),
+    verify: (b) {
+      expect(b.state, isA<MovementsFailure>());
+      expect(b.state.data!.summary.balance, 80);
+    },
+  );
+
+  blocTest<MovementsBloc, MovementsState>(
+    'S6 reto 2: busca por título o categoría y combina el tipo',
+    build: () => MovementsBloc(repository()),
+    seed: () => ready,
+    act: (b) => b.add(const MovementsQueryChanged('transp')),
+    verify: (b) {
+      expect(b.state.data!.visibleMovements.map((m) => m.id), ['b']);
+      expect(
+        b.state.data!.copyWith(filter: MovementFilter.income).visibleMovements,
+        isEmpty,
+      );
+    },
+  );
+
+  blocTest<MovementsBloc, MovementsState>(
+    'S6 reto 3: eliminar y restaurar conserva el id',
+    build: () => MovementsBloc(repository()),
+    seed: () => ready,
+    act: (b) async {
+      b.add(const MovementRemoved('a'));
+      await Future<void>.delayed(Duration.zero);
+      b.add(const MovementRestored('a'));
+    },
+    wait: const Duration(milliseconds: 10),
+    verify: (b) =>
+        expect(b.state.data!.summary.movements.map((m) => m.id), ['a', 'b']),
   );
 }

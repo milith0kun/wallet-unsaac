@@ -44,6 +44,22 @@ class FirestoreWalletRepository implements WalletRepository {
   }
 
   @override
+  Stream<WalletSummary> watchTrash() async* {
+    yield* _ordered(await _uid()).snapshots().map(
+      (snapshot) => WalletSummary(
+        movements: List.unmodifiable(
+          snapshot.docs
+              .map((d) => MovementFirestoreMapper.fromMap(d.id, d.data()))
+              .where((m) => m.isDeleted),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<WalletSummary> restore(String id) => _patch(id, {'deletedAt': null});
+
+  @override
   Stream<WalletSummary> watchMonth(DateTime month) async* {
     yield* _ordered(await _uid())
         .where(

@@ -1,10 +1,10 @@
-# Wallet UNSAAC - Sesión 5: Cloud Firestore
+# Wallet UNSAAC - Sesión 6: CRUD reactivo
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 79 pruebas aprobadas
+- flutter test: 86 pruebas aprobadas
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.
@@ -70,13 +70,52 @@ users/{uid}/transactions/{txId}. El id es el del documento.
 ## Integración contra Firebase
 Requiere un emulador y la configuración real. Crea cuentas ficticias y las borra.
 
-    flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/firestore_test.dart
+    flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/crud_test.dart
+## Rutas (además, /trash privada: papelera)
+| Ruta | Acceso | Pantalla |
+|---|---|---|
+| /splash | público | espera de sesión |
+| /login, /register | público | acceso y registro |
+| /home, /profile, /settings | privado | pestañas (StatefulShellRoute) |
+| /settings/:section | privado | apariencia o privacidad |
+| /movement/:id | privado | detalle |
+| otra | -- | página de error |
 
-## Retos
-1. watchMonth(mes): rango de fechas ordenado. 2. Borrado lógico con softDelete.
-3. Auditoría con createdAt, updatedAt y createdBy.
+## Matriz de accesos
+| Estado | Pública | Privada | Inexistente |
+|---|---|---|---|
+| Sin sesión | permitida | redirige a /login | error |
+| Con sesión | redirige a /home | permitida | error |
+| Sesión expirada | permitida | redirige a /login y avisa | error |
 
-## Lista de D3 (base)
-- [x] Colección por usuario, mapper y repositorio con snapshots()
-- [x] Reglas publicadas y aislamiento probado con dos usuarios
-- [x] Índice y caché documentados
+refreshListenable recibe GoRouterRefreshStream, que notifica en cada estado del
+AuthBloc para reevaluar el guardián. go reemplaza la ubicación, push apila una
+pantalla y pop vuelve atrás.
+
+Enlace profundo (Android): wallet://app/movement/tx-001
+
+    adb shell am start -a android.intent.action.VIEW -d wallet://app/movement/tx-001
+
+go_router: se usa 17.5.0. La guía pide 18.1.3, que requiere Flutter 3.44.
+
+## Pruebas de navegación (test/navigation_test.dart)
+1. Sin sesión, /home redirige a /login.
+2. Con sesión, /login redirige a /home.
+3. Cerrar sesión desde el perfil vuelve al login.
+4. El detalle lee el parámetro.
+5. Una ruta inexistente muestra la página de error.
+
+Los retos se prueban en test/navigation_challenges_test.dart.
+
+## CRUD y estados
+- Alta y edición con formulario validado; baja con confirmación.
+- Estados: carga, vacío, datos y error con reintento.
+- Actualización optimista con reversión si falla.
+- Búsqueda por título o categoría y filtro por tipo (en el cliente, sin índice).
+- Papelera con restauración y borrado definitivo.
+
+## Lista de D3
+- [x] CRUD por usuario y reglas verificadas
+- [x] Estados claros, formulario y confirmación
+- [x] ListView.builder con claves y saldo en el dominio
+- [x] Pruebas de bloc, widget e integración

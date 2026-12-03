@@ -78,7 +78,7 @@ class WalletHomePage extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
-      body: BlocListener<MovementsBloc, MovementsState>(
+      body: BlocConsumer<MovementsBloc, MovementsState>(
         listenWhen: (previous, current) =>
             current is MovementsFailure &&
             current.previous != null &&
@@ -97,25 +97,23 @@ class WalletHomePage extends StatelessWidget {
               ),
             );
         },
-        child: BlocBuilder<MovementsBloc, MovementsState>(
-          // Solo cambia de vista; cada sección escucha su propio dato.
-          buildWhen: (previous, current) =>
-              previous.data == null || current.data == null,
-          builder: (context, state) => switch (state) {
-            MovementsReady() => _WalletContent(backendStatus: backendStatus),
-            MovementsFailure(previous: MovementsReady()) => _WalletContent(
-              backendStatus: backendStatus,
-            ),
-            MovementsFailure(:final message) => _ErrorView(
-              message: message,
-              onRetry: () =>
-                  context.read<MovementsBloc>().add(const MovementsStarted()),
-            ),
-            MovementsInitial() || MovementsLoading() => const Center(
-              child: CircularProgressIndicator(),
-            ),
-          },
-        ),
+        // Solo cambia de vista; cada sección escucha su propio dato.
+        buildWhen: (previous, current) =>
+            previous.data == null || current.data == null,
+        builder: (context, state) => switch (state) {
+          MovementsReady() => _WalletContent(backendStatus: backendStatus),
+          MovementsFailure(previous: MovementsReady()) => _WalletContent(
+            backendStatus: backendStatus,
+          ),
+          MovementsFailure(:final message) => _ErrorView(
+            message: message,
+            onRetry: () =>
+                context.read<MovementsBloc>().add(const MovementsStarted()),
+          ),
+          MovementsInitial() || MovementsLoading() => const Center(
+            child: CircularProgressIndicator(),
+          ),
+        },
       ),
     );
   }
@@ -125,27 +123,40 @@ class _WalletContent extends StatelessWidget {
   const _WalletContent({required this.backendStatus});
   final BackendStatus backendStatus;
 
-  void _addDemo(BuildContext context, MovementType type) {
-    final income = type == MovementType.income;
-    final now = DateTime.now();
-    context.read<MovementsBloc>().add(
-      MovementAdded(
-        Movement(
-          id: 'tx-${now.microsecondsSinceEpoch}',
-          title: income ? 'Ingreso de demostración' : 'Egreso de demostración',
-          category: income ? 'Ingreso extra' : 'Gasto',
-          amount: income ? 50 : 20,
-          type: type,
-          date: now,
-        ),
-      ),
-    );
+  Future<void> _add(BuildContext context, MovementType type) async {
+    final bloc = context.read<MovementsBloc>();
+    final created = await MovementFormSheet.show(context, type: type);
+    if (created != null) bloc.add(MovementAdded(created));
   }
 
   Future<void> _edit(BuildContext context, Movement movement) async {
     final bloc = context.read<MovementsBloc>();
-    final edited = await MovementFormSheet.show(context, movement);
+    final edited = await MovementFormSheet.show(context, movement: movement);
     if (edited != null) bloc.add(MovementUpdated(edited));
+  }
+
+  Future<void> _confirmDelete(BuildContext context, Movement movement) async {
+    final bloc = context.read<MovementsBloc>();
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Eliminar movimiento'),
+        content: Text(
+          '¿Eliminar «${movement.title}»? Podrás restaurarlo desde la papelera.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Eliminar'),
+          ),
+        ],
+      ),
+    );
+    if (accepted ?? false) bloc.add(MovementRemoved(movement.id));
   }
 
   Future<void> _confirmClear(BuildContext context) async {
@@ -154,7 +165,7 @@ class _WalletContent extends StatelessWidget {
       context: context,
       builder: (dialog) => AlertDialog(
         title: const Text('Vaciar historial'),
-        content: const Text('Se eliminarán todos los movimientos.'),
+        content: const Text('Todos los movimientos pasarán a la papelera.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),
@@ -174,142 +185,152 @@ class _WalletContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final hidden = context.watch<PrivacyCubit>().state.hidden;
+    final header = <Widget>[
+      Text(
+        'Hola, estudiante UNSAAC',
+        style: theme.textTheme.headlineSmall?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: 20),
+      BlocSelector<MovementsBloc, MovementsState, WalletSummary?>(
+        selector: (state) => state.data?.summary,
+        builder: (context, summary) => summary == null
+            ? const SizedBox.shrink()
+            : BalanceCard(
+                summary: summary,
+                hideBalance: hidden,
+                onTogglePrivacy: () => context.read<PrivacyCubit>().toggle(),
+              ),
+      ),
+      BlocSelector<MovementsBloc, MovementsState, bool>(
+        selector: (state) => state.data?.isSaving ?? false,
+        builder: (context, saving) => SizedBox(
+          height: 32,
+          child: saving
+              ? const Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('Sincronizando…', style: TextStyle(fontSize: 12)),
+                    LinearProgressIndicator(),
+                  ],
+                )
+              : null,
+        ),
+      ),
+      Row(
+        children: [
+          Expanded(
+            child: FilledButton.tonalIcon(
+              onPressed: () => _add(context, MovementType.income),
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Ingreso'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => _add(context, MovementType.expense),
+              icon: const Icon(Icons.remove_rounded),
+              label: const Text('Egreso'),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 24),
+      Text(
+        'Últimos movimientos',
+        style: theme.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          TextButton(
+            onPressed: () => context.pushNamed(AppRoutes.trashName),
+            child: const Text('Papelera'),
+          ),
+          TextButton(
+            onPressed: () => _confirmClear(context),
+            child: const Text('Vaciar'),
+          ),
+        ],
+      ),
+      TextFormField(
+        key: const Key('search'),
+        // Conserva el texto si la fila sale de pantalla.
+        initialValue: context.read<MovementsBloc>().state.data?.query,
+        decoration: const InputDecoration(
+          prefixIcon: Icon(Icons.search),
+          hintText: 'Buscar por título o categoría',
+        ),
+        onChanged: (text) =>
+            context.read<MovementsBloc>().add(MovementsQueryChanged(text)),
+      ),
+      const SizedBox(height: 8),
+    ];
+
     return RefreshIndicator(
       onRefresh: () async =>
           context.read<MovementsBloc>().add(const MovementsStarted()),
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
-          Text(
-            'Hola, estudiante UNSAAC',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 20),
-          BlocSelector<MovementsBloc, MovementsState, WalletSummary?>(
-            selector: (state) => state.data?.summary,
-            builder: (context, summary) => summary == null
-                ? const SizedBox.shrink()
-                : BalanceCard(
-                    summary: summary,
-                    hideBalance: hidden,
-                    onTogglePrivacy: () =>
-                        context.read<PrivacyCubit>().toggle(),
-                  ),
-          ),
-          BlocSelector<MovementsBloc, MovementsState, bool>(
-            selector: (state) => state.data?.isSaving ?? false,
-            builder: (context, saving) => SizedBox(
-              height: 32,
-              child: saving
-                  ? const Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('Guardando…', style: TextStyle(fontSize: 12)),
-                        LinearProgressIndicator(),
-                      ],
-                    )
-                  : null,
-            ),
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.tonalIcon(
-                  onPressed: () => _addDemo(context, MovementType.income),
-                  icon: const Icon(Icons.add_rounded),
-                  label: const Text('Ingreso'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => _addDemo(context, MovementType.expense),
-                  icon: const Icon(Icons.remove_rounded),
-                  label: const Text('Egreso'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Últimos movimientos',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: () => _confirmClear(context),
-                child: const Text('Vaciar'),
-              ),
-            ],
-          ),
-          // La lista y el filtro se reconstruyen sin tocar la tarjeta de saldo.
-          BlocSelector<
-            MovementsBloc,
-            MovementsState,
-            (WalletSummary?, MovementFilter)
-          >(
-            selector: (state) =>
-                (state.data?.summary, state.data?.filter ?? MovementFilter.all),
-            builder: (context, selected) {
-              final (summary, filter) = selected;
-              final visible = summary == null
-                  ? const <Movement>[]
-                  : MovementsReady(summary, filter: filter).visibleMovements;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SegmentedButton<MovementFilter>(
-                    segments: const [
-                      ButtonSegment(
-                        value: MovementFilter.all,
-                        label: Text('Todos'),
-                      ),
-                      ButtonSegment(
-                        value: MovementFilter.income,
-                        label: Text('Ingresos'),
-                      ),
-                      ButtonSegment(
-                        value: MovementFilter.expense,
-                        label: Text('Egresos'),
-                      ),
-                    ],
-                    selected: {filter},
-                    onSelectionChanged: (value) => context
-                        .read<MovementsBloc>()
-                        .add(MovementsFilterChanged(value.first)),
-                  ),
-                  const SizedBox(height: 12),
-                  if (visible.isEmpty) const _EmptyMovements(),
-                  for (final m in visible) ...[
-                    MovementTile(
-                      key: ValueKey(m.id),
-                      movement: m,
-                      hideAmount: hidden,
-                      onTap: () => context.pushNamed(
-                        AppRoutes.movementName,
-                        pathParameters: {'id': m.id},
-                      ),
-                      onEdit: () => _edit(context, m),
-                      onDelete: () => context.read<MovementsBloc>().add(
-                        MovementRemoved(m.id),
-                      ),
+      // La lista y los filtros se reconstruyen sin tocar la tarjeta de saldo.
+      child: BlocSelector<MovementsBloc, MovementsState, MovementsReady?>(
+        selector: (state) => state.data?.copyWith(isSaving: false),
+        builder: (context, data) {
+          final filter = data?.filter ?? MovementFilter.all;
+          final visible = data?.visibleMovements ?? const <Movement>[];
+          final top = <Widget>[
+            ...header,
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (value, label) in const [
+                  (MovementFilter.all, 'Todos'),
+                  (MovementFilter.income, 'Ingresos'),
+                  (MovementFilter.expense, 'Egresos'),
+                ])
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: filter == value,
+                    onSelected: (_) => context.read<MovementsBloc>().add(
+                      MovementsFilterChanged(value),
                     ),
-                    const SizedBox(height: 10),
-                  ],
-                ],
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (visible.isEmpty)
+              _EmptyMovements(
+                onCreate: () => _add(context, MovementType.expense),
+              ),
+          ];
+          return ListView.builder(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            itemCount: top.length + visible.length + 1,
+            itemBuilder: (context, index) {
+              if (index < top.length) return top[index];
+              if (index == top.length + visible.length) {
+                return BackendStatusCard(status: backendStatus);
+              }
+              final m = visible[index - top.length];
+              return Padding(
+                key: ValueKey(m.id),
+                padding: const EdgeInsets.only(bottom: 10),
+                child: MovementTile(
+                  movement: m,
+                  hideAmount: hidden,
+                  onTap: () => context.pushNamed(
+                    AppRoutes.movementName,
+                    pathParameters: {'id': m.id},
+                  ),
+                  onEdit: () => _edit(context, m),
+                  onDelete: () => _confirmDelete(context, m),
+                ),
               );
             },
-          ),
-          const SizedBox(height: 12),
-          BackendStatusCard(status: backendStatus),
-        ],
+          );
+        },
       ),
     );
   }
@@ -356,7 +377,9 @@ class _ErrorView extends StatelessWidget {
 }
 
 class _EmptyMovements extends StatelessWidget {
-  const _EmptyMovements();
+  const _EmptyMovements({required this.onCreate});
+  final VoidCallback onCreate;
+
   @override
   Widget build(BuildContext context) => Card(
     child: Padding(
@@ -370,6 +393,11 @@ class _EmptyMovements extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const Text('No hay movimientos para mostrar.'),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: onCreate,
+            child: const Text('Registrar movimiento'),
+          ),
         ],
       ),
     ),

@@ -24,32 +24,44 @@ final class MovementsReady extends MovementsState {
     this.summary, {
     this.isSaving = false,
     this.filter = MovementFilter.all,
+    this.query = '',
   });
 
   final WalletSummary summary;
   final bool isSaving;
   final MovementFilter filter;
 
-  List<Movement> get visibleMovements => switch (filter) {
-    MovementFilter.all => summary.movements,
-    MovementFilter.income =>
-      summary.movements.where((m) => m.isIncome).toList(),
-    MovementFilter.expense =>
-      summary.movements.where((m) => !m.isIncome).toList(),
-  };
+  /// Texto buscado en título o categoría.
+  final String query;
+
+  List<Movement> get visibleMovements {
+    final text = query.trim().toLowerCase();
+    return summary.movements.where((m) {
+      final matchesType = switch (filter) {
+        MovementFilter.all => true,
+        MovementFilter.income => m.isIncome,
+        MovementFilter.expense => !m.isIncome,
+      };
+      return matchesType &&
+          (m.title.toLowerCase().contains(text) ||
+              m.category.toLowerCase().contains(text));
+    }).toList();
+  }
 
   MovementsReady copyWith({
     WalletSummary? summary,
     bool? isSaving,
     MovementFilter? filter,
+    String? query,
   }) => MovementsReady(
     summary ?? this.summary,
     isSaving: isSaving ?? this.isSaving,
     filter: filter ?? this.filter,
+    query: query ?? this.query,
   );
 
   @override
-  List<Object?> get props => [summary, isSaving, filter];
+  List<Object?> get props => [summary, isSaving, filter, query];
 }
 
 /// [previous] es nulo si falló la carga inicial. Si falló un cambio, conserva

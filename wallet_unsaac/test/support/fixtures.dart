@@ -49,4 +49,8 @@ class FailingRepository extends InMemoryWalletRepository {
   @override
   Future<WalletSummary> softDelete(String id) =>
       Future.error(Exception('baja'));
+
+  @override
+  Future<WalletSummary> updateMovement(Movement movement) =>
+      Future.error(Exception('edicion'));
 }
