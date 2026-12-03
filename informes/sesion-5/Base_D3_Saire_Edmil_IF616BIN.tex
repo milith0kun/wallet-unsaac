@@ -63,6 +63,8 @@ Unidad / Sesión & Unidad II -- Sesión 5 (23 de noviembre de 2026)\\ \hline
 Producto & Base de D3 y tres retos\\ \hline
 Modalidad & Individual\\ \hline
 Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-05}{\texttt{sesion-05}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/82c98e3ba655b39e13e00ba1c8f1efa2364548b5}{\texttt{82c98e3}}\\ \hline
 \end{tabular}\par}
 \vfill
 {\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
@@ -79,8 +81,15 @@ Asignatura & Desarrollo de Software II (IF616BIN) \\
 Unidad / sesión & Unidad II -- Sesión 5 (23 de noviembre de 2026) \\
 Docente & Mtro. Ing. Yover Collantes Valer \\
 Producto & Base de D3 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-05}{\texttt{sesion-05}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/82c98e3ba655b39e13e00ba1c8f1efa2364548b5}{\texttt{82c98e3}} \\
 \bottomrule
 \end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
 \section{Resumen del trabajo}
 En esta sesión los movimientos dejaron de estar en memoria y ahora se guardan en la nube, en la base de datos Cloud Firestore. Cada usuario tiene su propio espacio (\texttt{users/\{uid\}/transactions}) y publiqué reglas de seguridad para que nadie pueda ver ni cambiar los datos de otro, ni guardar datos inválidos. La aplicación se actualiza sola cuando cambian los datos. La base está en la región southamerica-west1. El análisis del código no reporta problemas, pasan las 79 pruebas y una prueba real con dos usuarios. Las pantallas son del emulador; las que toma la prueba automática no incluyen la barra de estado de Android.
 

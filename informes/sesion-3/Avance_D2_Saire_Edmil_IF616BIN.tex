@@ -48,6 +48,8 @@ Unidad / Sesión & Unidad II -- Sesión 3 (16 de noviembre de 2026)\\ \hline
 Producto & Avance de D2 y tres retos\\ \hline
 Modalidad & Individual\\ \hline
 Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-03}{\texttt{sesion-03}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/664bc3f06bab884f1efd03d3f590ecfa4a310afc}{\texttt{664bc3f}}\\ \hline
 \end{tabular}\par}
 \vfill
 {\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
@@ -65,8 +67,15 @@ Asignatura & Desarrollo de Software II (IF616BIN) \\
 Unidad / sesión & Unidad II -- Sesión 3 (16 de noviembre de 2026) \\
 Docente & Mtro. Ing. Yover Collantes Valer \\
 Producto & Avance de D2 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-03}{\texttt{sesion-03}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/664bc3f06bab884f1efd03d3f590ecfa4a310afc}{\texttt{664bc3f}} \\
 \bottomrule
 \end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
 
 \section{Resumen del trabajo}
 En esta sesión la aplicación pasó a tener cuentas de usuario: se puede crear una cuenta, iniciar sesión y cerrarla, usando el servicio Firebase Authentication con correo y contraseña. Una pieza llamada \texttt{AuthBloc} controla la sesión y, según haya o no un usuario, la aplicación muestra la pantalla de acceso o la billetera. El resto del código no depende directamente de Firebase: hay una versión que usa Firebase y otra que funciona en memoria. Resolví los tres retos. El análisis del código no reporta problemas, pasan las 60 pruebas automáticas e hice una prueba a mano contra Firebase en un emulador Android. La protección de las rutas se trabaja en la Sesión 4.

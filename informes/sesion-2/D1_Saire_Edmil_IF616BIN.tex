@@ -48,6 +48,8 @@ Unidad / Sesión & Unidad II -- Sesión 2 (11 de noviembre de 2026)\\ \hline
 Producto & Entregable D1 y cuatro retos\\ \hline
 Modalidad & Individual\\ \hline
 Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-02}{\texttt{sesion-02}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/45e21d92f31f95f868ecf14d313264a436d0dd23}{\texttt{45e21d9}}\\ \hline
 \end{tabular}\par}
 \vfill
 {\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
@@ -65,8 +67,15 @@ Asignatura & Desarrollo de Software II (IF616BIN) \\
 Unidad / sesión & Unidad II -- Sesión 2 (11 de noviembre de 2026) \\
 Docente & Mtro. Ing. Yover Collantes Valer \\
 Producto & Entregable D1 y cuatro retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-02}{\texttt{sesion-02}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/45e21d92f31f95f868ecf14d313264a436d0dd23}{\texttt{45e21d9}} \\
 \bottomrule
 \end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
 
 \section{Resumen del trabajo}
 En esta sesión cambié la forma en que la aplicación maneja los movimientos. Ahora la pantalla solo avisa lo que el usuario quiere hacer (un \textit{evento}) y una pieza intermedia, el \texttt{MovementsBloc}, decide qué cambia y qué se debe mostrar (el \textit{estado}). Ya se puede consultar, registrar, editar, eliminar y vaciar los movimientos, y el saldo se actualiza solo. Resolví los cuatro retos: editar un movimiento, mostrar que se está guardando, avisar cuando algo falla con opción de reintentar, y filtrar por ingresos o egresos. Se mantienen el tema, el color y la opción de ocultar importes de la sesión anterior. Para comprobarlo, el análisis del código no reporta problemas, pasan las 30 pruebas automáticas y tomé capturas en un emulador Android.
