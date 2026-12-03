@@ -99,6 +99,9 @@
 \renewcommand{\headrulewidth}{0.6pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
+\usepackage{float}
+\usepackage{adjustbox}
+\setcounter{tocdepth}{1}
 \begin{document}
 
 % ============================================================================
@@ -143,6 +146,7 @@
 
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}ll@{}}
 \toprule
 \textbf{Campo} & \textbf{Información} \\
@@ -157,6 +161,7 @@ Docente conductor & Mtro. Ing. Yover Collantes Valer \\
 Repositorio institucional & \url{https://github.com/milith0kun/wallet-unsaac} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Ficha técnica de entrega del estudiante.}
 \end{table}
 
@@ -165,7 +170,7 @@ Repositorio institucional & \url{https://github.com/milith0kun/wallet-unsaac} \\
 % ============================================================================
 \section{Resumen del trabajo}
 
-En el presente informe técnico se documenta el desarrollo, verificación empírica y arquitectura modular de la aplicación móvil \textbf{Wallet UNSAAC}, desarrollada sobre el framework Flutter y el lenguaje Dart. La solución implementa estrictamente una arquitectura en capas inspirada en Clean Architecture (separación en \textit{domain}, \textit{data} y \textit{presentation}), desacoplando por completo las reglas de negocio de la infraestructura y del framework visual. Se resolvieron en su totalidad los cuatro retos individuales propuestos por la cátedra: (1) persistencia asíncrona del modo de tema mediante \texttt{SharedPreferences} con carga previa a \texttt{runApp} para mitigar parpadeos de luminancia; (2) encapsulación de la privacidad visual de montos y transacciones a través de un \texttt{PrivacyCubit} que reemplaza las cifras por máscaras sin mutar los datos de dominio; (3) modelado estricto del ciclo de vida del saldo mediante una clase sellada \texttt{BalanceState} (\texttt{Initial}, \texttt{Loading}, \texttt{Success}, \texttt{Failure}) y verificación de \texttt{isClosed}; y (4) personalización dinámica del color semilla institucional Material 3 con actualización granular de UI vía \texttt{BlocSelector}. La robustez fue certificada mediante 14 pruebas automatizadas de la aplicación (más 8 pruebas que generan las capturas), todas aprobadas y generación reproducible de evidencias en alta resolución.
+En el presente informe técnico se documenta el desarrollo, verificación empírica y arquitectura modular de la aplicación móvil \textbf{Wallet UNSAAC}, desarrollada sobre el framework Flutter y el lenguaje Dart. La solución implementa estrictamente una arquitectura en capas inspirada en Clean Architecture (separación en \textit{domain}, \textit{data} y \textit{presentation}), desacoplando por completo las reglas de negocio de la infraestructura y del framework visual. Se resolvieron en su totalidad los cuatro retos individuales propuestos por la cátedra: (1) persistencia asíncrona del modo de tema mediante \texttt{SharedPreferences} con carga previa a \texttt{runApp} para mitigar parpadeos de luminancia; (2) encapsulación de la privacidad visual de montos y transacciones a través de un \texttt{PrivacyCubit} que reemplaza las cifras por máscaras sin mutar los datos de dominio; (3) modelado estricto del ciclo de vida del saldo mediante una clase sellada \texttt{BalanceState} (\texttt{Initial}, \texttt{Loading}, \texttt{Success}, \texttt{Failure}) y verificación de \texttt{isClosed}; y (4) personalización dinámica del color semilla institucional Material 3 con actualización granular de UI vía \texttt{BlocSelector}. La robustez fue certificada mediante 14 pruebas automatizadas de la aplicación, todas aprobadas y capturas tomadas de la aplicación en ejecución en un emulador Android.
 
 \noindent\textbf{Palabras clave:} BLoC/Cubit; Persistencia Asíncrona; Clean Architecture; Material 3; State Machine.
 
@@ -177,6 +182,7 @@ En el presente informe técnico se documenta el desarrollo, verificación empír
 \subsection{Versiones utilizadas}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Herramienta} & \textbf{Versión} & \textbf{Cómo la verificó} \\
@@ -184,26 +190,29 @@ En el presente informe técnico se documenta el desarrollo, verificación empír
 Flutter SDK & 3.41.4 (channel stable) & \texttt{flutter --version} \\
 Dart SDK & 3.11.1 & \texttt{dart --version} \\
 Sistema Operativo & Windows 11 Pro 64-bit & PowerShell \texttt{[Environment]::OSVersion} \\
-Compilador LaTeX & MiKTeX-XeTeX 4.16 (MiKTeX 25.12) & \texttt{xelatex --version} \\
+Compilador LaTeX & pdfTeX (MiKTeX 25.12) & \texttt{pdflatex --version} \\
 OpenJDK & 21.0.11 LTS & \texttt{java -version} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Matriz de herramientas del entorno de compilación.}
 \end{table}
 
 \subsection{Comandos ejecutados}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Comando} & \textbf{Resultado} & \textbf{Evidencia} \\
 \midrule
 \texttt{flutter pub get} & OK & Dependencias resueltas sin errores \\
 \texttt{flutter analyze} & No issues found! & 0 errores, 0 advertencias, 0 lints \\
-\texttt{flutter test} & All tests passed! & 22/22 pruebas OK (14 de la aplicación y 8 de generación de capturas) \\
+\texttt{flutter test} & All tests passed! & 14/14 pruebas unitarias y de widgets OK \\
 \texttt{flutter build apk --release} & OK & Binario release generado en \texttt{wallet\_unsaac.apk} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Verificaciones formales de calidad sobre el repositorio.}
 \end{table}
 
@@ -212,21 +221,34 @@ El proyecto se organizó bajo el patrón de arquitectura limpia por característ
 
 \begin{lstlisting}[language=bash,numbers=none]
 wallet_unsaac/
-├── lib/
-│   ├── app.dart                   # Inyeccion de repositorios y MultiBlocProvider
-│   │   (google-services.json y firebase_options.dart generados con flutterfire)
-│   ├── main.dart                  # Inicializacion asincrona antes de runApp
-│   ├── core/
-│   │   ├── config/                # Bootstrap de Firebase y estado de conexion (BackendStatus)
-│   │   ├── theme/                 # AppTheme, ThemeCubit, ThemePreferences, ThemeState
-│   │   └── utils/                 # MoneyFormat y parseadores monetarios
-│   └── features/wallet/
-│       ├── domain/                # Movement, WalletSummary, WalletRepository
-│       ├── data/                  # InMemoryWalletRepository (datos simulados y latencia)
-│       └── presentation/          # BalanceCubit, PrivacyCubit, WalletHomePage, Widgets
-├── test/                          # Baterias unitarias, de cubits, widgets y capturas
-└── informe/                       # Documento formal LaTeX y directorio imagenes/
+|-- lib/
+|   |-- app.dart                   # Inyeccion de repositorios y MultiBlocProvider
+|   |-- firebase_options.dart      # Generado con flutterfire configure
+|   |-- main.dart                  # Inicializacion asincrona antes de runApp
+|   |-- core/
+|   |   |-- config/                # Bootstrap de Firebase y estado de conexion (BackendStatus)
+|   |   |-- theme/                 # AppTheme, ThemeCubit, ThemePreferences, ThemeState
+|   |   `-- utils/                 # MoneyFormat y parseadores monetarios
+|   `-- features/wallet/
+|       |-- domain/                # Movement, WalletSummary, WalletRepository
+|       |-- data/                  # InMemoryWalletRepository (datos simulados y latencia)
+|       `-- presentation/          # BalanceCubit, PrivacyCubit, WalletHomePage, Widgets
+├── tool/                          # demo_error.dart (evidencia del estado de error)
+|-- test/                          # Baterias unitarias, de cubits, widgets
+`-- informe/                       # Documento formal LaTeX y directorio imagenes/
 \end{lstlisting}
+
+\subsection{Conexión con Firebase}
+Al final de la pantalla principal, la tarjeta de estado confirma la inicialización de Firebase (proyecto \texttt{unsaac-wallet}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_09_firebase_conectado.png}
+  \caption{Tarjeta «Firebase: conectado» en el emulador.}
+\end{minipage}
+\end{figure}
 
 % ============================================================================
 % 4. RETO 1 — TEMA PERSISTENTE ENTRE SESIONES
@@ -273,18 +295,26 @@ class ThemePreferences {
 Se implementaron 4 pruebas unitarias en \texttt{test/core/theme/theme\_preferences\_test.dart} utilizando \texttt{SharedPreferences.setMockInitialValues}: (1) verificación del valor predeterminado \texttt{system}, (2) serialización y lectura de \texttt{dark}, (3) recuperación resiliente ante valores no reconocidos, y (4) persistencia de enteros de color.
 
 \subsection{Evidencias}
-\begin{figure}[h!]
+Todas las capturas se tomaron con \texttt{adb} sobre la aplicación compilada en modo release, ejecutándose en un emulador Android (1080×2400).
+
+\begin{figure}[H]
 \centering
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.31\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_01_reto1_modo_claro.png}
-  \caption{Reto 1: Modo Claro seleccionado.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_01_reto1_modo_claro.png}
+  \caption{Reto 1: modo claro seleccionado.}
 \end{minipage}
 \hfill
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.31\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_02_reto1_modo_oscuro.png}
-  \caption{Reto 1: Modo Oscuro persistido al reabrir.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_02a_reto1_oscuro_elegido.png}
+  \caption{Reto 1: modo oscuro elegido.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_02_reto1_modo_oscuro.png}
+  \caption{Reto 1: app cerrada a la fuerza y reabierta en oscuro.}
 \end{minipage}
 \end{figure}
 
@@ -295,15 +325,17 @@ Se implementaron 4 pruebas unitarias en \texttt{test/core/theme/theme\_preferenc
 \subsection{Autoevaluación}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-El modo sobrevive al reinicio completo de la aplicación. & $\boxtimes$ & Figura 2 y tests \\
+El modo sobrevive al reinicio completo de la aplicación. & $\boxtimes$ & Figura 4 y tests \\
 Sin valor previo almacenado, el arranque es \texttt{ThemeMode.system}. & $\boxtimes$ & Test automatizado \\
 Cero advertencias de linter y código defensivo con fallback. & $\boxtimes$ & \texttt{flutter analyze} limpio \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 % ============================================================================
@@ -326,7 +358,7 @@ class PrivacyCubit extends Cubit<PrivacyState> {
 
 // Consumo condicional en BalanceCard:
 Text(
-  hideBalance ? '••••••' : MoneyFormat.soles(summary.balance),
+  hideBalance ? '******' : MoneyFormat.soles(summary.balance),
   style: TextStyle(
     color: scheme.onPrimary,
     fontSize: 36,
@@ -336,18 +368,18 @@ Text(
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[h!]
+\begin{figure}[H]
 \centering
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_03_reto2_importes_visibles.png}
-  \caption{Reto 2: Importes monetarios visibles.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_03_reto2_importes_visibles.png}
+  \caption{Reto 2: importes visibles.}
 \end{minipage}
 \hfill
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_04_reto2_importes_ocultos.png}
-  \caption{Reto 2: Modo privado activo (\texttt{••••••}).}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_04_reto2_importes_ocultos.png}
+  \caption{Reto 2: modo privado activo.}
 \end{minipage}
 \end{figure}
 
@@ -358,15 +390,17 @@ Text(
 \subsection{Autoevaluación}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-El botón de ojo conmuta entre visible y enmascarado. & $\boxtimes$ & Figuras 3 y 4 \\
+El botón de ojo conmuta entre visible y enmascarado. & $\boxtimes$ & Figuras 5 y 6 \\
 Al retornar a visible, los montos conservan su precisión y formato. & $\boxtimes$ & Test de widgets OK \\
 El dominio permanece puro sin acoplar flags de visualización. & $\boxtimes$ & Arquitectura Clean \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 % ============================================================================
@@ -415,18 +449,35 @@ class BalanceCubit extends Cubit<BalanceState> {
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[h!]
+\begin{figure}[H]
 \centering
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_05_reto3_estado_carga.png}
-  \caption{Reto 3: Estado de carga con indicador.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_05_reto3_estado_carga.png}
+  \caption{Reto 3: carga (fotograma de una grabación del arranque).}
 \end{minipage}
 \hfill
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_06_reto3_estado_error.png}
-  \caption{Reto 3: Estado de error con reintento.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_05b_reto3_estado_exito.png}
+  \caption{Reto 3: éxito.}
+\end{minipage}
+\end{figure}
+
+El repositorio en memoria nunca falla, por lo que el error se provocó con el punto de entrada \texttt{tool/demo\_error.dart}: ejecuta la misma aplicación inyectando un repositorio que falla en las cargas iniciales.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_06_reto3_estado_error.png}
+  \caption{Reto 3: error provocado, con botón de reintento.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_06b_reto3_reintento_exito.png}
+  \caption{Reto 3: resultado tras pulsar «Reintentar».}
 \end{minipage}
 \end{figure}
 
@@ -437,15 +488,17 @@ class BalanceCubit extends Cubit<BalanceState> {
 \subsection{Autoevaluación}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-La fase inicial de consulta presenta indicador de progreso circular. & $\boxtimes$ & Figura 5 \\
-El fallo de red despliega vista amigable con botón de reintento. & $\boxtimes$ & Figura 6 \\
+La fase inicial de consulta presenta indicador de progreso circular. & $\boxtimes$ & Figura 7 \\
+El fallo de red despliega vista amigable con botón de reintento. & $\boxtimes$ & Figuras 9 y 10 \\
 Las pruebas unitarias con \texttt{blocTest} validan ambos flujos. & $\boxtimes$ & 100\% pruebas aprobadas \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 % ============================================================================
@@ -457,7 +510,7 @@ Las pruebas unitarias con \texttt{blocTest} validan ambos flujos. & $\boxtimes$ 
 Permitir al usuario personalizar el acento cromático de la aplicación mediante la selección de colores semilla armónicos compatibles con el algoritmo Material 3 (\texttt{ColorScheme.fromSeed}), aplicando los cambios de forma reactiva sin reconstrucciones innecesarias del árbol de widgets.
 
 \subsection{Diseño de la solución}
-Se extendió \texttt{ThemeState} con la propiedad inmutable \texttt{Color seedColor}. Se configuró una paleta institucional de 5 opciones balanceadas: Granate UNSAAC (\texttt{\#7A1F2B}), Azul Andino (\texttt{\#1E88E5}), Verde Valle (\texttt{\#43A047}), Púrpura Imperial (\texttt{\#8E24AA}) y Naranja Qorikancha (\texttt{\#FB8C00}). Para el modal de selección se utilizó \texttt{BlocSelector}, garantizando que la apertura y marcado del color activo no provoque relanzamientos de widgets ajenos.
+Se extendió \texttt{ThemeState} con la propiedad inmutable \texttt{Color seedColor}. Se configuró una paleta institucional de 5 opciones balanceadas: Granate UNSAAC (\texttt{\#7A1F2B}), Azul Andino (\texttt{\#1565C0}), Verde Esmeralda (\texttt{\#2E7D32}), Ámbar Imperial (\texttt{\#E65100}) y Morado Cusco (\texttt{\#6A1B9A}). Para el modal de selección se utilizó \texttt{BlocSelector}, garantizando que la apertura y marcado del color activo no provoque relanzamientos de widgets ajenos.
 
 \subsection{Implementación}
 \begin{lstlisting}[caption={Generacion dinamica de ColorScheme y modal selector.}]
@@ -480,18 +533,38 @@ static ThemeData _build(Brightness brightness, Color seedColor) {
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[h!]
+\begin{figure}[H]
 \centering
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_07_reto4_color_azul.png}
-  \caption{Reto 4: Color Azul aplicado en claro.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07_reto4_color_azul.png}
+  \caption{Azul, claro.}
 \end{minipage}
 \hfill
-\begin{minipage}{0.48\textwidth}
+\begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=0.88\textwidth]{imagenes/figura_08_reto4_selector_color_oscuro.png}
-  \caption{Reto 4: Selector modal de colores en oscuro.}
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07b_reto4_azul_oscuro.png}
+  \caption{Azul, oscuro.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.235\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07c_reto4_verde_claro.png}
+  \caption{Verde, claro.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.235\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_08b_reto4_verde_oscuro.png}
+  \caption{Verde, oscuro.}
+\end{minipage}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_08_reto4_selector_color_oscuro.png}
+  \caption{Reto 4: selector de color en oscuro, con la selección marcada.}
 \end{minipage}
 \end{figure}
 
@@ -502,15 +575,17 @@ static ThemeData _build(Brightness brightness, Color seedColor) {
 \subsection{Autoevaluación}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
 Dispone de al menos 4 alternativas cromáticas seleccionables. & $\boxtimes$ & 5 colores disponibles \\
-La selección actualiza coherentemente botones, degradados y tarjetas. & $\boxtimes$ & Figuras 7 y 8 \\
+La selección actualiza coherentemente botones, degradados y tarjetas. & $\boxtimes$ & Figuras 11 a 15 \\
 El color seleccionado persiste en disco vía SharedPreferences. & $\boxtimes$ & Tests unitarios OK \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 % ============================================================================
@@ -534,19 +609,20 @@ Declaro que este informe y el código fuente entregado son de mi autoría intele
 \vspace{0.8cm}
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación realizada} \\
 \midrule
-Claude Code (Anthropic) & Corrección del test de capturas, limpieza de 	exttt{flutter analyze}, compilación del APK y revisión del informe & Ejecución propia de 	exttt{flutter analyze}, 	exttt{flutter test} e inspección visual de las capturas \\
+Claude Code (Anthropic) & \parbox[t]{5cm}{Correcciones de pruebas y análisis, configuración de Firebase, compilación, capturas en el emulador y ajustes del informe} & \parbox[t]{4cm}{\texttt{flutter analyze}, \texttt{flutter test} y revisión de las capturas} \\
 Documentación oficial Flutter & Consulta de Material 3 y BLoC & Contraste con SDK 3.41.4 y pruebas \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \vspace{1.0cm}
 \noindent\textbf{Firma del estudiante:} \rule{7cm}{0.4pt} \qquad \textbf{Fecha:} \rule{3cm}{0.4pt}
-ule{3cm}{0.4pt}
 
 % ============================================================================
 % 10. REFERENCIAS
@@ -569,6 +645,7 @@ ule{3cm}{0.4pt}
 
 \begin{table}[h!]
 \centering
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}clc@{}}
 \toprule
 \textbf{N.º} & \textbf{Verificación exigida por la cátedra} & \textbf{Estado} \\
@@ -577,10 +654,11 @@ ule{3cm}{0.4pt}
 2 & \texttt{flutter test} aprueba el 100\% de las baterías unitarias y de widgets. & $\boxtimes$ \\
 3 & El ejecutable Android en modo release (\texttt{wallet\_unsaac.apk}) está generado. & $\boxtimes$ \\
 4 & El código fuente está empaquetado en \texttt{wallet\_unsaac.zip}. & $\boxtimes$ \\
-5 & El informe contiene las 8 capturas en alta definición y con tipografía del sistema. & $\boxtimes$ \\
+5 & El informe contiene capturas reales del emulador, con barra de estado. & $\boxtimes$ \\
 6 & Se cumplió estrictamente la estructura institucional de 10 a 16 páginas. & $\boxtimes$ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Matriz de aseguramiento de calidad final.}
 \end{table}
 
