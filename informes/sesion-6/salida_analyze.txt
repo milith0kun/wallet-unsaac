@@ -1,0 +1,26 @@
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Analyzing wallet_unsaac...                                      
+No issues found! (ran in 2.7s)

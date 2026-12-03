@@ -170,9 +170,9 @@ Repositorio institucional & \url{https://github.com/milith0kun/wallet-unsaac} \\
 % ============================================================================
 \section{Resumen del trabajo}
 
-En el presente informe técnico se documenta el desarrollo, verificación empírica y arquitectura modular de la aplicación móvil \textbf{Wallet UNSAAC}, desarrollada sobre el framework Flutter y el lenguaje Dart. La solución implementa estrictamente una arquitectura en capas inspirada en Clean Architecture (separación en \textit{domain}, \textit{data} y \textit{presentation}), desacoplando por completo las reglas de negocio de la infraestructura y del framework visual. Se resolvieron en su totalidad los cuatro retos individuales propuestos por la cátedra: (1) persistencia asíncrona del modo de tema mediante \texttt{SharedPreferences} con carga previa a \texttt{runApp} para mitigar parpadeos de luminancia; (2) encapsulación de la privacidad visual de montos y transacciones a través de un \texttt{PrivacyCubit} que reemplaza las cifras por máscaras sin mutar los datos de dominio; (3) modelado estricto del ciclo de vida del saldo mediante una clase sellada \texttt{BalanceState} (\texttt{Initial}, \texttt{Loading}, \texttt{Success}, \texttt{Failure}) y verificación de \texttt{isClosed}; y (4) personalización dinámica del color semilla institucional Material 3 con actualización granular de UI vía \texttt{BlocSelector}. La robustez fue certificada mediante 14 pruebas automatizadas de la aplicación, todas aprobadas y capturas tomadas de la aplicación en ejecución en un emulador Android.
+Este informe explica cómo construí Wallet UNSAAC, una aplicación Android hecha con Flutter que muestra el saldo y los movimientos de un estudiante. El código está separado en tres partes: las reglas del negocio (\textit{domain}), el origen de los datos (\textit{data}) y las pantallas (\textit{presentation}). Resolví los cuatro retos de la guía. Primero, la aplicación recuerda si elegiste el tema claro u oscuro, incluso después de cerrarla. Segundo, un botón permite ocultar todos los importes de la pantalla. Tercero, el saldo muestra qué está pasando: si se está cargando, si se cargó bien o si hubo un error, y en ese caso se puede reintentar. Cuarto, se puede elegir el color principal de la aplicación. Para comprobarlo ejecuté 14 pruebas automáticas, todas aprobadas, y tomé capturas de la aplicación funcionando en un emulador Android.
 
-\noindent\textbf{Palabras clave:} BLoC/Cubit; Persistencia Asíncrona; Clean Architecture; Material 3; State Machine.
+\noindent\textbf{Palabras clave:} Flutter; BLoC/Cubit; arquitectura por capas; Material 3; Firebase.
 
 % ============================================================================
 % 3. ENTORNO Y VERIFICACIONES
@@ -195,7 +195,7 @@ OpenJDK & 21.0.11 LTS & \texttt{java -version} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Matriz de herramientas del entorno de compilación.}
+\caption{Herramientas usadas y comando con el que comprobé su versión.}
 \end{table}
 
 \subsection{Comandos ejecutados}
@@ -213,11 +213,11 @@ OpenJDK & 21.0.11 LTS & \texttt{java -version} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Verificaciones formales de calidad sobre el repositorio.}
+\caption{Comandos que ejecuté para revisar el proyecto.}
 \end{table}
 
 \subsection{Estructura del repositorio}
-El proyecto se organizó bajo el patrón de arquitectura limpia por características (\textit{feature-first}):
+El código está ordenado por funcionalidad y, dentro de ella, por capas:
 
 \begin{lstlisting}[language=bash,numbers=none]
 wallet_unsaac/
@@ -256,10 +256,10 @@ Al final de la pantalla principal, la tarjeta de estado confirma la inicializaci
 \section{Reto 1 — Tema persistente entre sesiones}
 
 \subsection{Objetivo y alcance}
-Garantizar la persistencia del modo de visualización (\texttt{light}, \texttt{dark}, \texttt{system}) en el almacenamiento local del dispositivo mediante \texttt{SharedPreferences}, asegurando que la preferencia seleccionada se restaure de forma transparente al reabrir la aplicación sin provocar destellos perceptibles de interfaz.
+Que la aplicación recuerde el tema elegido (claro, oscuro o el del sistema) y lo aplique al volver a abrirla, sin que se vea un cambio brusco de colores al arrancar.
 
 \subsection{Diseño de la solución}
-Se diseñó la clase \texttt{ThemePreferences} en la capa \texttt{core/theme/}, encargada de encapsular las operaciones de lectura y escritura del enum \texttt{ThemeMode} mediante su propiedad serializable \texttt{name}. Para evitar el fenómeno de parpadeo (\textit{theme flicker}), el método \texttt{loadThemeMode()} se ejecuta en la rutina \texttt{main()} de forma previa a la invocación de \texttt{runApp()}. Si la clave en disco no existe o contiene una cadena corrupta, el método recurre defensivamente a \texttt{ThemeMode.system}.
+La clase \texttt{ThemePreferences} se encarga de guardar y leer el tema en el teléfono con \texttt{SharedPreferences}. La lectura se hace en \texttt{main()}, antes de dibujar la primera pantalla; así no aparece primero un tema y luego otro. Si no hay nada guardado, o el valor está dañado, se usa el tema del sistema.
 
 \subsection{Implementación}
 \begin{lstlisting}[caption={Persistencia y fallback defensivo en ThemePreferences.}]
@@ -292,10 +292,10 @@ class ThemePreferences {
 \end{lstlisting}
 
 \subsection{Pruebas ejecutadas}
-Se implementaron 4 pruebas unitarias en \texttt{test/core/theme/theme\_preferences\_test.dart} utilizando \texttt{SharedPreferences.setMockInitialValues}: (1) verificación del valor predeterminado \texttt{system}, (2) serialización y lectura de \texttt{dark}, (3) recuperación resiliente ante valores no reconocidos, y (4) persistencia de enteros de color.
+En \texttt{test/core/theme/theme\_preferences\_test.dart} hay 4 pruebas: que sin datos guardados se use el tema del sistema, que el tema oscuro se guarde y se recupere, que un valor no reconocido no rompa la aplicación y que el color elegido también se guarde.
 
 \subsection{Evidencias}
-Todas las capturas se tomaron con \texttt{adb} sobre la aplicación compilada en modo release, ejecutándose en un emulador Android (1080×2400).
+Las capturas son de la aplicación instalada en un emulador Android.
 
 \begin{figure}[H]
 \centering
@@ -319,8 +319,8 @@ Todas las capturas se tomaron con \texttt{adb} sobre la aplicación compilada en
 \end{figure}
 
 \subsection{Dificultades y decisiones}
-\textbf{Dificultad:} Si la carga de SharedPreferences se realiza dentro del \texttt{initState} del widget raíz, Flutter dibuja primero el fotograma por defecto en modo claro y medio segundo después conmuta a oscuro, degradando la experiencia de usuario.\\
-\textbf{Solución:} Se configuró \texttt{WidgetsFlutterBinding.ensureInitialized()} en \texttt{main.dart} y se esperó la promesa de almacenamiento antes de instanciar \texttt{WalletApp}.
+\textbf{Dificultad:} si el tema se lee después de dibujar la pantalla, la aplicación aparece primero en claro y un momento después cambia a oscuro. \\
+\textbf{Solución:} en \texttt{main.dart} se llama a \texttt{WidgetsFlutterBinding.ensureInitialized()} y se espera a leer el tema antes de mostrar la aplicación.
 
 \subsection{Autoevaluación}
 \begin{table}[h!]
@@ -330,9 +330,9 @@ Todas las capturas se tomaron con \texttt{adb} sobre la aplicación compilada en
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-El modo sobrevive al reinicio completo de la aplicación. & $\boxtimes$ & Figura 4 y tests \\
-Sin valor previo almacenado, el arranque es \texttt{ThemeMode.system}. & $\boxtimes$ & Test automatizado \\
-Cero advertencias de linter y código defensivo con fallback. & $\boxtimes$ & \texttt{flutter analyze} limpio \\
+El tema se mantiene al cerrar y abrir la aplicación. & $\boxtimes$ & Figura 4 y tests \\
+Sin nada guardado, se usa el tema del sistema. & $\boxtimes$ & Test automatizado \\
+Un valor dañado no rompe la aplicación. & $\boxtimes$ & Prueba automática \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -344,10 +344,10 @@ Cero advertencias de linter y código defensivo con fallback. & $\boxtimes$ & \t
 \section{Reto 2 — Saldo privado}
 
 \subsection{Objetivo y alcance}
-Incorporar un control interactivo de privacidad que permita ofuscar el saldo principal y el detalle de importes de cada movimiento mediante caracteres discretos (\texttt{••••••}), manteniendo en memoria la integridad de los datos numéricos y sin alterar las entidades de dominio.
+Añadir un botón que oculte el saldo y los importes de cada movimiento, reemplazándolos por puntos (\texttt{••••••}), sin modificar los datos.
 
 \subsection{Diseño de la solución}
-La privacidad es una preocupación netamente visual (\textit{presentation layer concern}). No debe guardarse en las entidades de la base de datos ni mutar el modelo \texttt{WalletSummary}. Se construyó un \texttt{PrivacyCubit} que emite estados inmutables \texttt{PrivacyState(hidden: bool)}. En la tarjeta de saldo y en los listados de movimientos, los widgets consultan este estado y deciden si renderizar la cadena formateada por \texttt{MoneyFormat.soles()} o la máscara de privacidad.
+Ocultar importes solo cambia lo que se ve, así que los datos no se tocan. Un \texttt{PrivacyCubit} guarda si los importes están ocultos o no. La tarjeta de saldo y la lista consultan ese valor y deciden si escriben la cifra o los puntos.
 
 \subsection{Implementación}
 \begin{lstlisting}[caption={Conmutación de privacidad en PrivacyCubit y renderizado en BalanceCard.}]
@@ -384,8 +384,8 @@ Text(
 \end{figure}
 
 \subsection{Dificultades y decisiones}
-\textbf{Dificultad:} Ocultar únicamente el saldo principal dejaba expuestos los montos individuales en la lista inferior de transacciones, rompiendo el propósito de confidencialidad en espacios públicos.\\
-\textbf{Solución:} Se propagó el estado \texttt{PrivacyState} a \texttt{MovementTile}, ocultando homogéneamente todos los montos de la pantalla.
+\textbf{Dificultad:} ocultar solo el saldo principal dejaba a la vista los importes de la lista. \\
+\textbf{Solución:} cada fila de la lista (\texttt{MovementTile}) recibe el mismo valor, de modo que todos los importes se ocultan a la vez.
 
 \subsection{Autoevaluación}
 \begin{table}[h!]
@@ -395,9 +395,9 @@ Text(
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-El botón de ojo conmuta entre visible y enmascarado. & $\boxtimes$ & Figuras 5 y 6 \\
-Al retornar a visible, los montos conservan su precisión y formato. & $\boxtimes$ & Test de widgets OK \\
-El dominio permanece puro sin acoplar flags de visualización. & $\boxtimes$ & Arquitectura Clean \\
+El botón del ojo oculta y muestra los importes. & $\boxtimes$ & Figuras 5 y 6 \\
+Al mostrarlos de nuevo, las cifras son las mismas. & $\boxtimes$ & Test de widgets OK \\
+Los datos no cambian al ocultar. & $\boxtimes$ & Revisión del código \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -409,15 +409,15 @@ El dominio permanece puro sin acoplar flags de visualización. & $\boxtimes$ & A
 \section{Reto 3 — Saldo con estados de carga, éxito y error}
 
 \subsection{Objetivo y alcance}
-Sustituir el patrón rudimentario \texttt{FutureBuilder} por una máquina de estados reactiva e inmutable administrada mediante un \texttt{BalanceCubit}, modelando con precisión las fases de carga asíncrona, éxito con datos y fallo con capacidad de reintento.
+Que la pantalla muestre claramente en qué situación está el saldo: cargando, cargado o con error, y que ante un error se pueda reintentar.
 
 \subsection{Diseño de la solución}
-Se utilizó una clase sellada (\texttt{sealed class BalanceState}) que habilita el chequeo exhaustivo en tiempo de compilación mediante sentencias de control \texttt{switch}. Los estados definidos son:
+Las situaciones posibles se definen con una clase sellada, \texttt{BalanceState}. La ventaja es que Dart avisa al compilar si la pantalla olvida tratar alguna. Los estados son:
 \begin{enumerate}[itemsep=1pt]
-  \item \texttt{BalanceInitial}: Estado inactivo previo al primer llamado.
-  \item \texttt{BalanceLoading}: Transición activa mientras el repositorio resuelve el \texttt{Future}.
-  \item \texttt{BalanceSuccess}: Contiene la entidad inmutable \texttt{WalletSummary}.
-  \item \texttt{BalanceFailure}: Encapsula el mensaje legible del error y permite reintentar.
+  \item \texttt{BalanceInitial}: todavía no se pidió nada.
+  \item \texttt{BalanceLoading}: se están leyendo los datos.
+  \item \texttt{BalanceSuccess}: los datos llegaron y se muestran.
+  \item \texttt{BalanceFailure}: hubo un error; se muestra un mensaje y el botón «Reintentar».
 \end{enumerate}
 
 \subsection{Implementación}
@@ -464,7 +464,7 @@ class BalanceCubit extends Cubit<BalanceState> {
 \end{minipage}
 \end{figure}
 
-El repositorio en memoria nunca falla, por lo que el error se provocó con el punto de entrada \texttt{tool/demo\_error.dart} (rama \texttt{sesion-01} del repositorio): ejecuta la misma aplicación inyectando un repositorio que falla en las cargas iniciales.
+Los datos de esta sesión están en memoria y nunca fallan, así que para mostrar el error preparé una versión de arranque especial, \texttt{tool/demo\_error.dart} (rama \texttt{sesion-01} del repositorio). Es la misma aplicación, pero con datos que fallan a propósito al inicio.
 
 \begin{figure}[H]
 \centering
@@ -482,8 +482,8 @@ El repositorio en memoria nunca falla, por lo que el error se provocó con el pu
 \end{figure}
 
 \subsection{Dificultades y decisiones}
-\textbf{Dificultad:} En pruebas asíncronas o al cerrar la pantalla mientras la petición HTTP/memoria sigue en vuelo, llamar a \texttt{emit()} provoca una excepción \texttt{Bad state: Cannot emit new states after calling close}.\\
-\textbf{Solución:} Se añadieron guardas condicionales tempranas \texttt{if (isClosed) return;} antes de emitir los estados resolutivos.
+\textbf{Dificultad:} si la pantalla se cierra mientras los datos todavía se están cargando, al llegar la respuesta se produce el error \texttt{Cannot emit new states after calling close}. \\
+\textbf{Solución:} antes de publicar el resultado se comprueba \texttt{if (isClosed) return;}.
 
 \subsection{Autoevaluación}
 \begin{table}[h!]
@@ -493,9 +493,9 @@ El repositorio en memoria nunca falla, por lo que el error se provocó con el pu
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-La fase inicial de consulta presenta indicador de progreso circular. & $\boxtimes$ & Figura 7 \\
-El fallo de red despliega vista amigable con botón de reintento. & $\boxtimes$ & Figuras 9 y 10 \\
-Las pruebas unitarias con \texttt{blocTest} validan ambos flujos. & $\boxtimes$ & 100\% pruebas aprobadas \\
+Mientras carga se ve un indicador circular. & $\boxtimes$ & Figura 7 \\
+Ante un error se ve un mensaje y «Reintentar». & $\boxtimes$ & Figuras 9 y 10 \\
+Las pruebas comprueban el éxito y el error. & $\boxtimes$ & 100\% pruebas aprobadas \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -507,10 +507,10 @@ Las pruebas unitarias con \texttt{blocTest} validan ambos flujos. & $\boxtimes$ 
 \section{Reto 4 — Color semilla configurable}
 
 \subsection{Objetivo y alcance}
-Permitir al usuario personalizar el acento cromático de la aplicación mediante la selección de colores semilla armónicos compatibles con el algoritmo Material 3 (\texttt{ColorScheme.fromSeed}), aplicando los cambios de forma reactiva sin reconstrucciones innecesarias del árbol de widgets.
+Que el usuario pueda elegir el color principal de la aplicación y que el cambio se vea al instante.
 
 \subsection{Diseño de la solución}
-Se extendió \texttt{ThemeState} con la propiedad inmutable \texttt{Color seedColor}. Se configuró una paleta institucional de 5 opciones balanceadas: Granate UNSAAC (\texttt{\#7A1F2B}), Azul Andino (\texttt{\#1565C0}), Verde Esmeralda (\texttt{\#2E7D32}), Ámbar Imperial (\texttt{\#E65100}) y Morado Cusco (\texttt{\#6A1B9A}). Para el modal de selección se utilizó \texttt{BlocSelector}, garantizando que la apertura y marcado del color activo no provoque relanzamientos de widgets ajenos.
+El estado del tema guarda ahora también un color (\texttt{seedColor}). A partir de ese color, Material 3 calcula el resto de la paleta. Se ofrecen cinco: Granate UNSAAC (\texttt{\#7A1F2B}), Azul Andino (\texttt{\#1565C0}), Verde Esmeralda (\texttt{\#2E7D32}), Ámbar Imperial (\texttt{\#E65100}) y Morado Cusco (\texttt{\#6A1B9A}). En el selector se usa \texttt{BlocSelector} para que cada círculo se vuelva a dibujar solo cuando cambia su propia selección.
 
 \subsection{Implementación}
 \begin{lstlisting}[caption={Generacion dinamica de ColorScheme y modal selector.}]
@@ -569,8 +569,8 @@ static ThemeData _build(Brightness brightness, Color seedColor) {
 \end{figure}
 
 \subsection{Dificultades y decisiones}
-\textbf{Dificultad:} Cambiar el color semilla en caliente requería refrescar toda la aplicación sin reiniciar el estado de los cubits de saldo y privacidad.\\
-\textbf{Solución:} \texttt{ThemeCubit} se colocó como proveedor hermano en el nivel superior de \texttt{MultiBlocProvider}, permitiendo que \texttt{MaterialApp} reaccione inmediatamente a los cambios de esquema sin tocar la memoria de las transacciones.
+\textbf{Dificultad:} cambiar el color debía repintar toda la aplicación sin perder el saldo cargado ni la opción de ocultar importes. \\
+\textbf{Solución:} el \texttt{ThemeCubit} es independiente de los otros dos; \texttt{MaterialApp} escucha sus cambios y el resto del estado no se toca.
 
 \subsection{Autoevaluación}
 \begin{table}[h!]
@@ -580,9 +580,9 @@ static ThemeData _build(Brightness brightness, Color seedColor) {
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Cumple} & \textbf{Evidencia} \\
 \midrule
-Dispone de al menos 4 alternativas cromáticas seleccionables. & $\boxtimes$ & 5 colores disponibles \\
-La selección actualiza coherentemente botones, degradados y tarjetas. & $\boxtimes$ & Figuras 11 a 15 \\
-El color seleccionado persiste en disco vía SharedPreferences. & $\boxtimes$ & Tests unitarios OK \\
+Hay al menos cuatro colores para elegir. & $\boxtimes$ & 5 colores disponibles \\
+Botones y tarjetas cambian con el color. & $\boxtimes$ & Figuras 11 a 15 \\
+El color elegido queda guardado. & $\boxtimes$ & Tests unitarios OK \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -594,9 +594,9 @@ El color seleccionado persiste en disco vía SharedPreferences. & $\boxtimes$ & 
 \section{Conclusiones y aprendizajes}
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
-    \item \textbf{Desacoplamiento arquitectónico verificable:} La separación rigurosa entre entidades de dominio puras (\texttt{Movement}, \texttt{WalletSummary}) y estados efímeros de presentación (\texttt{PrivacyState}) demostró que las interfaces móviles modernas pueden transformarse y proteger datos sensibles sin alterar la lógica de cálculo financiero.
-    \item \textbf{Determinismo reactivo con State Machines:} La sustitución de variables booleanas dispersas por clases selladas (\texttt{sealed class BalanceState}) eliminó la posibilidad de estados incoherentes (como mostrar simultáneamente un spinner y una tarjeta de saldo), reduciendo las fallas en tiempo de ejecución a cero.
-    \item \textbf{Ergonomía visual y persistencia transparente:} La sincronización síncrona en el arranque con \texttt{ThemePreferences} combinada con la armonización algorítmica de Material 3 (\texttt{ColorScheme.fromSeed}) garantiza una experiencia de usuario sobria, personalizable e institucional acorde a los más altos estándares de desarrollo móvil en Flutter.
+    \item Separar los datos de las pantallas permitió añadir la opción de ocultar importes sin cambiar los cálculos del saldo.
+    \item Definir los estados de forma explícita evita situaciones contradictorias, como ver el indicador de carga y el saldo al mismo tiempo.
+    \item Leer las preferencias antes de dibujar la primera pantalla evita el cambio brusco de tema al abrir la aplicación.
 \end{enumerate}
 
 % ============================================================================
@@ -604,17 +604,18 @@ El color seleccionado persiste en disco vía SharedPreferences. & $\boxtimes$ & 
 % ============================================================================
 \section{Declaración de originalidad y uso de herramientas de IA}
 
-Declaro que este informe y el código fuente entregado son de mi autoría intelectual, que comprendo cada componente y decisión de diseño adoptada, y que las fuentes bibliográficas han sido debidamente consignadas conforme a la ética académica de la Universidad Nacional de San Antonio Abad del Cusco.
+Para este trabajo usé asistentes de inteligencia artificial, detallados en la siguiente tabla. Me corresponde revisar y poder explicar el código y el contenido que entrego.
 
 \vspace{0.8cm}
 \begin{table}[h!]
 \centering
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}p{4.6cm}p{5cm}p{4.4cm}@{}}
 \toprule
 \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación realizada} \\
 \midrule
-Claude Code (Anthropic) & \parbox[t]{5cm}{Correcciones de pruebas y análisis, configuración de Firebase, compilación, capturas en el emulador y ajustes del informe} & \parbox[t]{4cm}{\texttt{flutter analyze}, \texttt{flutter test} y revisión de las capturas} \\
+Asistente Antigravity / Gemini & Generación de scripts & Ejecución de las pruebas \\
+Claude Code (Anthropic) & \raggedright Correcciones, configuración de Firebase, compilación, capturas en el emulador y redacción de este informe & \raggedright \texttt{flutter analyze}, \texttt{flutter test} y revisión de las capturas \tabularnewline
 Documentación oficial Flutter & Consulta de Material 3 y BLoC & Contraste con SDK 3.41.4 y pruebas \\
 \bottomrule
 \end{tabular}
@@ -659,7 +660,7 @@ Documentación oficial Flutter & Consulta de Material 3 y BLoC & Contraste con S
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Matriz de aseguramiento de calidad final.}
+\caption{Lista de comprobación antes de entregar.}
 \end{table}
 
 \end{document}
