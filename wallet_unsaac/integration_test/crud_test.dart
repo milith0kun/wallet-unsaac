@@ -56,10 +56,9 @@ void main() {
       find.widgetWithText(TextFormField, 'Título'),
       'Libro de redes',
     );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Categoría'),
-      'Educación',
-    );
+    await hideKeyboard(tester);
+    await tester.tap(find.byKey(const Key('category')));
+    await tapText(tester, 'Educación');
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Monto (S/)'),
       '45.50',

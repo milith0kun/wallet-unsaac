@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wallet_unsaac/core/utils/money.dart';
+import 'package:wallet_unsaac/core/widgets/empty_state.dart';
+import 'package:wallet_unsaac/features/wallet/domain/categories.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/cubits/privacy_cubit.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/widgets/category_icons.dart';
 import 'package:wallet_unsaac/features/wallet/domain/entities/wallet_summary.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_bloc.dart';
@@ -26,24 +30,37 @@ class _TrashPageState extends State<TrashPage> {
       stream: _trash,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const Center(child: Text('No se pudo leer la papelera.'));
+          return const EmptyState(
+            icon: Icons.error_outline_rounded,
+            title: 'No se pudo leer la papelera.',
+            message: 'Revisa la conexión y vuelve a abrirla.',
+          );
         }
         final summary = snapshot.data;
         if (summary == null) {
           return const Center(child: CircularProgressIndicator());
         }
         if (summary.isEmpty) {
-          return const Center(child: Text('La papelera está vacía.'));
+          return const EmptyState(
+            icon: Icons.delete_outline_rounded,
+            title: 'La papelera está vacía.',
+            message: 'Los movimientos que elimines aparecerán aquí.',
+          );
         }
+        final hidden = context.watch<PrivacyCubit>().state.hidden;
         return ListView.builder(
+          padding: const EdgeInsets.all(16),
           itemCount: summary.movements.length,
           itemBuilder: (context, index) {
             final m = summary.movements[index];
             final bloc = context.read<MovementsBloc>();
-            return ListTile(
-              key: ValueKey(m.id),
+            final tile = ListTile(
+              leading: CircleAvatar(child: Icon(categoryIcon(m.category))),
               title: Text(m.title),
-              subtitle: Text(MoneyFormat.soles(m.amount)),
+              subtitle: Text(
+                '${hidden ? '••••••' : MoneyFormat.soles(m.amount)} · '
+                '${categoryLabel(m.category)}',
+              ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -79,6 +96,7 @@ class _TrashPageState extends State<TrashPage> {
                 ],
               ),
             );
+            return Card(key: ValueKey(m.id), child: tile);
           },
         );
       },

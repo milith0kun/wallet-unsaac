@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const movement = '/movement/:id';
   static const trash = '/trash';
+  static const stats = '/stats';
 
   static const splashName = 'splash';
   static const loginName = 'login';
@@ -18,6 +19,7 @@ abstract final class AppRoutes {
   static const settingsSectionName = 'settings-section';
   static const movementName = 'movement';
   static const trashName = 'trash';
+  static const statsName = 'stats';
 
   static bool isPublic(String path) =>
       path == splash || path == login || path == register;
@@ -26,6 +28,7 @@ abstract final class AppRoutes {
       path == home ||
       path == profile ||
       path == trash ||
+      path == stats ||
       path == settings ||
       path.startsWith('$settings/') ||
       path.startsWith('/movement/');
