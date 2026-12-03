@@ -102,6 +102,9 @@
 \usepackage{float}
 \usepackage{adjustbox}
 \setcounter{tocdepth}{1}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
 \begin{document}
 
 % ============================================================================
@@ -241,12 +244,18 @@ wallet_unsaac/
 \subsection{Conexión con Firebase}
 Al final de la pantalla principal, la tarjeta de estado confirma la inicialización de Firebase (proyecto \texttt{unsaac-wallet}).
 
-\begin{figure}[H]
-\centering
-\begin{minipage}[t]{0.45\textwidth}
-  \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_09_firebase_conectado.png}
-  \caption{Tarjeta «Firebase: conectado» en el emulador.}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/figura_09_firebase_conectado.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Final de la pantalla principal, con el tema oscuro.
+\item La tarjeta «Firebase: conectado» indica que Firebase arrancó antes de mostrar la aplicación.
+\item Debajo se indica que los movimientos son datos de demostración.
+\end{itemize}
+\caption{Tarjeta «Firebase: conectado» en el emulador.}
 \end{minipage}
 \end{figure}
 
@@ -297,23 +306,23 @@ En \texttt{test/core/theme/theme\_preferences\_test.dart} hay 4 pruebas: que sin
 \subsection{Evidencias}
 Las capturas son de la aplicación instalada en un emulador Android.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.31\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_01_reto1_modo_claro.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_01_reto1_modo_claro.png}
   \caption{Reto 1: modo claro seleccionado.}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.31\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_02a_reto1_oscuro_elegido.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_02a_reto1_oscuro_elegido.png}
   \caption{Reto 1: modo oscuro elegido.}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.31\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_02_reto1_modo_oscuro.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_02_reto1_modo_oscuro.png}
   \caption{Reto 1: app cerrada a la fuerza y reabierta en oscuro.}
 \end{minipage}
 \end{figure}
@@ -368,17 +377,17 @@ Text(
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_03_reto2_importes_visibles.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_03_reto2_importes_visibles.png}
   \caption{Reto 2: importes visibles.}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_04_reto2_importes_ocultos.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_04_reto2_importes_ocultos.png}
   \caption{Reto 2: modo privado activo.}
 \end{minipage}
 \end{figure}
@@ -449,34 +458,34 @@ class BalanceCubit extends Cubit<BalanceState> {
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_05_reto3_estado_carga.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_05_reto3_estado_carga.png}
   \caption{Reto 3: carga (fotograma de una grabación del arranque).}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_05b_reto3_estado_exito.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_05b_reto3_estado_exito.png}
   \caption{Reto 3: éxito.}
 \end{minipage}
 \end{figure}
 
 Los datos de esta sesión están en memoria y nunca fallan, así que para mostrar el error preparé una versión de arranque especial, \texttt{tool/demo\_error.dart} (rama \texttt{sesion-01} del repositorio). Es la misma aplicación, pero con datos que fallan a propósito al inicio.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_06_reto3_estado_error.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_06_reto3_estado_error.png}
   \caption{Reto 3: error provocado, con botón de reintento.}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.42\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_06b_reto3_reintento_exito.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_06b_reto3_reintento_exito.png}
   \caption{Reto 3: resultado tras pulsar «Reintentar».}
 \end{minipage}
 \end{figure}
@@ -533,38 +542,44 @@ static ThemeData _build(Brightness brightness, Color seedColor) {
 \end{lstlisting}
 
 \subsection{Evidencias}
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07_reto4_color_azul.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_07_reto4_color_azul.png}
   \caption{Azul, claro.}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07b_reto4_azul_oscuro.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_07b_reto4_azul_oscuro.png}
   \caption{Azul, oscuro.}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_07c_reto4_verde_claro.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_07c_reto4_verde_claro.png}
   \caption{Verde, claro.}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.235\textwidth}
   \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_08b_reto4_verde_oscuro.png}
+  \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{imagenes/figura_08b_reto4_verde_oscuro.png}
   \caption{Verde, oscuro.}
 \end{minipage}
 \end{figure}
-\begin{figure}[H]
-\centering
-\begin{minipage}[t]{0.45\textwidth}
-  \centering
-  \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{imagenes/figura_08_reto4_selector_color_oscuro.png}
-  \caption{Reto 4: selector de color en oscuro, con la selección marcada.}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/figura_08_reto4_selector_color_oscuro.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Panel «Color de énfasis» abierto desde el icono de la paleta.
+\item Cinco colores para elegir.
+\item El verde está marcado y la pantalla de atrás ya usa ese color.
+\end{itemize}
+\caption{Reto 4: selector de color en oscuro, con la selección marcada.}
 \end{minipage}
 \end{figure}
 
