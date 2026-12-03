@@ -171,11 +171,11 @@ expect((await stored()).single['deletedAt'], isNotNull); // baja
 expect((await stored()).single['deletedAt'], isNull);    // restauración
 \end{lstlisting}
 \begin{figure}[!htbp]\centering
-\shot[0.26]{estado_vacio}\hfill\shot[0.26]{validacion}\hfill\shot[0.26]{formulario}
+\includegraphics[width=0.315\textwidth]{imagenes/estado_vacio.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/validacion.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/formulario.png}
 \caption{Estado vacío, validación y formulario.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\shot[0.26]{alta}\hfill\shot[0.26]{edicion}\hfill\shot[0.26]{confirmacion}
+\includegraphics[width=0.315\textwidth]{imagenes/alta.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/edicion.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/confirmacion.png}
 \caption{Alta (con el indicador «Sincronizando»), edición y confirmación de baja.}
 \end{figure}
 \begin{lstlisting}[title={Prueba de widget del estado vacío y del alta}]
@@ -192,12 +192,22 @@ expect(find.text('Libro'), findsOneWidget);
 \includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
 
 {\small Consola con el resultado de la prueba de reglas, ejecutada en el emulador contra el servicio publicado (de la salida se filtró lo principal: cada regla y el resultado final; los renglones de arriba son un aviso de Flutter sobre un paquete de Windows que no afecta a la prueba). Cada línea dice si una acción se permitió o se denegó. No usé el simulador de la consola que menciona la guía.}
-\begin{figure}[!htbp]\centering
-\shot[0.26]{usuario_b}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/usuario_b.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item El saludo corresponde al segundo usuario de la prueba.
+\item Su saldo, sus ingresos y sus egresos están en cero.
+\item La lista dice «No hay movimientos para mostrar»: no ve lo que guardó el primer usuario.
+\end{itemize}
 \caption{El segundo usuario no ve datos ajenos.}
+\end{minipage}
 \end{figure}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 1 -- Actualización optimista}
 \subsection{Objetivo y alcance}
 Que el cambio se vea de inmediato, sin que queden datos falsos si el guardado falla.
@@ -218,7 +228,7 @@ La aplicación muestra el resultado esperado antes de que el servidor responda, 
   );
 }
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 blocTest<MovementsBloc, MovementsState>(
@@ -245,7 +255,7 @@ Se muestra el estado de sincronización & $\boxtimes$ & Figura \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 2 -- Búsqueda y filtro}
 \subsection{Objetivo y alcance}
 Encontrar movimientos escribiendo una palabra o eligiendo el tipo.
@@ -257,7 +267,7 @@ return matchesType &&
     (m.title.toLowerCase().contains(text) ||
         m.category.toLowerCase().contains(text));
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 act: (b) => b.add(const MovementsQueryChanged('transp')),
@@ -272,9 +282,19 @@ verify: (b) {
 Además, una prueba de pantalla escribe «zzz» y comprueba que aparece el mensaje de lista vacía.
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev1}.
-\begin{figure}[!htbp]\centering
-\shot[0.27]{busqueda_vacia}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/busqueda_vacia.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item En el buscador se escribió «zzz».
+\item Ningún movimiento coincide y se avisa con un mensaje.
+\item El saldo no cambia, porque buscar no modifica los datos.
+\end{itemize}
 \caption{Búsqueda sin resultados.}\label{fig:ev1}
+\end{minipage}
 \end{figure}
 \subsection{Dificultades y decisiones}
 La lista solo dibuja las filas visibles, así que la prueba automática tuvo que desplazarse hasta cada una.
@@ -286,7 +306,7 @@ No rompe el estado vacío & $\boxtimes$ & Figura y prueba \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 3 -- Papelera y restauración}
 \subsection{Objetivo y alcance}
 Poder recuperar los movimientos eliminados.
@@ -296,7 +316,7 @@ La papelera muestra los movimientos eliminados. Al restaurar uno se borra su fec
 \begin{lstlisting}
 Future<WalletSummary> restore(String id) => _patch(id, {'deletedAt': null});
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 blocTest<MovementsBloc, MovementsState>(
@@ -316,7 +336,7 @@ blocTest<MovementsBloc, MovementsState>(
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev2}.
 \begin{figure}[!htbp]\centering
-\shot[0.27]{papelera}\qquad\shot[0.27]{restaurado}
+\includegraphics[width=0.35\textwidth]{imagenes/papelera.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/restaurado.png}
 \caption{Papelera y movimiento restaurado.}\label{fig:ev2}
 \end{figure}
 \subsection{Dificultades y decisiones}
@@ -329,21 +349,21 @@ El id se conserva & $\boxtimes$ & Prueba \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \section{Mejoras fuera de la guía: rediseño y Resumen}
 Estas funciones no las pide la guía ni forman parte de los retos.
 \subsection{Rediseño de la aplicación}
 La billetera saluda al usuario por su nombre (o por la primera parte de su correo), agrupa los movimientos por día («Hoy», «Ayer» o la fecha), sugiere categorías con icono y solo avisa del modo sin conexión a Firebase cuando corresponde. Las categorías se guardan como texto, así que los movimientos antiguos siguen funcionando. También renové el detalle, el perfil y los ajustes.
 \begin{figure}[!htbp]\centering
-\shot[0.26]{billetera_vacia}\hfill\shot[0.26]{billetera_datos}\hfill\shot[0.26]{billetera_lista}
+\includegraphics[width=0.315\textwidth]{imagenes/billetera_vacia.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/billetera_datos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/billetera_lista.png}
 \caption{Billetera vacía, con datos y agrupada por fecha.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\shot[0.26]{detalle}\hfill\shot[0.26]{perfil}\hfill\shot[0.26]{papelera_datos}
+\includegraphics[width=0.315\textwidth]{imagenes/detalle.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/perfil.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/papelera_datos.png}
 \caption{Detalle, perfil y papelera.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\shot[0.23]{ajustes}\hfill\shot[0.23]{ajustes_privacidad}\hfill\shot[0.23]{ajustes_apariencia}\hfill\shot[0.23]{ajustes_oscuro}
+\includegraphics[width=0.238\textwidth]{imagenes/ajustes.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_privacidad.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_apariencia.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_oscuro.png}
 \caption{Ajustes, privacidad y apariencia en modo claro y oscuro.}
 \end{figure}
 
@@ -380,11 +400,11 @@ String categoryLabel(String category) =>
 \subsection{Pestaña Resumen}
 Muestra los totales del mes, en qué categorías se gastó o se ganó y una comparación de seis meses. Usa los datos que la aplicación ya tiene, sin pedirlos otra vez ni guardar nada nuevo. No le afectan la búsqueda ni el filtro, respeta la opción de ocultar importes y suma en céntimos para evitar errores de redondeo. Las gráficas van acompañadas de sus cifras.
 \begin{figure}[!htbp]\centering
-\shot[0.26]{resumen_gastos}\hfill\shot[0.26]{resumen_ingresos}\hfill\shot[0.26]{resumen_seis_meses}
+\includegraphics[width=0.315\textwidth]{imagenes/resumen_gastos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/resumen_ingresos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/resumen_seis_meses.png}
 \caption{Gastos por categoría, comparación de seis meses y su detalle en cifras.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\shot[0.23]{resumen_vacio}\hfill\shot[0.23]{resumen_mes_anterior}\hfill\shot[0.23]{resumen_oculto}\hfill\shot[0.23]{resumen_oscuro}
+\includegraphics[width=0.238\textwidth]{imagenes/resumen_vacio.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_mes_anterior.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_oculto.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_oscuro.png}
 \caption{Estado vacío, mes anterior, importes ocultos y modo oscuro.}
 \end{figure}
 

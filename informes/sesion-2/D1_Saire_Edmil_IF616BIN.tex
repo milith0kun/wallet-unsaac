@@ -87,9 +87,20 @@ Flutter & 3.41.4 \\ Dart & 3.11.1 \\ flutter\_bloc & 9.1.1 \\ bloc\_test & 10.0.
 
 \noindent{\small Consola al final de \texttt{flutter test}: pasaron las 30 pruebas.}
 \subsection{Aplicación en el emulador}
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.38\textwidth,keepaspectratio]{imagenes/app_inicio.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/app_inicio.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Saldo disponible de S/ 1,274.60, con el total de ingresos y de egresos.
+\item Botones para registrar un ingreso o un egreso.
+\item Filtro «Todos, Ingresos, Egresos» y botón «Vaciar».
+\item Lista de movimientos; cada uno tiene un menú para editarlo o eliminarlo.
+\end{itemize}
 \caption{Saldo y lista de movimientos.}
+\end{minipage}
 \end{figure}
 \subsection{Flujo BLoC}
 Los \textbf{eventos} describen lo que se pide: \texttt{MovementsStarted}, \texttt{MovementAdded}, \texttt{MovementUpdated}, \texttt{MovementRemoved}, \texttt{MovementsCleared} y \texttt{MovementsFilterChanged}. Los \textbf{estados} describen lo que la pantalla muestra: \texttt{MovementsInitial}, \texttt{MovementsLoading}, \texttt{MovementsReady} y \texttt{MovementsFailure}.
@@ -172,7 +183,7 @@ blocTest<MovementsBloc, MovementsState>(
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev1}.
 \begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/app_edicion.png}\hfill\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/reto1_editado.png}
+\includegraphics[width=0.35\textwidth]{imagenes/app_edicion.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/reto1_editado.png}
 \caption{Formulario de edición y resultado tras cambiar un sueldo de S/ 1200 a S/ 1500.}\label{fig:ev1}
 \end{figure}
 
@@ -214,9 +225,19 @@ blocTest<MovementsBloc, MovementsState>(
 \end{lstlisting}
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev2}.
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/reto2_guardando.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/reto2_guardando.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Debajo de la tarjeta aparece «Guardando…» con una barra de progreso.
+\item La lista y los botones siguen en pantalla mientras tanto.
+\item El saldo todavía es S/ 1,274.60 porque el guardado no ha terminado.
+\end{itemize}
 \caption{Indicador «Guardando…». Captura obtenida con un repositorio temporal que retrasa el alta.}\label{fig:ev2}
+\end{minipage}
 \end{figure}
 
 \subsection{Dificultades y decisiones}
@@ -271,9 +292,19 @@ testWidgets('reto 3: un fallo de alta muestra SnackBar y deja la lista', (
 \end{lstlisting}
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev3}.
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/reto3_error.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/reto3_error.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Abajo aparece el aviso «No se pudo registrar el movimiento.»
+\item El mismo aviso ofrece el botón «Reintentar».
+\item La lista anterior sigue visible y el saldo no cambió.
+\end{itemize}
 \caption{Aviso con «Reintentar». Captura obtenida con un repositorio temporal que falla al guardar.}\label{fig:ev3}
+\end{minipage}
 \end{figure}
 
 \subsection{Dificultades y decisiones}
@@ -326,9 +357,19 @@ blocTest<MovementsBloc, MovementsState>(
 \end{lstlisting}
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev4}.
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/app_filtro.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/app_filtro.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Está marcado el filtro «Egresos».
+\item La lista muestra solo gastos.
+\item El saldo sigue en S/ 1,274.60, porque filtrar no modifica los datos.
+\end{itemize}
 \caption{Filtro de egresos; el saldo total no cambia.}\label{fig:ev4}
+\end{minipage}
 \end{figure}
 
 \subsection{Dificultades y decisiones}

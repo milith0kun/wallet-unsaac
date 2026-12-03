@@ -102,11 +102,11 @@ Pedir recuperación de contraseña & Mensaje genérico \\
 \bottomrule
 \end{tabularx}
 \begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/registro.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/sesion_iniciada.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/sesion_persistente.png}
+\includegraphics[width=0.315\textwidth]{imagenes/registro.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/sesion_iniciada.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/sesion_persistente.png}
 \caption{Registro, sesión iniciada y sesión conservada tras reiniciar.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/confirmar_salida.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/sesion_cerrada.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/error_clave.png}
+\includegraphics[width=0.315\textwidth]{imagenes/confirmar_salida.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/sesion_cerrada.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/error_clave.png}
 \caption{Confirmación de cierre, regreso al acceso y contraseña incorrecta.}
 \end{figure}
 \subsection{Flujo de autenticación}
@@ -172,9 +172,19 @@ blocTest<AuthBloc, AuthState>(
 \end{lstlisting}
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev1}.
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/recuperar_clave.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/recuperar_clave.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Pantalla de acceso con un correo de prueba escrito.
+\item Aviso: «Si el correo está registrado, recibirás un enlace para restablecerla.»
+\item El mensaje no revela si la cuenta existe.
+\end{itemize}
 \caption{Mensaje genérico. No se comprobó la recepción del correo porque la dirección es ficticia.}\label{fig:ev1}
+\end{minipage}
 \end{figure}
 
 \subsection{Dificultades y decisiones}
@@ -228,7 +238,7 @@ blocTest<AuthBloc, AuthState>(
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev2}.
 \begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/menu_cuenta.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/cambiar_nombre.png}\hfill\includegraphics[height=0.29\textheight,width=0.31\textwidth,keepaspectratio]{imagenes/nombre_actualizado.png}
+\includegraphics[width=0.315\textwidth]{imagenes/menu_cuenta.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/cambiar_nombre.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/nombre_actualizado.png}
 \caption{Menú de cuenta, edición y nombre actualizado.}\label{fig:ev2}
 \end{figure}
 
@@ -292,9 +302,19 @@ testWidgets('reto 3: la expiración ofrece volver a entrar', (tester) async {
 \end{lstlisting}
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev3}.
-\begin{figure}[!htbp]\centering
-\includegraphics[height=0.29\textheight,width=0.42\textwidth,keepaspectratio]{imagenes/sesion_cerrada.png}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/sesion_cerrada.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item La aplicación volvió a la pantalla de acceso.
+\item Los campos de correo y contraseña están vacíos.
+\item Abajo aparece el aviso «Cerraste sesión.»
+\end{itemize}
 \caption{Cierre voluntario. La expiración se verificó solo con pruebas automatizadas, no contra Firebase.}\label{fig:ev3}
+\end{minipage}
 \end{figure}
 
 \subsection{Dificultades y decisiones}

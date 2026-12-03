@@ -176,7 +176,7 @@ allow create: if isOwner() && isValid()
 
 {\small Consola con el resultado de la prueba de reglas, ejecutada en el emulador contra el servicio publicado (de la salida se filtró lo principal: cada regla y el resultado final; los renglones de arriba son un aviso de Flutter sobre un paquete de Windows que no afecta a la prueba). Cada línea dice si una acción se permitió o se denegó. No usé el simulador de reglas de la consola de Firebase.}
 \begin{figure}[!htbp]\centering
-\shot{usuario_a}\hfill\shot{usuario_b}\hfill\shot{usuario_a_de_vuelta}
+\includegraphics[width=0.315\textwidth]{imagenes/usuario_a.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/usuario_b.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/usuario_a_de_vuelta.png}
 \caption{A guarda un movimiento, B no lo ve y A lo recupera.}
 \end{figure}
 
@@ -207,7 +207,7 @@ test('el stream emite el estado inicial y cada cambio', () async {
 });
 \end{lstlisting}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 1 -- Consulta por rango de fechas}
 \subsection{Objetivo y alcance}
 Mostrar solo los movimientos de un mes determinado.
@@ -226,7 +226,7 @@ yield* _ordered(await _uid())
     .snapshots()
     .map(_active);
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 test('reto 1: watchMonth no trae otros meses y ordena', () async {
@@ -251,7 +251,7 @@ No trae otros meses & $\boxtimes$ & Prueba en memoria \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 2 -- Borrado lógico}
 \subsection{Objetivo y alcance}
 Poder quitar un movimiento de la lista sin borrarlo definitivamente.
@@ -265,7 +265,7 @@ Future<WalletSummary> softDelete(String id) =>
 // al construir el resumen de activos:
 .where((m) => !m.isDeleted)
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 test('reto 2: el borrado lógico oculta sin destruir', () async {
@@ -290,7 +290,7 @@ Las reglas permiten el campo & $\boxtimes$ & firestore.rules \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 3 -- Auditoría de escrituras}
 \subsection{Objetivo y alcance}
 Dejar registrado quién creó cada movimiento y cuándo, sin que se pueda falsificar.
@@ -302,7 +302,7 @@ allow update: if isOwner() && isValid()
   && request.resource.data.createdAt == resource.data.createdAt
   && request.resource.data.createdBy == resource.data.createdBy;
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 test('reto 3: conserva auditoría y borrado lógico', () {

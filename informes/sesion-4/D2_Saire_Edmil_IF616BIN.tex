@@ -219,15 +219,15 @@ I/flutter (26493): 00:25 +2: All tests passed!
 All tests passed.
 \end{lstlisting}
 \begin{figure}[!htbp]\centering
-\shot{sin_sesion}\hfill\shot{billetera}\hfill\shot{detalle}
+\includegraphics[width=0.315\textwidth]{imagenes/sin_sesion.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/billetera.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/detalle.png}
 \caption{Acceso sin sesión, billetera y detalle.}
 \end{figure}
 \begin{figure}[!htbp]\centering
-\shot{perfil}\hfill\shot{logout}\hfill\shot{ruta_error}
+\includegraphics[width=0.315\textwidth]{imagenes/perfil.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/logout.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/ruta_error.png}
 \caption{Perfil, cierre de sesión y página de error.}
 \end{figure}
 
-\Needspace{12\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 1 -- Enlace profundo}
 \subsection{Objetivo y alcance}
 Poder abrir un movimiento desde fuera de la aplicación mediante un enlace, respetando la regla de acceso.
@@ -245,7 +245,7 @@ Usé un enlace propio, \texttt{wallet://app}, en lugar de uno web, porque este �
 adb shell am start -a android.intent.action.VIEW \
   -d wallet://app/movement/tx-001
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 testWidgets('reto 1: el enlace profundo abre el detalle con sesión', (tester) async {
@@ -263,7 +263,7 @@ Además, lo probé a mano en el emulador con el archivo APK.
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev1}.
 \begin{figure}[!htbp]\centering
-\shot[0.27]{enlace_sin_sesion}\qquad\shot[0.27]{enlace_con_sesion}
+\includegraphics[width=0.35\textwidth]{imagenes/enlace_sin_sesion.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/enlace_con_sesion.png}
 \caption{El mismo enlace sin sesión y con sesión (APK final, con un movimiento ficticio).}\label{fig:ev1}
 \end{figure}
 \subsection{Dificultades y decisiones}
@@ -276,7 +276,7 @@ Pide acceso sin sesión & $\boxtimes$ & Figura y prueba \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 2 -- Sesión expirada}
 \subsection{Objetivo y alcance}
 Volver a la pantalla de acceso cuando se pierde la sesión, y distinguirlo de un cierre hecho por el usuario.
@@ -291,7 +291,7 @@ if (current is AuthAuthenticated) {
   return const AuthUnauthenticated(message: expiredMessage, expired: true);
 }
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 testWidgets('reto 2: la sesión expirada en /profile vuelve al login', (tester) async {
@@ -316,7 +316,7 @@ No confunde cierre con expiración & $\boxtimes$ & Prueba (simulada) \\
 \bottomrule
 \end{tabularx}
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \section{Reto 3 -- Ajustes con parámetros}
 \subsection{Objetivo y alcance}
 Añadir la pestaña de ajustes, con secciones a las que se llega por la dirección.
@@ -332,7 +332,7 @@ GoRoute(
   ),
 ),
 \end{lstlisting}
-\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
 \begin{lstlisting}
 testWidgets('reto 3: ajustes abre la sección indicada', (tester) async {
@@ -351,7 +351,7 @@ testWidgets('reto 3: una sección inválida se informa', (tester) async {
 \subsection{Evidencias}
 La evidencia de este reto se muestra en la figura~\ref{fig:ev2}.
 \begin{figure}[!htbp]\centering
-\shot[0.27]{ajustes}\qquad\shot[0.27]{ajustes_seccion}
+\includegraphics[width=0.35\textwidth]{imagenes/ajustes.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/ajustes_seccion.png}
 \caption{Lista de ajustes y sección de privacidad, con las tres ramas en la barra.}\label{fig:ev2}
 \end{figure}
 \subsection{Dificultades y decisiones}
