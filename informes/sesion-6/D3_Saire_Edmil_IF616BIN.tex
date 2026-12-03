@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
+  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}\vspace*{2cm}
+\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
+{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
+Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
+{\Large\bfseries\color{unsaacred} Entregable D3 -- CRUD reactivo y estados de interfaz}\\[2mm]
+Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 6\\
+Edmil Jampier Saire Bustamante -- Código 174449\\
+Docente: Mtro. Ing. Yover Collantes Valer
+\end{center}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Datos generales}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 6 (25 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable D3 y tres retos \\
+\bottomrule
+\end{tabularx}
+\section{Resumen del trabajo}
+Se completó el ciclo de alta, lectura, edición y baja sobre Firestore, con formulario validado, confirmación, estados de carga, vacío y error, y lista con claves. Se resolvieron los tres retos. La verificación consta de análisis sin observaciones, 86 pruebas y una integración real en el emulador que recorre el CRUD, la papelera, el aislamiento y las reglas.
+\section{Entorno y verificaciones}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 \\
+Dart & 3.11.1 \\
+flutter\_bloc & 9.1.1 \\
+go\_router & 17.5.0 \\
+firebase\_core & 5.1.0 \\
+firebase\_auth & 7.0.1 \\
+cloud\_firestore & 7.1.0 \\
+bloc\_concurrency & 0.3.1 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Pruebas}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+\noindent{\small Últimas líneas de la salida real. Estas pruebas usan repositorios falsos o en memoria.}
+\subsection{CRUD contra Firestore real}
+La prueba de integración comprobó en la base de datos el efecto de cada operación.
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/estado_vacio.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/validacion.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/formulario.png}
+\caption{Estado vacío, validación y formulario.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/alta.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/edicion.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/confirmacion.png}
+\caption{Alta, edición y confirmación de baja.}
+\end{figure}
+\subsection{Reglas con dos usuarios}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+
+\noindent{\small Imagen generada a partir de la salida real. Se probó contra el servicio publicado, no con el simulador de la consola.}
+\begin{figure}[H]\centering
+\includegraphics[width=0.38\textwidth]{imagenes/usuario_b.png}
+\caption{El segundo usuario no ve datos ajenos.}
+\end{figure}
+\newpage
+\section{Reto 1 -- Actualización optimista}
+\subsection{Objetivo y alcance}
+Mostrar el cambio de inmediato sin dejar datos falsos.
+\subsection{Diseño de la solución}
+El bloc emite el resultado esperado con el indicador «Sincronizando…»; si el repositorio falla, restaura el resumen anterior.
+\subsection{Implementación}
+\begin{lstlisting}
+emit(before.copyWith(isSaving: true, summary: ...));
+try { await operation(); }
+on Exception { /* vuelve a before.summary */ }
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Pruebas del bloc para alta, baja y edición fallidas.
+\subsection{Evidencias}
+La reversión se verifica en las pruebas, con un repositorio que falla.
+\subsection{Dificultades y decisiones}
+Con varias escrituras simultáneas, el stream de Firestore corrige la lista tras una reversión.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+No queda un dato falso & $\boxtimes$ & Prueba de rollback \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 2 -- Búsqueda y filtro}
+\subsection{Objetivo y alcance}
+Encontrar movimientos por texto y tipo.
+\subsection{Diseño de la solución}
+Un campo de texto y tres \texttt{ChoiceChip}; se filtra en el cliente, por lo que no se necesita índice.
+\subsection{Implementación}
+\begin{lstlisting}
+m.title.toLowerCase().contains(text) ||
+m.category.toLowerCase().contains(text)
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba del bloc y de widget con resultado vacío.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.38\textwidth]{imagenes/busqueda_vacia.png}
+\caption{Búsqueda sin resultados.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+La lista es perezosa: la prueba de integración tuvo que desplazarse hasta cada fila.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+No rompe el estado vacío & $\boxtimes$ & Figura y prueba \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 3 -- Papelera y restauración}
+\subsection{Objetivo y alcance}
+Recuperar movimientos eliminados.
+\subsection{Diseño de la solución}
+La pantalla \texttt{/trash} lee \texttt{watchTrash()} con \texttt{StreamBuilder}; restaurar borra \texttt{deletedAt}.
+\subsection{Implementación}
+\begin{lstlisting}
+Future<WalletSummary> restore(String id) =>
+    _patch(id, {'deletedAt': null});
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba del bloc, de widget e integración.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.40\textwidth]{imagenes/papelera.png}\hfill\includegraphics[width=0.40\textwidth]{imagenes/restaurado.png}
+\caption{Papelera y movimiento restaurado.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+El diálogo de baja indica que se puede restaurar, en lugar de decir que es irreversible como sugiere la guía.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+La papelera se reconstruye & $\boxtimes$ & Integración \\
+El id se conserva & $\boxtimes$ & Prueba \\
+\bottomrule
+\end{tabularx}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item El stream es la fuente de verdad; lo optimista requiere reversión.
+\item Vacío es un dato válido, distinto de carga y error.
+\item Las pruebas de integración encuentran problemas que las de widget no ven.
+\end{enumerate}
+\section{Declaración de originalidad y uso de herramientas de IA}
+Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los retos, las pruebas, configurar Firebase, ejecutar las verificaciones, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+\section{Referencias}
+Firebase. (2026). \emph{Cloud Firestore data model}. \url{https://firebase.google.com/docs/firestore/data-model}
+
+Firebase. (2026). \emph{Security rules conditions}. \url{https://firebase.google.com/docs/firestore/security/rules-conditions}
+
+Bloc Library. (s. f.). \emph{Testing}. \url{https://bloclibrary.dev/testing/}
+\end{document}

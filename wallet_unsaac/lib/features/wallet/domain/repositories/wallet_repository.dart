@@ -11,6 +11,12 @@ abstract interface class WalletRepository {
   /// Movimientos activos del mes indicado, del más reciente al más antiguo.
   Stream<WalletSummary> watchMonth(DateTime month);
 
+  /// Movimientos en la papelera.
+  Stream<WalletSummary> watchTrash();
+
+  /// Saca un movimiento de la papelera conservando su id.
+  Future<WalletSummary> restore(String id);
+
   Future<WalletSummary> addMovement(Movement movement);
   Future<WalletSummary> updateMovement(Movement movement);
 

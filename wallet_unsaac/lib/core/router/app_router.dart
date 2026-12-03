@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/pages/trash_page.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
 import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/core/router/go_router_refresh_stream.dart';
@@ -44,6 +45,11 @@ class AppRouter {
           name: AppRoutes.movementName,
           builder: (_, state) =>
               MovementDetailPage(id: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: AppRoutes.trash,
+          name: AppRoutes.trashName,
+          builder: (_, _) => const TrashPage(),
         ),
         StatefulShellRoute.indexedStack(
           builder: (_, _, shell) => ShellScaffold(shell: shell),

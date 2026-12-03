@@ -22,6 +22,21 @@ class InMemoryWalletRepository implements WalletRepository {
   Stream<WalletSummary> watchSummary() => _watch(_snapshot);
 
   @override
+  Stream<WalletSummary> watchTrash() => _watch(
+    () => WalletSummary(
+      movements: List<Movement>.unmodifiable(
+        _movements.where((m) => m.isDeleted),
+      ),
+    ),
+  );
+
+  @override
+  Future<WalletSummary> restore(String id) => _run(
+    () =>
+        _movements[_indexOf(id)] = _movements[_indexOf(id)].withDeletedAt(null),
+  );
+
+  @override
   Stream<WalletSummary> watchMonth(DateTime month) => _watch(() {
     final start = DateTime(month.year, month.month);
     final end = DateTime(month.year, month.month + 1);

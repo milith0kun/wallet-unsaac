@@ -52,3 +52,25 @@ final class MovementsFilterChanged extends MovementsEvent {
   @override
   List<Object?> get props => [filter];
 }
+
+final class MovementRestored extends MovementsEvent {
+  const MovementRestored(this.id);
+  final String id;
+  @override
+  List<Object?> get props => [id];
+}
+
+/// Borrado definitivo desde la papelera.
+final class MovementPurged extends MovementsEvent {
+  const MovementPurged(this.id);
+  final String id;
+  @override
+  List<Object?> get props => [id];
+}
+
+final class MovementsQueryChanged extends MovementsEvent {
+  const MovementsQueryChanged(this.query);
+  final String query;
+  @override
+  List<Object?> get props => [query];
+}
