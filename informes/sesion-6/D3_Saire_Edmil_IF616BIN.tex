@@ -1,31 +1,78 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
 \usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
-\usepackage{booktabs,tabularx,float,amssymb}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
 \geometry{margin=2.2cm}
 \definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
 \titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
-\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
-  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
-
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
 \begin{document}
 \begin{titlepage}
-\begin{center}\vspace*{2cm}
-\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
-{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
-Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
-{\Large\bfseries\color{unsaacred} Entregable D3 -- CRUD reactivo y estados de interfaz}\\[2mm]
-Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 6\\
-Edmil Jampier Saire Bustamante -- Código 174449\\
-Docente: Mtro. Ing. Yover Collantes Valer
-\end{center}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 6}\\[3mm]
+{\Large Entregable D3 -- CRUD reactivo y estados de interfaz}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 6 (25 de noviembre de 2026)\\ \hline
+Producto & Entregable D3 y tres retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-06}{\texttt{sesion-06}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/d12072501b1d3bf822717ec458263b51e00bbf1b}{\texttt{d120725}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
 \end{titlepage}
 \tableofcontents\newpage
-
 \section{Datos generales}
-\noindent\begin{tabularx}{\textwidth}{lX}
+\begin{tabularx}{\textwidth}{lL}
 \toprule Campo & Información \\ \midrule
 Nombre & Edmil Jampier Saire Bustamante \\
 Código & 174449 \\
@@ -34,136 +81,394 @@ Asignatura & Desarrollo de Software II (IF616BIN) \\
 Unidad / sesión & Unidad II -- Sesión 6 (25 de noviembre de 2026) \\
 Docente & Mtro. Ing. Yover Collantes Valer \\
 Producto & Entregable D3 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-06}{\texttt{sesion-06}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/d12072501b1d3bf822717ec458263b51e00bbf1b}{\texttt{d120725}} \\
 \bottomrule
 \end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
 \section{Resumen del trabajo}
-Se completó el ciclo de alta, lectura, edición y baja sobre Firestore, con formulario validado, confirmación, estados de carga, vacío y error, y lista con claves. Se resolvieron los tres retos. La verificación consta de análisis sin observaciones, 86 pruebas y una integración real en el emulador que recorre el CRUD, la papelera, el aislamiento y las reglas.
+En esta sesión completé las cuatro operaciones sobre los movimientos guardados en Firestore: crear, consultar, editar y eliminar. Hay un formulario que revisa los datos, una confirmación antes de borrar y mensajes para cuando está cargando, no hay datos o algo falla. Resolví los tres retos. Además, aunque la guía no lo pide, rediseñé la aplicación y añadí una pestaña Resumen. El análisis del código no reporta problemas, pasan las 108 pruebas y dos recorridos automáticos en el emulador contra Firebase real: \texttt{crud\_test.dart} (operaciones, papelera y reglas) y \texttt{screens\_test.dart} (consulta por mes y pantallas). Las pantallas son del emulador; las que toma la prueba automática no incluyen la barra de estado de Android.
+
+No comprobé el uso sin internet, el correo de recuperación de contraseña ni las reglas en el simulador de la consola (las probé contra el servicio publicado).
+
 \section{Entorno y verificaciones}
-\noindent\begin{tabularx}{\textwidth}{lX}
-\toprule Herramienta & Versión \\ \midrule
-Flutter & 3.41.4 \\
-Dart & 3.11.1 \\
-flutter\_bloc & 9.1.1 \\
-go\_router & 17.5.0 \\
-firebase\_core & 5.1.0 \\
-firebase\_auth & 7.0.1 \\
-cloud\_firestore & 7.1.0 \\
-bloc\_concurrency & 0.3.1 \\
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & firebase\_core & 5.1.0 \\
+Dart & 3.11.1 & firebase\_auth & 7.0.1 \\
+flutter\_bloc & 9.1.1 & cloud\_firestore & 7.1.0 \\
+go\_router & 17.5.0 & bloc\_concurrency & 0.3.1 \\
 \bottomrule
 \end{tabularx}
-\subsection{Análisis estático}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
 
-\noindent{\small Imagen generada a partir de la salida real del comando.}
-\subsection{Pruebas}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
 
-\noindent{\small Últimas líneas de la salida real. Estas pruebas usan repositorios falsos o en memoria.}
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}: no hay problemas en el código y pasaron las 108 pruebas. Estas pruebas no se conectan a Firebase.}
+
+\subsection{Arquitectura}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja,text width=3.6cm](w) at (0,0) {Billetera, formulario, detalle};
+\node[caja,text width=3.6cm](s) at (0,-1.6) {Resumen\\\scriptsize cálculos puros};
+\node[caja,text width=3.6cm](p) at (0,-3.4) {Papelera};
+\node[caja,text width=2.8cm](b) at (5.4,-.8) {MovementsBloc};
+\node[caja,text width=3.2cm](r) at (10.8,-.8) {WalletRepository};
+\node[ext,text width=3.2cm](i) at (10.8,1) {Firestore o memoria};
+\draw[fl](w.east)--(b.west);\draw[fl](s.east)--(b.west);\draw[fl](b)--(r);\draw[fl](i)--(r);
+\draw[fl](p.east)-|node[et,pos=.25,above]{acciones}(b.south);
+\draw[fl](p.south)--(0,-4.5)-|node[et,pos=.25,above]{lee \texttt{watchTrash()} con StreamBuilder}([xshift=8mm]r.south);
+\end{tikzpicture}
+\caption{La papelera lee su propio stream; sus escrituras pasan por el bloc.}
+\end{figure}
+
+\subsection{Navegación y flujo del BLoC}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[ext](g) at (0,0) {Guardián de sesión};
+\node[caja,text width=6.6cm](t) at (7.4,0) {Pestañas: /home, /stats, /profile, /settings};
+\node[caja](m) at (3,-1.6) {/movement/:id};
+\node[caja](tr) at (7.4,-1.6) {/trash};
+\node[caja](se) at (11.8,-1.6) {/settings/:section};
+\draw[fl](g)--(t);\draw[fl](t)--(m);\draw[fl](t)--(tr);\draw[fl](t)--(se);
+\end{tikzpicture}
+
+\vspace{6mm}
+\begin{tikzpicture}
+\node[caja,text width=2.3cm](a) at (0,0) {Ready\\\scriptsize lista actual};
+\node[caja,text width=3.3cm](o) at (5.4,0) {Ready optimista\\\scriptsize isSaving = true};
+\node[caja,text width=2.6cm](ok) at (11.6,0) {Ready confirmado};
+\node[caja,text width=3.6cm](f) at (5.4,-2.2) {Failure\\\scriptsize previous = lista anterior};
+\draw[fl](a)--node[et,above]{escritura}(o);
+\draw[fl](o)--node[et,above]{responde}(ok);
+\draw[fl](o)--node[et,right]{excepción}(f);
+\draw[fl](f)-|node[et,pos=.25,above]{lista previa y aviso}(a);
+\end{tikzpicture}
+\caption{Arriba, rutas privadas. Abajo, ciclo de una escritura en el \texttt{MovementsBloc}.}
+\end{figure}
+
+\subsection{Modelo de datos}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja](u) at (0,0) {users/\{uid\}};
+\node[caja](t) at (4.6,0) {transactions/\{txId\}};
+\node[caja,align=left](c) at (11,0) {title, category: string\\amount: number $>0$\\type: income o expense\\date: timestamp\\deletedAt: timestamp o null\\createdAt, updatedAt: timestamp\\createdBy: string};
+\draw[fl](u)--node[et,above]{1 : N}(t);\draw[fl](t)--(c);
+\end{tikzpicture}
+\caption{Mismo modelo de la Sesión 5. La categoría sigue siendo texto.}
+\end{figure}
+
+\subsection{Decisiones principales del CRUD}
+\begin{itemize}
+\item Lo que manda la base de datos es lo que vale: reemplaza a lo que se esté mostrando.
+\item El formulario solo devuelve el movimiento escrito, por eso sirve igual para crear y para editar.
+\item No tener movimientos es una situación normal, distinta de estar cargando o de tener un error.
+\item Solo se redibuja lo que cambia: \texttt{BlocSelector} actualiza el saldo y el indicador de sincronización, y cada fila se identifica con su id.
+\end{itemize}
+
 \subsection{CRUD contra Firestore real}
-La prueba de integración comprobó en la base de datos el efecto de cada operación.
-\begin{figure}[H]\centering
-\includegraphics[width=0.31\textwidth]{imagenes/estado_vacio.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/validacion.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/formulario.png}
+La prueba \texttt{crud\_test.dart} revisó directamente en la base de datos que cada operación hiciera lo que debía:
+\begin{lstlisting}
+expect((await stored()).single['amount'], 45.5);         // alta
+expect((await stored()).single['amount'], 60);           // edición
+expect((await stored()).single['deletedAt'], isNotNull); // baja
+expect((await stored()).single['deletedAt'], isNull);    // restauración
+\end{lstlisting}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/estado_vacio.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/validacion.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/formulario.png}
 \caption{Estado vacío, validación y formulario.}
 \end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.31\textwidth]{imagenes/alta.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/edicion.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/confirmacion.png}
-\caption{Alta, edición y confirmación de baja.}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/alta.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/edicion.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/confirmacion.png}
+\caption{Alta (con el indicador «Sincronizando»), edición y confirmación de baja.}
 \end{figure}
-\subsection{Reglas con dos usuarios}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+\begin{lstlisting}[title={Prueba de widget del estado vacío y del alta}]
+await pumpEmpty(tester);
+expect(find.text('No hay movimientos para mostrar.'), findsOneWidget);
+await tapVisible(tester, find.text('Registrar movimiento'));
+await tester.enterText(title, 'Libro');
+await tester.enterText(amount, '35,50');
+await tapVisible(tester, find.text('Guardar'));
+expect(find.text('Libro'), findsOneWidget);
+\end{lstlisting}
 
-\noindent{\small Imagen generada a partir de la salida real. Se probó contra el servicio publicado, no con el simulador de la consola.}
-\begin{figure}[H]\centering
-\includegraphics[width=0.38\textwidth]{imagenes/usuario_b.png}
+\subsection{Reglas con dos usuarios}
+\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+
+{\small Consola con el resultado de la prueba de reglas, ejecutada en el emulador contra el servicio publicado (de la salida se filtró lo principal: cada regla y el resultado final; los renglones de arriba son un aviso de Flutter sobre un paquete de Windows que no afecta a la prueba). Cada línea dice si una acción se permitió o se denegó. No usé el simulador de la consola que menciona la guía.}
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/usuario_b.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item El saludo corresponde al segundo usuario de la prueba.
+\item Su saldo, sus ingresos y sus egresos están en cero.
+\item La lista dice «No hay movimientos para mostrar»: no ve lo que guardó el primer usuario.
+\end{itemize}
 \caption{El segundo usuario no ve datos ajenos.}
+\end{minipage}
 \end{figure}
-\newpage
+
+\Needspace{6\baselineskip}
 \section{Reto 1 -- Actualización optimista}
 \subsection{Objetivo y alcance}
-Mostrar el cambio de inmediato sin dejar datos falsos.
+Que el cambio se vea de inmediato, sin que queden datos falsos si el guardado falla.
 \subsection{Diseño de la solución}
-El bloc emite el resultado esperado con el indicador «Sincronizando…»; si el repositorio falla, restaura el resumen anterior.
+La aplicación muestra el resultado esperado antes de que el servidor responda, con el indicador de sincronización. Si el guardado falla, vuelve a lo que había antes. Esto se aplica a crear, editar, eliminar y vaciar; restaurar y borrar definitivamente esperan la respuesta.
 \subsection{Implementación}
-\begin{lstlisting}
-emit(before.copyWith(isSaving: true, summary: ...));
-try { await operation(); }
-on Exception { /* vuelve a before.summary */ }
+\begin{lstlisting}[title={movements\_bloc.dart (extracto)}]
+} on Exception {
+  _pending--;
+  emit(
+    MovementsFailure(
+      errorMessage,
+      previous: state.data?.copyWith(
+        summary: before?.summary,
+        isSaving: _pending > 0,
+      ),
+    ),
+  );
+}
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Pruebas del bloc para alta, baja y edición fallidas.
+\begin{lstlisting}
+blocTest<MovementsBloc, MovementsState>(
+  'S6 reto 1: una edición fallida revierte el dato',
+  build: () => MovementsBloc(FailingRepository()),
+  seed: () => ready,
+  act: (b) => b.add(MovementUpdated(salary.copyWith(amount: 999))),
+  verify: (b) {
+    expect(b.state, isA<MovementsFailure>());
+    expect(b.state.data!.summary.balance, 80);
+  },
+);
+\end{lstlisting}
+Hay pruebas parecidas para cuando falla crear o eliminar, y una de pantalla que comprueba el aviso con «Reintentar».
 \subsection{Evidencias}
-La reversión se verifica en las pruebas, con un repositorio que falla.
+El indicador se ve en la captura de un movimiento recién creado. La vuelta atrás solo la comprobé con pruebas que simulan el fallo; no provoqué un corte real de internet.
 \subsection{Dificultades y decisiones}
-Con varias escrituras simultáneas, el stream de Firestore corrige la lista tras una reversión.
+Si se hacen varios guardados a la vez, deshacer uno puede ocultar por un momento otro que sigue en curso; la base de datos corrige la lista al responder. Ese caso no tiene una prueba propia.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
-No queda un dato falso & $\boxtimes$ & Prueba de rollback \\
+No queda un dato falso tras el error & $\boxtimes$ & Prueba de reversión \\
+Se muestra el estado de sincronización & $\boxtimes$ & Figura \\
 \bottomrule
 \end{tabularx}
-\newpage
+
+\Needspace{6\baselineskip}
 \section{Reto 2 -- Búsqueda y filtro}
 \subsection{Objetivo y alcance}
-Encontrar movimientos por texto y tipo.
+Encontrar movimientos escribiendo una palabra o eligiendo el tipo.
 \subsection{Diseño de la solución}
-Un campo de texto y tres \texttt{ChoiceChip}; se filtra en el cliente, por lo que no se necesita índice.
+Hay un cuadro de búsqueda y tres botones de filtro. Solo cambian lo que se muestra, no el saldo, y filtran lo que ya está descargado, sin consultar de nuevo a Firestore.
 \subsection{Implementación}
 \begin{lstlisting}
-m.title.toLowerCase().contains(text) ||
-m.category.toLowerCase().contains(text)
+return matchesType &&
+    (m.title.toLowerCase().contains(text) ||
+        m.category.toLowerCase().contains(text));
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Prueba del bloc y de widget con resultado vacío.
+\begin{lstlisting}
+act: (b) => b.add(const MovementsQueryChanged('transp')),
+verify: (b) {
+  expect(b.state.data!.visibleMovements.map((m) => m.id), ['b']);
+  expect(
+    b.state.data!.copyWith(filter: MovementFilter.income).visibleMovements,
+    isEmpty,
+  );
+},
+\end{lstlisting}
+Además, una prueba de pantalla escribe «zzz» y comprueba que aparece el mensaje de lista vacía.
 \subsection{Evidencias}
-\begin{figure}[H]\centering
-\includegraphics[width=0.38\textwidth]{imagenes/busqueda_vacia.png}
-\caption{Búsqueda sin resultados.}
+La evidencia de este reto se muestra en la figura~\ref{fig:ev1}.
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/busqueda_vacia.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item En el buscador se escribió «zzz».
+\item Ningún movimiento coincide y se avisa con un mensaje.
+\item El saldo no cambia, porque buscar no modifica los datos.
+\end{itemize}
+\caption{Búsqueda sin resultados.}\label{fig:ev1}
+\end{minipage}
 \end{figure}
-
 \subsection{Dificultades y decisiones}
-La lista es perezosa: la prueba de integración tuvo que desplazarse hasta cada fila.
+La lista solo dibuja las filas visibles, así que la prueba automática tuvo que desplazarse hasta cada una.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+La lista se filtra correctamente & $\boxtimes$ & Prueba del bloc \\
 No rompe el estado vacío & $\boxtimes$ & Figura y prueba \\
 \bottomrule
 \end{tabularx}
-\newpage
+
+\Needspace{6\baselineskip}
 \section{Reto 3 -- Papelera y restauración}
 \subsection{Objetivo y alcance}
-Recuperar movimientos eliminados.
+Poder recuperar los movimientos eliminados.
 \subsection{Diseño de la solución}
-La pantalla \texttt{/trash} lee \texttt{watchTrash()} con \texttt{StreamBuilder}; restaurar borra \texttt{deletedAt}.
+La papelera muestra los movimientos eliminados. Al restaurar uno se borra su fecha de eliminación, por lo que conserva su identificador y su autor. Borrarlo definitivamente pide otra confirmación.
 \subsection{Implementación}
 \begin{lstlisting}
-Future<WalletSummary> restore(String id) =>
-    _patch(id, {'deletedAt': null});
+Future<WalletSummary> restore(String id) => _patch(id, {'deletedAt': null});
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Prueba del bloc, de widget e integración.
+\begin{lstlisting}
+blocTest<MovementsBloc, MovementsState>(
+  'S6 reto 3: eliminar y restaurar conserva el id',
+  build: () => MovementsBloc(repository()),
+  seed: () => ready,
+  act: (b) async {
+    b.add(const MovementRemoved('a'));
+    await Future<void>.delayed(Duration.zero);
+    b.add(const MovementRestored('a'));
+  },
+  wait: const Duration(milliseconds: 10),
+  verify: (b) =>
+      expect(b.state.data!.summary.movements.map((m) => m.id), ['a', 'b']),
+);
+\end{lstlisting}
 \subsection{Evidencias}
-\begin{figure}[H]\centering
-\includegraphics[width=0.40\textwidth]{imagenes/papelera.png}\hfill\includegraphics[width=0.40\textwidth]{imagenes/restaurado.png}
-\caption{Papelera y movimiento restaurado.}
+La evidencia de este reto se muestra en la figura~\ref{fig:ev2}.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.35\textwidth]{imagenes/papelera.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/restaurado.png}
+\caption{Papelera y movimiento restaurado.}\label{fig:ev2}
 \end{figure}
-
 \subsection{Dificultades y decisiones}
-El diálogo de baja indica que se puede restaurar, en lugar de decir que es irreversible como sugiere la guía.
+La guía sugiere avisar que eliminar es irreversible, pero aquí no lo es porque existe la papelera, así que el aviso dice que se puede restaurar.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
 La papelera se reconstruye & $\boxtimes$ & Integración \\
 El id se conserva & $\boxtimes$ & Prueba \\
 \bottomrule
 \end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Mejoras fuera de la guía: rediseño y Resumen}
+Estas funciones no las pide la guía ni forman parte de los retos.
+\subsection{Rediseño de la aplicación}
+La billetera saluda al usuario por su nombre (o por la primera parte de su correo), agrupa los movimientos por día («Hoy», «Ayer» o la fecha), sugiere categorías con icono y solo avisa del modo sin conexión a Firebase cuando corresponde. Las categorías se guardan como texto, así que los movimientos antiguos siguen funcionando. También renové el detalle, el perfil y los ajustes.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/billetera_vacia.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/billetera_datos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/billetera_lista.png}
+\caption{Billetera vacía, con datos y agrupada por fecha.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/detalle.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/perfil.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/papelera_datos.png}
+\caption{Detalle, perfil y papelera.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.238\textwidth]{imagenes/ajustes.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_privacidad.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_apariencia.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/ajustes_oscuro.png}
+\caption{Ajustes, privacidad y apariencia en modo claro y oscuro.}
+\end{figure}
+
+\begin{lstlisting}[title={movement\_groups.dart: agrupación por fecha}]
+/// Lista plana para un ListView.builder: cada día (un [DateTime] sin hora)
+/// seguido de sus movimientos, de lo más reciente a lo más antiguo.
+List<Object> groupByDay(List<Movement> movements) {
+  final sorted = [...movements]..sort((a, b) => b.date.compareTo(a.date));
+  final items = <Object>[];
+  DateTime? current;
+  for (final m in sorted) {
+    final day = DateTime(m.date.year, m.date.month, m.date.day);
+    if (day != current) items.add(current = day);
+    items.add(m);
+  }
+  return items;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[title={categories.dart: categorías antiguas}]
+/// Opciones del formulario: conserva [current] si no está en la lista.
+List<String> categoryOptions(String? current) => [
+  ...movementCategories,
+  if (current != null &&
+      current.isNotEmpty &&
+      !movementCategories.contains(current))
+    current,
+];
+
+/// Texto a mostrar cuando el movimiento no tiene categoría.
+String categoryLabel(String category) =>
+    category.trim().isEmpty ? 'Sin categoría' : category;
+\end{lstlisting}
+\subsection{Pestaña Resumen}
+Muestra los totales del mes, en qué categorías se gastó o se ganó y una comparación de seis meses. Usa los datos que la aplicación ya tiene, sin pedirlos otra vez ni guardar nada nuevo. No le afectan la búsqueda ni el filtro, respeta la opción de ocultar importes y suma en céntimos para evitar errores de redondeo. Las gráficas van acompañadas de sus cifras.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/resumen_gastos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/resumen_ingresos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/resumen_seis_meses.png}
+\caption{Gastos por categoría, comparación de seis meses y su detalle en cifras.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.238\textwidth]{imagenes/resumen_vacio.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_mes_anterior.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_oculto.png}\hfill\includegraphics[width=0.238\textwidth]{imagenes/resumen_oscuro.png}
+\caption{Estado vacío, mes anterior, importes ocultos y modo oscuro.}
+\end{figure}
+
+\begin{lstlisting}[title={stats\_calculations.dart: totales del mes}]
+MonthTotals monthTotals(Iterable<Movement> movements, DateTime month) {
+  var income = 0, expenses = 0, count = 0;
+  for (final m in _activeIn(movements, month)) {
+    count++;
+    if (m.isIncome) {
+      income += _cents(m.amount);
+    } else {
+      expenses += _cents(m.amount);
+    }
+  }
+  return MonthTotals(
+    month: monthOf(month),
+    income: income / 100,
+    expenses: expenses / 100,
+    count: count,
+  );
+}
+\end{lstlisting}
+\subsection{Evidencia}
+\begin{lstlisting}[title={test/stats\_page\_test.dart}]
+testWidgets('ocultar importes no deja ninguno visible', (tester) async {
+  await pumpPage(tester, repository());
+  await tester.pumpAndSettle();
+  expect(find.textContaining('S/'), findsWidgets);
+  privacy.hide();
+  await tester.pumpAndSettle();
+  expect(find.textContaining('S/'), findsNothing);
+  expect(find.textContaining('••••••'), findsWidgets);
+});
+\end{lstlisting}
+La prueba \texttt{screens\_test.dart} guardó datos de dos meses, desordenados y en los límites, además de uno eliminado, y comprobó la consulta por mes contra Firestore real, que estaba pendiente desde la Sesión 5:
+\begin{lstlisting}
+expect(await month(current), ['c3', 'c2', 'c1']);
+expect(await month(previous), ['p3', 'p2', 'p1']);
+expect(await month(DateTime(now.year, now.month + 1)), isEmpty);
+\end{lstlisting}
+Salida guardada de ese recorrido (\texttt{salida\_integracion.txt}):
+\begin{lstlisting}
+I/flutter (28598): 00:00 +0: watchMonth real y recorrido de pantallas
+I/flutter (28598): 01:01 +2: All tests passed!
+\end{lstlisting}
+
 \section{Conclusiones y aprendizajes}
 \begin{enumerate}
-\item El stream es la fuente de verdad; lo optimista requiere reversión.
-\item Vacío es un dato válido, distinto de carga y error.
-\item Las pruebas de integración encuentran problemas que las de widget no ven.
+\item Lo que dice la base de datos es lo que vale; si se muestra un cambio por adelantado, hay que poder deshacerlo.
+\item No tener datos es una situación normal y se debe mostrar distinto de la carga y del error.
+\item Las pruebas en el emulador encuentran problemas que las pruebas de pantalla no ven.
 \end{enumerate}
 \section{Declaración de originalidad y uso de herramientas de IA}
-Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los retos, las pruebas, configurar Firebase, ejecutar las verificaciones, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, configurar Firebase, ejecutar las comprobaciones, tomar las capturas y redactar el archivo README y este informe, a partir de la guía de la sesión. En el trabajo se usaron varios agentes de IA, también para revisar y mejorar este informe. Me corresponde revisar y poder explicar lo que entrego.
+
 \section{Referencias}
 Firebase. (2026). \emph{Cloud Firestore data model}. \url{https://firebase.google.com/docs/firestore/data-model}
 

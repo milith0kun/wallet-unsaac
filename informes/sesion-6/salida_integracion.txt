@@ -1,0 +1,571 @@
+=== integration_test/screens_test.dart ===
+Running Gradle task 'assembleProfile'...                        
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 9772 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleProfile'...                           23.7s
+√ Built build\app\outputs\flutter-apk\app-profile.apk (43.4MB)
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 93.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 10.0.1 (14.7.0 available)
+  bloc 9.2.1 (9.2.2 available)
+  bloc_test 10.0.0 (10.0.1 available)
+  cli_util 0.6.0 (0.6.2 available)
+  clock 1.1.2 (1.1.3 available)
+  cloud_firestore 7.1.0 (7.2.0 available)
+  cloud_firestore_platform_interface 8.1.0 (8.2.0 available)
+  cloud_firestore_web 5.8.0 (5.9.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  firebase_auth 7.0.1 (7.1.0 available)
+  firebase_auth_platform_interface 9.1.2 (9.2.0 available)
+  firebase_auth_web 6.3.2 (6.4.0 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  flutter_bloc 9.1.1 (9.1.2 available)
+  frontend_server_client 4.1.0 (4.2.0 available)
+  go_router 17.5.0 (18.1.5 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  platform 3.1.6 (3.2.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test 1.30.0 (1.33.0 available)
+  test_api 0.7.10 (0.7.15 available)
+  test_core 0.6.16 (0.6.21 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+34 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+
+
+
+
+
+
+
+Installing build\app\outputs\flutter-apk\app-profile.apk...        485ms
+I/c.wallet_unsaac(28598): Compiler allocated 5087KB to compile void android.view.ViewRootImpl.performTraversals()
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:50718/vFen74Zud78=/
+VMServiceFlutterDriver: Isolate found with number: 2063090775862787
+VMServiceFlutterDriver: Isolate 2063090775862787 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (28598): 00:00 +0: watchMonth real y recorrido de pantallas
+VMServiceFlutterDriver: Connected to Flutter application.
+D/FirebaseAuth(28598): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28598): Notifying auth state listeners about a sign-out event.
+D/InsetsController(28598): hide(ime())
+I/ImeTracker(28598): pe.edu.unsaac.wallet_unsaac:919d28c0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/ProfileInstaller(28598): Installing profile for pe.edu.unsaac.wallet_unsaac
+I/FirebaseAuth(28598): Creating user with it.s6.c.1796259239297@example.com with empty reCAPTCHA token
+W/System  (28598): Ignoring header X-Firebase-Locale because its value was null.
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/System  (28598): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28598): Notifying id token listeners about user ( ECvtrriRKWYsIo8XLGt7i8uYCPq2 ).
+D/FirebaseAuth(28598): Notifying auth state listeners about user ( ECvtrriRKWYsIo8XLGt7i8uYCPq2 ).
+W/DynamiteModule(28598): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+I/DynamiteModule(28598): Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+W/ProviderInstaller(28598): Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+D/ApplicationLoaders(28598): Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+D/ApplicationLoaders(28598): Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+D/ApplicationLoaders(28598): Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+D/nativeloader(28598): Configuring clns-10 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/lib/x86_64:/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+D/ApplicationLoaders(28598): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+D/ApplicationLoaders(28598): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+W/c.wallet_unsaac(28598): Loading /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/oat/x86_64/base.odex non-executable as it requires an image which we failed to load
+D/nativeloader(28598): Configuring clns-11 for other apk /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/lib/x86_64:/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+I/c.wallet_unsaac(28598): hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lhgxx; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/gmoe    (28598): Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac, using defaults.
+E/GoogleApiManager(28598): Failed to get service from broker. 
+E/GoogleApiManager(28598): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(28598): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3373)
+E/GoogleApiManager(28598): 	at android.os.Parcel.createException(Parcel.java:3357)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3340)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3282)
+E/GoogleApiManager(28598): 	at bjpv.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):36)
+E/GoogleApiManager(28598): 	at bjnr.z(:com.google.android.gms@261833038@26.18.33 (260800-913931251):143)
+E/GoogleApiManager(28598): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):42)
+E/GoogleApiManager(28598): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/GoogleApiManager(28598): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/GoogleApiManager(28598): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+E/GoogleApiManager(28598): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+E/GoogleApiManager(28598): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+E/GoogleApiManager(28598): 	at android.os.Looper.loopOnce(Looper.java:263)
+E/GoogleApiManager(28598): 	at android.os.Looper.loop(Looper.java:367)
+E/GoogleApiManager(28598): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/GoogleApiManager(28598): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagRegistrar(28598): Failed to register com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac
+W/FlagRegistrar(28598): gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagRegistrar(28598): 	at gmor.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):13)
+W/FlagRegistrar(28598): 	at hmmt.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):3)
+W/FlagRegistrar(28598): 	at hmmv.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):139)
+W/FlagRegistrar(28598): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28598): 	at hmnd.f(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28598): 	at hmnd.m(:com.google.android.gms@261833038@26.18.33 (260800-913931251):101)
+W/FlagRegistrar(28598): 	at hmnd.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):16)
+W/FlagRegistrar(28598): 	at gecv.hz(:com.google.android.gms@261833038@26.18.33 (260800-913931251):35)
+W/FlagRegistrar(28598): 	at fqow.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):12)
+W/FlagRegistrar(28598): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28598): 	at fqox.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):18)
+W/FlagRegistrar(28598): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagRegistrar(28598): 	at fqpo.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):22)
+W/FlagRegistrar(28598): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):9)
+W/FlagRegistrar(28598): 	at bitl.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):48)
+W/FlagRegistrar(28598): 	at bitl.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagRegistrar(28598): 	at bitl.g(:com.google.android.gms@261833038@26.18.33 (260800-913931251):191)
+W/FlagRegistrar(28598): 	at bitl.onConnectionFailed(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagRegistrar(28598): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):70)
+W/FlagRegistrar(28598): 	at android.os.Handler.handleCallback(Handler.java:1070)
+W/FlagRegistrar(28598): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+W/FlagRegistrar(28598): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28598): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagRegistrar(28598): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+W/FlagRegistrar(28598): 	at android.os.Looper.loopOnce(Looper.java:263)
+W/FlagRegistrar(28598): 	at android.os.Looper.loop(Looper.java:367)
+W/FlagRegistrar(28598): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/FlagRegistrar(28598): Caused by: bioy: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagRegistrar(28598): 	at bjnd.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):15)
+W/FlagRegistrar(28598): 	at biqw.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28598): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagRegistrar(28598): 	... 13 more
+E/GoogleApiManager(28598): Failed to get service from broker. 
+E/GoogleApiManager(28598): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(28598): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3373)
+E/GoogleApiManager(28598): 	at android.os.Parcel.createException(Parcel.java:3357)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3340)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3282)
+E/GoogleApiManager(28598): 	at bjpv.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):36)
+E/GoogleApiManager(28598): 	at bjnr.z(:com.google.android.gms@261833038@26.18.33 (260800-913931251):143)
+E/GoogleApiManager(28598): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):42)
+E/GoogleApiManager(28598): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/GoogleApiManager(28598): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/GoogleApiManager(28598): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+E/GoogleApiManager(28598): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+E/GoogleApiManager(28598): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+E/GoogleApiManager(28598): 	at android.os.Looper.loopOnce(Looper.java:263)
+E/GoogleApiManager(28598): 	at android.os.Looper.loop(Looper.java:367)
+E/GoogleApiManager(28598): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/GoogleApiManager(28598): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+D/nativeloader(28598): Load /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns clns-11 (caller=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk): ok
+W/FlagStore(28598): Unable to update local snapshot for com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac, may result in stale flags.
+W/FlagStore(28598): java.util.concurrent.ExecutionException: gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28598): 	at hmnd.j(:com.google.android.gms@261833038@26.18.33 (260800-913931251):21)
+W/FlagStore(28598): 	at hmnm.t(:com.google.android.gms@261833038@26.18.33 (260800-913931251):24)
+W/FlagStore(28598): 	at hmnd.get(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at hmrr.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagStore(28598): 	at hmqh.s(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagStore(28598): 	at gmud.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at gmth.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28598): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+W/FlagStore(28598): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+W/FlagStore(28598): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+W/FlagStore(28598): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+W/FlagStore(28598): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+W/FlagStore(28598): 	at java.lang.Thread.run(Thread.java:1563)
+W/FlagStore(28598): Caused by: gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28598): 	at gmor.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):13)
+W/FlagStore(28598): 	at hmmt.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):3)
+W/FlagStore(28598): 	at hmmv.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):139)
+W/FlagStore(28598): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at hmnd.f(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at hmnd.m(:com.google.android.gms@261833038@26.18.33 (260800-913931251):101)
+W/FlagStore(28598): 	at hmnd.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):16)
+W/FlagStore(28598): 	at gecv.hz(:com.google.android.gms@261833038@26.18.33 (260800-913931251):35)
+W/FlagStore(28598): 	at fqow.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):12)
+W/FlagStore(28598): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at fqox.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):18)
+W/FlagStore(28598): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagStore(28598): 	at fqpt.B(:com.google.android.gms@261833038@26.18.33 (260800-913931251):17)
+W/FlagStore(28598): 	at fqoo.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):60)
+W/FlagStore(28598): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at fqop.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):8)
+W/FlagStore(28598): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagStore(28598): 	at fqpo.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):22)
+W/FlagStore(28598): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):9)
+W/FlagStore(28598): 	at bitl.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):48)
+W/FlagStore(28598): 	at bitl.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagStore(28598): 	at bitl.g(:com.google.android.gms@261833038@26.18.33 (260800-913931251):191)
+W/FlagStore(28598): 	at bitl.onConnectionFailed(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagStore(28598): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):70)
+W/FlagStore(28598): 	at android.os.Handler.handleCallback(Handler.java:1070)
+W/FlagStore(28598): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+W/FlagStore(28598): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28598): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+W/FlagStore(28598): 	at android.os.Looper.loopOnce(Looper.java:263)
+W/FlagStore(28598): 	at android.os.Looper.loop(Looper.java:367)
+W/FlagStore(28598): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+V/NativeCrypto(28598): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 336 native methods...
+W/FlagStore(28598): Caused by: bioy: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28598): 	at bjnd.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):15)
+W/FlagStore(28598): 	at biqw.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28598): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28598): 	... 13 more
+I/c.wallet_unsaac(28598): hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/ProviderInstaller(28598): Installed default security provider GmsCore_OpenSSL
+I/c.wallet_unsaac(28598): hiddenapi: Accessing hidden field Ljava/net/Socket;->impl:Ljava/net/SocketImpl; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/c.wallet_unsaac(28598): hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->setCurveName(Ljava/lang/String;)V (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+W/c.wallet_unsaac(28598): userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+E/GoogleApiManager(28598): Failed to get service from broker. 
+E/GoogleApiManager(28598): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(28598): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3373)
+E/GoogleApiManager(28598): 	at android.os.Parcel.createException(Parcel.java:3357)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3340)
+E/GoogleApiManager(28598): 	at android.os.Parcel.readException(Parcel.java:3282)
+E/GoogleApiManager(28598): 	at bjpv.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):36)
+E/GoogleApiManager(28598): 	at bjnr.z(:com.google.android.gms@261833038@26.18.33 (260800-913931251):143)
+E/GoogleApiManager(28598): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):42)
+E/GoogleApiManager(28598): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/GoogleApiManager(28598): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/GoogleApiManager(28598): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+E/GoogleApiManager(28598): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+E/GoogleApiManager(28598): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+E/GoogleApiManager(28598): 	at android.os.Looper.loopOnce(Looper.java:263)
+E/GoogleApiManager(28598): 	at android.os.Looper.loop(Looper.java:367)
+E/GoogleApiManager(28598): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/GoogleApiManager(28598): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+W/System  (28598): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28598): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28598): Notifying auth state listeners about a sign-out event.
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28598): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@3eb6b82
+I/flutter (28598): 01:01 +1: (tearDownAll)
+I/flutter (28598): 01:01 +2: All tests passed!
+All tests passed.
+EXIT 0
+
+=== integration_test/crud_test.dart ===
+Running Gradle task 'assembleProfile'...                        
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 9772 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleProfile'...                           22.3s
+√ Built build\app\outputs\flutter-apk\app-profile.apk (43.4MB)
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 93.0.0 (111.0.0 available)
+  _flutterfire_internals 1.3.79 (1.4.0 available)
+  analyzer 10.0.1 (14.7.0 available)
+  bloc 9.2.1 (9.2.2 available)
+  bloc_test 10.0.0 (10.0.1 available)
+  cli_util 0.6.0 (0.6.2 available)
+  clock 1.1.2 (1.1.3 available)
+  cloud_firestore 7.1.0 (7.2.0 available)
+  cloud_firestore_platform_interface 8.1.0 (8.2.0 available)
+  cloud_firestore_web 5.8.0 (5.9.0 available)
+  coverage 1.16.0 (1.16.2 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  firebase_auth 7.0.1 (7.1.0 available)
+  firebase_auth_platform_interface 9.1.2 (9.2.0 available)
+  firebase_auth_web 6.3.2 (6.4.0 available)
+  firebase_core 5.1.0 (5.2.0 available)
+  firebase_core_platform_interface 8.1.1 (8.2.0 available)
+  firebase_core_web 4.1.0 (4.2.0 available)
+  flutter_bloc 9.1.1 (9.1.2 available)
+  frontend_server_client 4.1.0 (4.2.0 available)
+  go_router 17.5.0 (18.1.5 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  platform 3.1.6 (3.2.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test 1.30.0 (1.33.0 available)
+  test_api 0.7.10 (0.7.15 available)
+  test_core 0.6.16 (0.6.21 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+34 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+
+
+
+
+
+
+
+Installing build\app\outputs\flutter-apk\app-profile.apk...        423ms
+I/c.wallet_unsaac(28922): Compiler allocated 5087KB to compile void android.view.ViewRootImpl.performTraversals()
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57495/l9NZeGm4tyM=/
+VMServiceFlutterDriver: Isolate found with number: 6073989688627855
+VMServiceFlutterDriver: Isolate 6073989688627855 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (28922): 00:00 +0: CRUD, papelera, aislamiento y reglas
+VMServiceFlutterDriver: Connected to Flutter application.
+D/FirebaseAuth(28922): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28922): Notifying auth state listeners about a sign-out event.
+D/InsetsController(28922): hide(ime())
+I/ImeTracker(28922): pe.edu.unsaac.wallet_unsaac:d3425b65: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/ProfileInstaller(28922): Installing profile for pe.edu.unsaac.wallet_unsaac
+I/FirebaseAuth(28922): Creating user with it.s6.a.1796259336599@example.com with empty reCAPTCHA token
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28922): Notifying id token listeners about user ( NuNwuVbNn6hF1B2jT74mokBIsen2 ).
+D/FirebaseAuth(28922): Notifying auth state listeners about user ( NuNwuVbNn6hF1B2jT74mokBIsen2 ).
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+W/DynamiteModule(28922): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+I/DynamiteModule(28922): Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+W/ProviderInstaller(28922): Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+D/ApplicationLoaders(28922): Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+D/ApplicationLoaders(28922): Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+D/ApplicationLoaders(28922): Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+D/nativeloader(28922): Configuring clns-10 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/lib/x86_64:/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+D/ApplicationLoaders(28922): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+D/ApplicationLoaders(28922): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+W/c.wallet_unsaac(28922): Loading /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/oat/x86_64/base.odex non-executable as it requires an image which we failed to load
+D/nativeloader(28922): Configuring clns-11 for other apk /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/lib/x86_64:/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+I/c.wallet_unsaac(28922): hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lhgxx; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/gmoe    (28922): Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac, using defaults.
+D/nativeloader(28922): Load /data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns clns-11 (caller=/data/app/~~oeZXNdkHCf5f2BITFhIj1g==/com.google.android.gms-odYjW6KBKScGpDB7_Njb2A==/base.apk): ok
+V/NativeCrypto(28922): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 336 native methods...
+E/GoogleApiManager(28922): Failed to get service from broker. 
+E/GoogleApiManager(28922): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(28922): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3373)
+E/GoogleApiManager(28922): 	at android.os.Parcel.createException(Parcel.java:3357)
+E/GoogleApiManager(28922): 	at android.os.Parcel.readException(Parcel.java:3340)
+E/GoogleApiManager(28922): 	at android.os.Parcel.readException(Parcel.java:3282)
+E/GoogleApiManager(28922): 	at bjpv.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):36)
+E/GoogleApiManager(28922): 	at bjnr.z(:com.google.android.gms@261833038@26.18.33 (260800-913931251):143)
+E/GoogleApiManager(28922): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):42)
+E/GoogleApiManager(28922): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/GoogleApiManager(28922): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/GoogleApiManager(28922): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+E/GoogleApiManager(28922): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+E/GoogleApiManager(28922): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+E/GoogleApiManager(28922): 	at android.os.Looper.loopOnce(Looper.java:263)
+E/GoogleApiManager(28922): 	at android.os.Looper.loop(Looper.java:367)
+E/GoogleApiManager(28922): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/GoogleApiManager(28922): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+I/c.wallet_unsaac(28922): hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+W/FlagRegistrar(28922): Failed to register com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac
+W/FlagRegistrar(28922): gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagRegistrar(28922): 	at gmor.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):13)
+W/FlagRegistrar(28922): 	at hmmt.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):3)
+W/FlagRegistrar(28922): 	at hmmv.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):139)
+W/FlagRegistrar(28922): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28922): 	at hmnd.f(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28922): 	at hmnd.m(:com.google.android.gms@261833038@26.18.33 (260800-913931251):101)
+W/FlagRegistrar(28922): 	at hmnd.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):16)
+W/FlagRegistrar(28922): 	at gecv.hz(:com.google.android.gms@261833038@26.18.33 (260800-913931251):35)
+W/FlagRegistrar(28922): 	at fqow.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):12)
+W/FlagRegistrar(28922): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28922): 	at fqox.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):18)
+W/FlagRegistrar(28922): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagRegistrar(28922): 	at fqpo.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):22)
+W/FlagRegistrar(28922): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):9)
+W/FlagRegistrar(28922): 	at bitl.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):48)
+W/FlagRegistrar(28922): 	at bitl.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagRegistrar(28922): 	at bitl.g(:com.google.android.gms@261833038@26.18.33 (260800-913931251):191)
+W/FlagRegistrar(28922): 	at bitl.onConnectionFailed(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagRegistrar(28922): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):70)
+W/FlagRegistrar(28922): 	at android.os.Handler.handleCallback(Handler.java:1070)
+W/FlagRegistrar(28922): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+W/FlagRegistrar(28922): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28922): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagRegistrar(28922): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+W/FlagRegistrar(28922): 	at android.os.Looper.loopOnce(Looper.java:263)
+W/FlagRegistrar(28922): 	at android.os.Looper.loop(Looper.java:367)
+W/FlagRegistrar(28922): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/FlagRegistrar(28922): Caused by: bioy: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagRegistrar(28922): 	at bjnd.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):15)
+W/FlagRegistrar(28922): 	at biqw.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagRegistrar(28922): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagRegistrar(28922): 	... 13 more
+W/FlagStore(28922): Unable to update local snapshot for com.google.android.gms.providerinstaller#pe.edu.unsaac.wallet_unsaac, may result in stale flags.
+W/FlagStore(28922): java.util.concurrent.ExecutionException: gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28922): 	at hmnd.j(:com.google.android.gms@261833038@26.18.33 (260800-913931251):21)
+W/FlagStore(28922): 	at hmnm.t(:com.google.android.gms@261833038@26.18.33 (260800-913931251):24)
+W/FlagStore(28922): 	at hmnd.get(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at hmrr.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagStore(28922): 	at hmqh.s(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagStore(28922): 	at gmud.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at gmth.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28922): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+W/FlagStore(28922): 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+W/FlagStore(28922): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+W/FlagStore(28922): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+W/FlagStore(28922): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+W/FlagStore(28922): 	at java.lang.Thread.run(Thread.java:1563)
+W/FlagStore(28922): Caused by: gmop: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28922): 	at gmor.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):13)
+W/FlagStore(28922): 	at hmmt.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):3)
+W/FlagStore(28922): 	at hmmv.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):139)
+W/FlagStore(28922): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at hmnd.f(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at hmnd.m(:com.google.android.gms@261833038@26.18.33 (260800-913931251):101)
+W/FlagStore(28922): 	at hmnd.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):16)
+W/FlagStore(28922): 	at gecv.hz(:com.google.android.gms@261833038@26.18.33 (260800-913931251):35)
+W/FlagStore(28922): 	at fqow.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):12)
+W/FlagStore(28922): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at fqox.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):18)
+W/FlagStore(28922): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagStore(28922): 	at fqpt.B(:com.google.android.gms@261833038@26.18.33 (260800-913931251):17)
+W/FlagStore(28922): 	at fqoo.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):60)
+W/FlagStore(28922): 	at hmpd.execute(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at fqop.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):8)
+W/FlagStore(28922): 	at fqpm.b(:com.google.android.gms@261833038@26.18.33 (260800-913931251):34)
+W/FlagStore(28922): 	at fqpo.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):22)
+W/FlagStore(28922): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):9)
+W/FlagStore(28922): 	at bitl.q(:com.google.android.gms@261833038@26.18.33 (260800-913931251):48)
+W/FlagStore(28922): 	at bitl.d(:com.google.android.gms@261833038@26.18.33 (260800-913931251):10)
+W/FlagStore(28922): 	at bitl.g(:com.google.android.gms@261833038@26.18.33 (260800-913931251):191)
+W/FlagStore(28922): 	at bitl.onConnectionFailed(:com.google.android.gms@261833038@26.18.33 (260800-913931251):2)
+W/FlagStore(28922): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):70)
+W/FlagStore(28922): 	at android.os.Handler.handleCallback(Handler.java:1070)
+W/FlagStore(28922): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+W/FlagStore(28922): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28922): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+W/FlagStore(28922): 	at android.os.Looper.loopOnce(Looper.java:263)
+W/FlagStore(28922): 	at android.os.Looper.loop(Looper.java:367)
+W/FlagStore(28922): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/FlagStore(28922): Caused by: bioy: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+W/FlagStore(28922): 	at bjnd.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):15)
+W/FlagStore(28922): 	at biqw.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+W/FlagStore(28922): 	at biqt.e(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+W/FlagStore(28922): 	... 13 more
+I/ProviderInstaller(28922): Installed default security provider GmsCore_OpenSSL
+I/c.wallet_unsaac(28922): hiddenapi: Accessing hidden field Ljava/net/Socket;->impl:Ljava/net/SocketImpl; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/c.wallet_unsaac(28922): hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->setCurveName(Ljava/lang/String;)V (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/org/conscrypt/Platform; (domain=app, TargetSdkVersion=36) using reflection: allowed
+W/c.wallet_unsaac(28922): userfaultfd: MOVE ioctl seems unsupported: Try again
+I/c.wallet_unsaac(28922): Background concurrent mark compact GC freed 8829KB AllocSpace bytes, 16(1192KB) LOS objects, 49% free, 4992KB/9984KB, paused 38.776ms,25.221ms total 362.995ms
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+E/GoogleApiManager(28922): Failed to get service from broker. 
+E/GoogleApiManager(28922): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(28922): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3373)
+E/GoogleApiManager(28922): 	at android.os.Parcel.createException(Parcel.java:3357)
+E/GoogleApiManager(28922): 	at android.os.Parcel.readException(Parcel.java:3340)
+E/GoogleApiManager(28922): 	at android.os.Parcel.readException(Parcel.java:3282)
+E/GoogleApiManager(28922): 	at bjpv.a(:com.google.android.gms@261833038@26.18.33 (260800-913931251):36)
+E/GoogleApiManager(28922): 	at bjnr.z(:com.google.android.gms@261833038@26.18.33 (260800-913931251):143)
+E/GoogleApiManager(28922): 	at bitn.run(:com.google.android.gms@261833038@26.18.33 (260800-913931251):42)
+E/GoogleApiManager(28922): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/GoogleApiManager(28922): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/GoogleApiManager(28922): 	at dasq.mG(:com.google.android.gms@261833038@26.18.33 (260800-913931251):1)
+E/GoogleApiManager(28922): 	at dasq.dispatchMessage(:com.google.android.gms@261833038@26.18.33 (260800-913931251):5)
+E/GoogleApiManager(28922): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+E/GoogleApiManager(28922): 	at android.os.Looper.loopOnce(Looper.java:263)
+E/GoogleApiManager(28922): 	at android.os.Looper.loop(Looper.java:367)
+E/GoogleApiManager(28922): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+W/GoogleApiManager(28922): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null}
+I/c.wallet_unsaac(28922): NativeAlloc concurrent mark compact GC freed 697KB AllocSpace bytes, 10(1236KB) LOS objects, 49% free, 5481KB/10MB, paused 21.431ms,12.283ms total 202.976ms
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+I/c.wallet_unsaac(28922): NativeAlloc concurrent mark compact GC freed 1351KB AllocSpace bytes, 22(3160KB) LOS objects, 49% free, 5433KB/10MB, paused 19.375ms,13.206ms total 146.424ms
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+I/c.wallet_unsaac(28922): NativeAlloc concurrent mark compact GC freed 1068KB AllocSpace bytes, 25(3404KB) LOS objects, 49% free, 5489KB/10MB, paused 76.978ms,12.264ms total 339.611ms
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/FirebaseAuth(28922): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28922): Notifying auth state listeners about a sign-out event.
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+I/FirebaseAuth(28922): Creating user with it.s6.b.1796259336599@example.com with empty reCAPTCHA token
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28922): Notifying id token listeners about user ( UHDNvryufUMAnUk2XSxgS8xFXSZ2 ).
+D/FirebaseAuth(28922): Notifying auth state listeners about user ( UHDNvryufUMAnUk2XSxgS8xFXSZ2 ).
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+W/Firestore(28922): (27.1.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(users/NuNwuVbNn6hF1B2jT74mokBIsen2/transactions order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | B lee la coleccion de A | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/NuNwuVbNn6hF1B2jT74mokBIsen2/transactions/intruso: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | B escribe en la coleccion de A | DENEGADO (permission-denied)
+I/flutter (28922): REGLA | B crea su movimiento | PERMITIDO
+I/c.wallet_unsaac(28922): Background young concurrent mark compact GC freed 2488KB AllocSpace bytes, 26(2784KB) LOS objects, 50% free, 5389KB/10MB, paused 15.998ms,10.096ms total 131.256ms
+I/flutter (28922): REGLA | B lee su coleccion | PERMITIDO
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/malo: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Monto negativo | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/malo: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Tipo desconocido | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/malo: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Titulo vacio | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/malo: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Campo no permitido | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/malo: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Autor falsificado | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/propio: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Cambiar createdAt | DENEGADO (permission-denied)
+W/Firestore(28922): (27.1.0) [WriteStream]: (17f5c9e) Stream closed with status: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+W/Firestore(28922): (27.1.0) [Firestore]: Write failed at users/UHDNvryufUMAnUk2XSxgS8xFXSZ2/transactions/propio: Status{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+I/flutter (28922): REGLA | Cambiar createdBy | DENEGADO (permission-denied)
+I/flutter (28922): REGLA | B elimina su movimiento | PERMITIDO
+W/Firestore(28922): (27.1.0) [WatchChangeAggregator]: Applying bloom filter failed: (Invalid hash count: 0); ignoring the bloom filter and falling back to full re-query.
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28922): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28922): Notifying auth state listeners about a sign-out event.
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+I/FirebaseAuth(28922): Logging in as it.s6.a.1796259336599@example.com with empty reCAPTCHA token
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28922): Notifying id token listeners about user ( NuNwuVbNn6hF1B2jT74mokBIsen2 ).
+D/FirebaseAuth(28922): Notifying auth state listeners about user ( NuNwuVbNn6hF1B2jT74mokBIsen2 ).
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+W/System  (28922): Ignoring header X-Firebase-Locale because its value was null.
+D/FirebaseAuth(28922): Notifying id token listeners about a sign-out event.
+D/FirebaseAuth(28922): Notifying auth state listeners about a sign-out event.
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@2bd78af
+D/WindowOnBackDispatcher(28922): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@fb66cd
+I/flutter (28922): 01:59 +1: (tearDownAll)
+I/flutter (28922): 02:00 +2: All tests passed!
+All tests passed.
+EXIT 0

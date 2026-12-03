@@ -1,0 +1,242 @@
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +0: loading D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +0: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: estado inicial
+00:00 +1: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: restaura la sesión guardada
+00:00 +2: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: acceso correcto
+00:00 +3: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: acceso con error
+00:00 +4: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: registro
+00:00 +5: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: cierre de sesión
+00:00 +6: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: cierre fallido conserva el usuario
+00:00 +7: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: reto 1: mensaje genérico al recuperar
+00:00 +8: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: reto 1: error al recuperar
+00:00 +9: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: reto 2: cambia el nombre sin perder el uid
+00:00 +10: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: reto 2: nombre vacío no se guarda
+00:00 +11: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_bloc_test.dart: reto 3: distingue expiración de cierre voluntario
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +12: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: user-not-found se traduce a invalidCredentials
+00:00 +13: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: wrong-password se traduce a invalidCredentials
+00:00 +14: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: invalid-credential se traduce a invalidCredentials
+00:00 +15: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: email-already-in-use se traduce a emailInUse
+00:00 +16: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: weak-password se traduce a weakPassword
+00:00 +17: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: invalid-email se traduce a invalidEmail
+00:00 +18: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: operation-not-allowed se traduce a operationNotAllowed
+00:00 +19: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: network-request-failed se traduce a network
+00:00 +20: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: too-many-requests se traduce a tooManyRequests
+00:00 +21: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_error_mapper_test.dart: codigo-desconocido se traduce a unknown
+00:00 +22: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_validators_test.dart: valida el correo
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +23: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_validators_test.dart: valida contraseña y confirmación
+00:00 +24: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_validators_test.dart: traduce los códigos de Firebase
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +25: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +26: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +27: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +28: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +29: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +30: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +31: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +32: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:00 +33: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:00 +34: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +35: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:01 +36: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:01 +37: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/auth_widget_test.dart: el formulario vacío muestra errores
+00:01 +38: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +39: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +40: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +41: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +42: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +43: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +44: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +45: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +46: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +47: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +48: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +49: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +50: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +51: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +52: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +53: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +54: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +55: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +56: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +57: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +58: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +59: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +60: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +61: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +62: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +63: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:01 +64: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +65: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:01 +66: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+Package shared_preferences:linux references shared_preferences_linux:linux as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: linux: default_package: shared_preferences_linux` or create a plugin named shared_preferences_linux.
+
+Package shared_preferences:windows references shared_preferences_windows:windows as the default plugin, but the package does not exist, or is not a plugin package.
+Ask the maintainers of shared_preferences to either avoid referencing a default implementation via `platforms: windows: default_package: shared_preferences_windows` or create a plugin named shared_preferences_windows.
+
+00:02 +67: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +68: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +69: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +70: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +71: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +72: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/features/wallet/presentation/pages/wallet_home_page_test.dart: el saldo privado oculta los importes
+00:02 +73: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +74: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +75: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +76: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +77: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +78: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +79: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +80: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +81: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:02 +82: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +83: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +84: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +85: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +86: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +87: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/movement_form_test.dart: estado vacío y alta desde el formulario
+00:03 +88: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +89: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +90: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +91: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +92: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +93: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +94: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +95: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +96: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: saluda por nombre y el perfil no repite el correo
+00:03 +97: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:03 +98: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:04 +99: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:04 +100: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:04 +101: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:04 +102: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/stats_page_test.dart: se llega desde la pestaña Resumen
+00:04 +103: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/navigation_challenges_test.dart: el registro correcto redirige a la billetera
+00:04 +104: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/navigation_challenges_test.dart: el registro correcto redirige a la billetera
+00:04 +105: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/navigation_challenges_test.dart: el registro correcto redirige a la billetera
+00:04 +106: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/wallet_design_test.dart: la categoría se elige de la lista
+00:04 +107: D:/Proyectos/Desarrollo de Sotfware 2/Unidad II/Sesion-6/wallet_unsaac/test/navigation_challenges_test.dart: el aviso de expiración se retira al volver a entrar
+00:04 +108: All tests passed!
