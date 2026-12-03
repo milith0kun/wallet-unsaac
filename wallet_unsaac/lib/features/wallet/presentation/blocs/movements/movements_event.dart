@@ -8,8 +8,17 @@ sealed class MovementsEvent extends Equatable {
   List<Object?> get props => const [];
 }
 
-final class MovementsStarted extends MovementsEvent {
+/// Controla la suscripción a los datos del usuario actual.
+sealed class MovementsSessionEvent extends MovementsEvent {
+  const MovementsSessionEvent();
+}
+
+final class MovementsStarted extends MovementsSessionEvent {
   const MovementsStarted();
+}
+
+final class MovementsStopped extends MovementsSessionEvent {
+  const MovementsStopped();
 }
 
 final class MovementAdded extends MovementsEvent {

@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wallet_unsaac/features/wallet/domain/entities/wallet_summary.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
@@ -6,7 +7,9 @@ import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movem
 
 class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
   MovementsBloc(this._repository) : super(const MovementsInitial()) {
-    on<MovementsStarted>(_onStarted);
+    // restartable cancela la suscripción anterior al reintentar o cambiar
+    // de usuario.
+    on<MovementsSessionEvent>(_onSession, transformer: restartable());
     on<MovementAdded>(
       (event, emit) => _change(
         emit,
@@ -25,7 +28,7 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
     on<MovementRemoved>(
       (event, emit) => _change(
         emit,
-        () => _repository.removeMovement(event.id),
+        () => _repository.softDelete(event.id),
         'No se pudo eliminar el movimiento.',
       ),
     );
@@ -46,24 +49,25 @@ class MovementsBloc extends Bloc<MovementsEvent, MovementsState> {
 
   final WalletRepository _repository;
 
-  Future<void> _onStarted(
-    MovementsStarted event,
+  Future<void> _onSession(
+    MovementsSessionEvent event,
     Emitter<MovementsState> emit,
   ) async {
-    final previous = state.data;
-    // Al recargar con datos visibles no se reemplaza la lista por un spinner.
-    if (previous == null) emit(const MovementsLoading());
-    try {
-      final summary = await _repository.loadSummary();
-      emit(
-        MovementsReady(
-          summary,
-          filter: state.data?.filter ?? MovementFilter.all,
-        ),
-      );
-    } on Exception {
-      emit(MovementsFailure(loadError, previous: previous));
+    if (event is MovementsStopped) {
+      emit(const MovementsInitial());
+      return;
     }
+    if (state.data == null) emit(const MovementsLoading());
+    await emit.forEach<WalletSummary>(
+      _repository.watchSummary(),
+      onData: (summary) {
+        final current = state.data;
+        return current == null
+            ? MovementsReady(summary)
+            : current.copyWith(summary: summary);
+      },
+      onError: (_, _) => MovementsFailure(loadError, previous: state.data),
+    );
   }
 
   Future<void> _change(
