@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/features/auth/presentation/widgets/account_menu.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
 import 'package:wallet_unsaac/core/theme/theme_cubit.dart';
@@ -290,6 +292,10 @@ class _WalletContent extends StatelessWidget {
                       key: ValueKey(m.id),
                       movement: m,
                       hideAmount: hidden,
+                      onTap: () => context.pushNamed(
+                        AppRoutes.movementName,
+                        pathParameters: {'id': m.id},
+                      ),
                       onEdit: () => _edit(context, m),
                       onDelete: () => context.read<MovementsBloc>().add(
                         MovementRemoved(m.id),
