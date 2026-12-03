@@ -10,7 +10,7 @@ abstract final class MoneyFormat {
       buffer.write(whole[i]);
     }
     final sign = isNegative ? '- ' : '';
-    return '$sign S/ ${buffer.toString()}.${parts.last}';
+    return '${sign}S/ ${buffer.toString()}.${parts.last}';
   }
 
   static String formatShortDate(DateTime date) {

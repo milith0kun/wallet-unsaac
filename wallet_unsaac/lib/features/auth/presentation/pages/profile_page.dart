@@ -10,6 +10,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil')),
       body: state is! AuthAuthenticated
@@ -17,23 +18,50 @@ class ProfilePage extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.all(24),
               children: [
-                CircleAvatar(radius: 36, child: Text(state.user.initial)),
-                const SizedBox(height: 16),
-                Text(
-                  state.user.label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
+                CircleAvatar(
+                  radius: 44,
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  foregroundColor: theme.colorScheme.onPrimaryContainer,
+                  child: Text(
+                    state.user.initial,
+                    style: const TextStyle(fontSize: 32),
+                  ),
                 ),
-                Text(state.user.email, textAlign: TextAlign.center),
-                const SizedBox(height: 24),
-                OutlinedButton(
+                const SizedBox(height: 16),
+                // Un correo largo se reduce en vez de partirse a media palabra.
+                if (state.user.label == state.user.email)
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      state.user.label,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  )
+                else
+                  Text(
+                    state.user.label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                // Sin nombre, label ya es el correo: no se repite.
+                Text(
+                  state.user.label == state.user.email
+                      ? 'Aún no tienes un nombre para mostrar.'
+                      : state.user.email,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 32),
+                OutlinedButton.icon(
                   onPressed: () => AccountMenu.rename(context),
-                  child: const Text('Cambiar nombre'),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Cambiar nombre'),
                 ),
                 const SizedBox(height: 12),
-                FilledButton(
+                FilledButton.icon(
                   onPressed: () => AccountMenu.logout(context),
-                  child: const Text('Cerrar sesión'),
+                  icon: const Icon(Icons.logout_rounded),
+                  label: const Text('Cerrar sesión'),
                 ),
               ],
             ),

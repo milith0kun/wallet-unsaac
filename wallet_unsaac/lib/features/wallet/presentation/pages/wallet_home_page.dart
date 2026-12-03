@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_state.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/utils/movement_groups.dart';
 import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/features/auth/presentation/widgets/account_menu.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
@@ -185,9 +188,17 @@ class _WalletContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final hidden = context.watch<PrivacyCubit>().state.hidden;
+    final name = context.select<AuthBloc, String?>(
+      (bloc) => switch (bloc.state) {
+        AuthAuthenticated(:final user) => user.shortName,
+        _ => null,
+      },
+    );
     final header = <Widget>[
       Text(
-        'Hola, estudiante UNSAAC',
+        name == null ? 'Hola' : 'Hola, $name',
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
         style: theme.textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.w700,
         ),
@@ -280,6 +291,8 @@ class _WalletContent extends StatelessWidget {
         builder: (context, data) {
           final filter = data?.filter ?? MovementFilter.all;
           final visible = data?.visibleMovements ?? const <Movement>[];
+          final items = groupByDay(visible);
+          final now = DateTime.now();
           final top = <Widget>[
             ...header,
             Wrap(
@@ -307,13 +320,26 @@ class _WalletContent extends StatelessWidget {
           ];
           return ListView.builder(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            itemCount: top.length + visible.length + 1,
+            itemCount: top.length + items.length + 1,
             itemBuilder: (context, index) {
               if (index < top.length) return top[index];
-              if (index == top.length + visible.length) {
+              if (index == top.length + items.length) {
                 return BackendStatusCard(status: backendStatus);
               }
-              final m = visible[index - top.length];
+              final item = items[index - top.length];
+              if (item is DateTime) {
+                return Padding(
+                  key: ValueKey(item),
+                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
+                  child: Text(
+                    dayLabel(item, now),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                );
+              }
+              final m = item as Movement;
               return Padding(
                 key: ValueKey(m.id),
                 padding: const EdgeInsets.only(bottom: 10),

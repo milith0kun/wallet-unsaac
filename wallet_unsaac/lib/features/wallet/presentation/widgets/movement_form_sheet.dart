@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wallet_unsaac/core/utils/money.dart';
+import 'package:wallet_unsaac/features/wallet/domain/categories.dart';
 import 'package:wallet_unsaac/features/wallet/domain/entities/movement.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/widgets/category_icons.dart';
 
 /// Alta y edición. No conoce el bloc: devuelve el movimiento.
 class MovementFormSheet extends StatefulWidget {
@@ -29,17 +31,18 @@ class MovementFormSheet extends StatefulWidget {
 class _MovementFormSheetState extends State<MovementFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late final _title = TextEditingController(text: widget.movement?.title);
-  late final _category = TextEditingController(text: widget.movement?.category);
   late final _amount = TextEditingController(
     text: widget.movement?.amount.toStringAsFixed(2),
   );
+  late String? _category = (widget.movement?.category ?? '').isEmpty
+      ? null
+      : widget.movement!.category;
   late MovementType _type = widget.type;
   late DateTime _date = widget.movement?.date ?? DateTime.now();
 
   @override
   void dispose() {
     _title.dispose();
-    _category.dispose();
     _amount.dispose();
     super.dispose();
   }
@@ -60,7 +63,7 @@ class _MovementFormSheetState extends State<MovementFormSheet> {
   void _save() {
     if (!_formKey.currentState!.validate()) return;
     final title = _title.text.trim();
-    final category = _category.text.trim();
+    final category = _category ?? '';
     final amount = _parse(_amount.text)!;
     Navigator.pop(
       context,
@@ -117,11 +120,29 @@ class _MovementFormSheetState extends State<MovementFormSheet> {
             validator: (v) =>
                 (v ?? '').trim().isEmpty ? 'Escribe un título' : null,
           ),
-          TextFormField(
-            controller: _category,
-            maxLength: 60,
+          DropdownButtonFormField<String>(
+            key: const Key('category'),
+            initialValue: _category,
+            isExpanded: true,
             decoration: const InputDecoration(labelText: 'Categoría'),
+            items: [
+              for (final name in categoryOptions(widget.movement?.category))
+                DropdownMenuItem(
+                  value: name,
+                  child: Row(
+                    children: [
+                      Icon(categoryIcon(name), size: 20),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(name, overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+            onChanged: (value) => _category = value,
           ),
+          const SizedBox(height: 12),
           TextFormField(
             controller: _amount,
             decoration: const InputDecoration(labelText: 'Monto (S/)'),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wallet_unsaac/core/utils/money.dart';
+import 'package:wallet_unsaac/features/wallet/domain/categories.dart';
 import 'package:wallet_unsaac/features/wallet/domain/entities/movement.dart';
+import 'package:wallet_unsaac/features/wallet/presentation/widgets/category_icons.dart';
 
 class MovementTile extends StatelessWidget {
   const MovementTile({
@@ -34,13 +36,7 @@ class MovementTile extends StatelessWidget {
         contentPadding: const EdgeInsets.fromLTRB(12, 6, 0, 6),
         leading: CircleAvatar(
           backgroundColor: accent.withValues(alpha: 0.12),
-          child: Icon(
-            movement.isIncome
-                ? Icons.south_west_rounded
-                : Icons.north_east_rounded,
-            color: accent,
-            size: 20,
-          ),
+          child: Icon(categoryIcon(movement.category), color: accent, size: 20),
         ),
         title: Text(
           movement.title,
@@ -48,8 +44,9 @@ class MovementTile extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
+        // La fecha ya aparece en el encabezado del grupo.
         subtitle: Text(
-          '${movement.category} · ${MoneyFormat.formatShortDate(movement.date)}',
+          categoryLabel(movement.category),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),

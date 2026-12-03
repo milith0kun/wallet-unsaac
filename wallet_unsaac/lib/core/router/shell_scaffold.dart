@@ -19,6 +19,10 @@ class ShellScaffold extends StatelessWidget {
           label: 'Billetera',
         ),
         NavigationDestination(
+          icon: Icon(Icons.bar_chart_outlined),
+          label: 'Resumen',
+        ),
+        NavigationDestination(
           icon: Icon(Icons.person_outline),
           label: 'Perfil',
         ),
