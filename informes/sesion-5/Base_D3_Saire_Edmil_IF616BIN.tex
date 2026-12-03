@@ -1,31 +1,78 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
 \usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
-\usepackage{booktabs,tabularx,float,amssymb}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
 \geometry{margin=2.2cm}
 \definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
 \titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
-\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
-  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
-
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
 \begin{document}
 \begin{titlepage}
-\begin{center}\vspace*{2cm}
-\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
-{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
-Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
-{\Large\bfseries\color{unsaacred} Cloud Firestore: modelo, reglas y repositorio (base de D3)}\\[2mm]
-Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 5\\
-Edmil Jampier Saire Bustamante -- Código 174449\\
-Docente: Mtro. Ing. Yover Collantes Valer
-\end{center}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 5}\\[3mm]
+{\Large Cloud Firestore: modelo, reglas y repositorio (base de D3)}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 5 (23 de noviembre de 2026)\\ \hline
+Producto & Base de D3 y tres retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-05}{\texttt{sesion-05}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/82c98e3ba655b39e13e00ba1c8f1efa2364548b5}{\texttt{82c98e3}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
 \end{titlepage}
 \tableofcontents\newpage
-
 \section{Datos generales}
-\noindent\begin{tabularx}{\textwidth}{lX}
+\begin{tabularx}{\textwidth}{lL}
 \toprule Campo & Información \\ \midrule
 Nombre & Edmil Jampier Saire Bustamante \\
 Código & 174449 \\
@@ -34,132 +81,274 @@ Asignatura & Desarrollo de Software II (IF616BIN) \\
 Unidad / sesión & Unidad II -- Sesión 5 (23 de noviembre de 2026) \\
 Docente & Mtro. Ing. Yover Collantes Valer \\
 Producto & Base de D3 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-05}{\texttt{sesion-05}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/82c98e3ba655b39e13e00ba1c8f1efa2364548b5}{\texttt{82c98e3}} \\
 \bottomrule
 \end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
 \section{Resumen del trabajo}
-Los movimientos se guardan en \texttt{users/\{uid\}/transactions} con reglas de aislamiento y validación publicadas. El repositorio expone un stream que consume el \texttt{MovementsBloc}, que se vuelve a suscribir al cambiar de usuario. La base se creó en la región southamerica-west1. La verificación consta de análisis sin observaciones, 79 pruebas y una integración real con dos usuarios.
+En esta sesión los movimientos dejaron de estar en memoria y ahora se guardan en la nube, en la base de datos Cloud Firestore. Cada usuario tiene su propio espacio (\texttt{users/\{uid\}/transactions}) y publiqué reglas de seguridad para que nadie pueda ver ni cambiar los datos de otro, ni guardar datos inválidos. La aplicación se actualiza sola cuando cambian los datos. La base está en la región southamerica-west1. El análisis del código no reporta problemas, pasan las 79 pruebas y una prueba real con dos usuarios. Las pantallas son del emulador; las que toma la prueba automática no incluyen la barra de estado de Android.
+
+En esta sesión no comprobé el uso sin internet, el simulador de reglas de la consola de Firebase ni el correo de recuperación. La consulta por mes no se probó contra el servidor hasta la Sesión 6.
+
 \section{Entorno y verificaciones}
-\noindent\begin{tabularx}{\textwidth}{lX}
-\toprule Herramienta & Versión \\ \midrule
-Flutter & 3.41.4 \\
-Dart & 3.11.1 \\
-flutter\_bloc & 9.1.1 \\
-go\_router & 17.5.0 \\
-firebase\_core & 5.1.0 \\
-firebase\_auth & 7.0.1 \\
-cloud\_firestore & 7.1.0 \\
-bloc\_concurrency & 0.3.1 \\
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & firebase\_core & 5.1.0 \\
+Dart & 3.11.1 & firebase\_auth & 7.0.1 \\
+flutter\_bloc & 9.1.1 & cloud\_firestore & 7.1.0 \\
+go\_router & 17.5.0 & bloc\_concurrency & 0.3.1 \\
 \bottomrule
 \end{tabularx}
-\subsection{Análisis estático}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
 
-\noindent{\small Imagen generada a partir de la salida real del comando.}
-\subsection{Pruebas}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
 
-\noindent{\small Últimas líneas de la salida real. Estas pruebas usan repositorios falsos o en memoria.}
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}: no hay problemas en el código y pasaron las 79 pruebas. Estas pruebas no se conectan a Firebase.}
+
+\subsection{Arquitectura}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja,text width=2.4cm](ui) at (0,0) {Pantallas};
+\node[caja,text width=3cm](bloc) at (4.6,0) {MovementsBloc};
+\node[caja,text width=4.2cm](rep) at (10.6,0) {WalletRepository\\\scriptsize contrato del dominio};
+\node[caja,text width=4.2cm](fs) at (10.6,-2) {FirestoreWalletRepository\\\scriptsize con MovementFirestoreMapper};
+\node[caja,text width=4.2cm](mem) at (4.6,-2) {InMemoryWalletRepository\\\scriptsize modo local y pruebas};
+\node[ext,text width=4.2cm](db) at (10.6,-3.9) {Cloud Firestore\\\scriptsize reglas de seguridad};
+\draw[fl](ui)--node[et,above]{eventos}(bloc);\draw[fl](bloc)--(rep);
+\draw[fl](fs)--(rep);\draw[fl](mem.north east)--(rep.south west);\draw[fl](fs)--(db);
+\end{tikzpicture}
+\caption{El dominio no importa Firestore: la conversión de tipos queda en la capa de datos.}
+\end{figure}
+Si Firebase se inició correctamente, la aplicación usa Firestore; si no, usa datos en memoria, y las pantallas no cambian. Los datos los recibe el \texttt{MovementsBloc}, y no la pantalla directamente, porque así la carga, los errores, el filtro y los guardados quedan en un solo lugar que se puede probar.
+
+\subsection{Flujo del BLoC}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja](i) at (0,0) {Initial};
+\node[caja](l) at (4,0) {Loading};
+\node[caja](r) at (10,0) {Ready\\\scriptsize summary, filter, isSaving};
+\node[caja](f) at (10,-2.5) {Failure\\\scriptsize message, previous?};
+\draw[fl](i)--node[et,above]{Started}(l);
+\draw[fl](l)--node[et,above]{dato del stream}(r);
+\draw[fl](l)|-node[et,pos=.75,above]{error de lectura}(f);
+\draw[fl]([xshift=-3mm]r.south)--node[et,left]{falla una escritura}([xshift=-3mm]f.north);
+\draw[fl]([xshift=3mm]f.north)--node[et,right]{nuevo dato}([xshift=3mm]r.south);
+\draw[fl](r.north)--++(0,.7)-|node[et,pos=.25,above]{Stopped (cierre de sesión)}(i.north);
+\end{tikzpicture}
+\caption{Estados principales del \texttt{MovementsBloc}.}
+\end{figure}
+Al cambiar de usuario o reintentar, se deja de escuchar la consulta anterior (\texttt{restartable()}), para que no lleguen datos de otra cuenta.
+\begin{lstlisting}
+await emit.forEach<WalletSummary>(
+  _repository.watchSummary(),
+  onData: (summary) {
+    final current = state.data;
+    return current == null
+        ? MovementsReady(summary)
+        : current.copyWith(summary: summary);
+  },
+  onError: (_, _) => MovementsFailure(loadError, previous: state.data),
+);
+\end{lstlisting}
+
 \subsection{Modelo de datos}
-\noindent\begin{tabularx}{\textwidth}{lX}
-\toprule Campo & Tipo y restricción \\ \midrule
-title / category & string, 1--120 / hasta 60 \\
-amount & number mayor que 0 \\
-type & income o expense \\
-date & timestamp \\
-deletedAt & timestamp o null \\
-createdAt, updatedAt, createdBy & auditoría \\
-\bottomrule
-\end{tabularx}
-Se usa una subcolección porque la ruta expresa la propiedad: la consulta no filtra por uid y la regla se escribe una vez. El índice compuesto (type, date) queda declarado; las consultas actuales usan el índice automático. La caché local está activa por defecto; no se ensayó el uso sin conexión.
-\subsection{Aislamiento entre dos usuarios}
-\noindent\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja](u) at (0,0) {users/\{uid\}};
+\node[caja](t) at (4.6,0) {transactions/\{txId\}\\\scriptsize subcolección};
+\node[caja,align=left](c) at (11,0) {title, category: string\\amount: number $>0$\\type: income o expense\\date: timestamp\\deletedAt: timestamp o null\\createdAt, updatedAt: timestamp\\createdBy: string};
+\draw[fl](u)--node[et,above]{1 : N}(t);\draw[fl](t)--(c);
+\end{tikzpicture}
+\caption{El identificador es el del documento; no se repite como campo.}
+\end{figure}
+El título admite de 1 a 120 caracteres y la categoría hasta 60. Los movimientos de cada usuario van dentro de su propio documento: así queda claro de quién son y la regla de acceso se escribe una sola vez. La fecha se guarda como \texttt{Timestamp} para poder ordenar y filtrar.
 
-\noindent{\small Imagen generada a partir de la salida real. Se probó contra el servicio publicado, no con el simulador de la consola.}
-\begin{figure}[H]\centering
-\includegraphics[width=0.31\textwidth]{imagenes/usuario_a.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/usuario_b.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/usuario_a_de_vuelta.png}
+Dejé declarado un índice por tipo y fecha en \texttt{firestore.indexes.json}, aunque las consultas actuales solo usan la fecha. Firestore guarda una copia local en Android, pero \textbf{no probé la aplicación sin internet}.
+
+\subsection{Reglas y aislamiento entre dos usuarios}
+\begin{lstlisting}[title={firestore.rules (extracto)}]
+function isOwner() {
+  return request.auth != null && request.auth.uid == uid;
+}
+allow read, delete: if isOwner();
+allow create: if isOwner() && isValid()
+  && request.resource.data.createdAt == request.time
+  && request.resource.data.createdBy == request.auth.uid;
+\end{lstlisting}
+\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+
+{\small Consola con el resultado de la prueba de reglas, ejecutada en el emulador contra el servicio publicado (de la salida se filtró lo principal: cada regla y el resultado final; los renglones de arriba son un aviso de Flutter sobre un paquete de Windows que no afecta a la prueba). Cada línea dice si una acción se permitió o se denegó. No usé el simulador de reglas de la consola de Firebase.}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/usuario_a.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/usuario_b.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/usuario_a_de_vuelta.png}
 \caption{A guarda un movimiento, B no lo ve y A lo recupera.}
 \end{figure}
-\newpage
+
+\subsection{Pruebas del mapeador y del stream}
+\begin{lstlisting}
+test('toMap escribe los cinco campos y convierte la fecha', () {
+  final map = MovementFirestoreMapper.toMap(salary);
+  expect(map.keys, ['title', 'category', 'amount', 'type', 'date']);
+  expect(map['date'], Timestamp.fromDate(salary.date));
+});
+test('los campos faltantes usan valores seguros', () {
+  final result = MovementFirestoreMapper.fromMap('x', {});
+  expect(result.title, 'Sin título');
+  expect(result.amount, 0);
+  expect(result.type, MovementType.expense);
+});
+test('el stream emite el estado inicial y cada cambio', () async {
+  final repo = repository();
+  final sizes = <int>[];
+  final subscription = repo.watchSummary().listen(
+    (s) => sizes.add(s.movements.length),
+  );
+  await pumpEventQueue();
+  await repo.softDelete('a');
+  await pumpEventQueue();
+  expect(sizes, [2, 1]);
+  await subscription.cancel();
+});
+\end{lstlisting}
+
+\Needspace{6\baselineskip}
 \section{Reto 1 -- Consulta por rango de fechas}
 \subsection{Objetivo y alcance}
-Observar solo los movimientos de un mes.
+Mostrar solo los movimientos de un mes determinado.
 \subsection{Diseño de la solución}
-Intervalo cerrado al inicio y abierto al final, en orden descendente. Usa el índice automático de date.
+Se piden los movimientos desde el día 1 del mes hasta antes del día 1 del mes siguiente, del más reciente al más antiguo. Así no hay que calcular cuál es el último día y el paso de diciembre a enero funciona solo.
 \subsection{Implementación}
 \begin{lstlisting}
-.where('date',
-  isGreaterThanOrEqualTo: Timestamp.fromDate(start),
-  isLessThan: Timestamp.fromDate(end))
+yield* _ordered(await _uid())
+    .where(
+      'date',
+      isGreaterThanOrEqualTo: Timestamp.fromDate(
+        DateTime(month.year, month.month),
+      ),
+      isLessThan: Timestamp.fromDate(DateTime(month.year, month.month + 1)),
+    )
+    .snapshots()
+    .map(_active);
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Prueba del rango y del orden con el repositorio en memoria.
+\begin{lstlisting}
+test('reto 1: watchMonth no trae otros meses y ordena', () async {
+  final repo = repository();
+  await repo.addMovement(
+    Movement(id: 'dic', title: 'Diciembre', category: 'Otro', amount: 5,
+        type: MovementType.income, date: DateTime(2026, 12)),
+  );
+  final summary = await repo.watchMonth(DateTime(2026, 11)).first;
+  expect(summary.movements.map((m) => m.id), ['b', 'a']);
+});
+\end{lstlisting}
 \subsection{Evidencias}
-Sin pantalla propia: es una operación del repositorio.
+Esta consulta no tiene pantalla propia. La evidencia es la prueba anterior, hecha con datos en memoria.
 \subsection{Dificultades y decisiones}
-La consulta de Firestore no se ejecutó contra el servidor; la prueba cubre la implementación en memoria.
+En esta sesión no ejecuté la consulta contra el servidor. Lo hice en la Sesión 6, con datos justo en los límites del mes.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
 No trae otros meses & $\boxtimes$ & Prueba en memoria \\
 Índice documentado & $\boxtimes$ & README \\
 \bottomrule
 \end{tabularx}
-\newpage
+
+\Needspace{6\baselineskip}
 \section{Reto 2 -- Borrado lógico}
 \subsection{Objetivo y alcance}
-Ocultar sin destruir.
+Poder quitar un movimiento de la lista sin borrarlo definitivamente.
 \subsection{Diseño de la solución}
-\texttt{softDelete} escribe \texttt{deletedAt}; los activos se filtran en el cliente.
+Al eliminar, solo se anota la fecha de eliminación en el campo \texttt{deletedAt}, y la aplicación deja de mostrar ese movimiento. No necesita otro índice, aunque también se leen los eliminados.
 \subsection{Implementación}
 \begin{lstlisting}
 Future<WalletSummary> softDelete(String id) =>
     _patch(id, {'deletedAt': FieldValue.serverTimestamp()});
+
+// al construir el resumen de activos:
+.where((m) => !m.isDeleted)
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Prueba: desaparece de la lista y puede recuperarse por su id.
+\begin{lstlisting}
+test('reto 2: el borrado lógico oculta sin destruir', () async {
+  final repo = repository();
+  final summary = await repo.softDelete('a');
+  expect(summary.movements.map((m) => m.id), ['b']);
+  // Sigue existiendo: se puede actualizar por su id.
+  final restored = await repo.updateMovement(salary);
+  expect(restored.movements.map((m) => m.id), ['a', 'b']);
+});
+\end{lstlisting}
 \subsection{Evidencias}
-Ver pruebas del repositorio.
+La prueba anterior muestra que el movimiento desaparece de la lista pero sigue guardado con el mismo identificador. Las reglas permiten el campo \texttt{deletedAt}.
 \subsection{Dificultades y decisiones}
-Filtrar en el cliente evita otro índice, a cambio de leer también los eliminados.
+En esta sesión todavía no hay papelera ni forma de restaurar, y no probé este borrado contra Firestore.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
-El id se conserva & $\boxtimes$ & Prueba \\
-Reglas permiten el campo & $\boxtimes$ & firestore.rules \\
+El id se conserva y no se destruye & $\boxtimes$ & Prueba en memoria \\
+La papelera se puede reconstruir & $\boxtimes$ & Dato conservado; sin pantalla \\
+Las reglas permiten el campo & $\boxtimes$ & firestore.rules \\
 \bottomrule
 \end{tabularx}
-\newpage
+
+\Needspace{6\baselineskip}
 \section{Reto 3 -- Auditoría de escrituras}
 \subsection{Objetivo y alcance}
-Impedir que se falsifique la autoría.
+Dejar registrado quién creó cada movimiento y cuándo, sin que se pueda falsificar.
 \subsection{Diseño de la solución}
-Las reglas exigen hora del servidor y que \texttt{createdAt} y \texttt{createdBy} no cambien. Si el cliente pudiera cambiar \texttt{createdBy}, podría atribuir escrituras a otra persona.
+La hora la pone el servidor, no el teléfono. Las reglas impiden cambiar después quién creó el movimiento (\texttt{createdBy}) y cuándo (\texttt{createdAt}). No bastaría con revisarlo en la aplicación, porque alguien podría modificarla y saltarse la revisión.
 \subsection{Implementación}
 \begin{lstlisting}
-request.resource.data.createdAt == resource.data.createdAt
-&& request.resource.data.createdBy == resource.data.createdBy
+allow update: if isOwner() && isValid()
+  && request.resource.data.createdAt == resource.data.createdAt
+  && request.resource.data.createdBy == resource.data.createdBy;
 \end{lstlisting}
+\Needspace{6\baselineskip}
 \subsection{Pruebas ejecutadas}
-Prueba del mapper y tres casos denegados en la integración real.
+\begin{lstlisting}
+test('reto 3: conserva auditoría y borrado lógico', () {
+  final when = DateTime(2026, 11, 23, 10);
+  final result = MovementFirestoreMapper.fromMap('x', {
+    'createdAt': Timestamp.fromDate(when),
+    'updatedAt': Timestamp.fromDate(when),
+    'createdBy': 'u1',
+    'deletedAt': Timestamp.fromDate(when),
+  });
+  expect(result.createdAt, when);
+  expect(result.updatedAt, when);
+  expect(result.createdBy, 'u1');
+  expect(result.isDeleted, isTrue);
+});
+\end{lstlisting}
 \subsection{Evidencias}
-Ver la salida de reglas.
+En la prueba real se denegaron los tres intentos: falsificar el autor y cambiar \texttt{createdAt} o \texttt{createdBy} (ver la captura de la prueba de reglas).
 \subsection{Dificultades y decisiones}
-serverTimestamp llega nulo en la lectura local previa a la confirmación; el mapper lo tolera.
+Justo después de guardar, la hora del servidor todavía está vacía; la aplicación está preparada para ese caso.
 \subsection{Autoevaluación}
-\noindent\begin{tabularx}{\textwidth}{Xcl}
+\begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
 No se falsifica la autoría & $\boxtimes$ & Integración \\
-El mapper conserva fechas & $\boxtimes$ & Prueba \\
+El mapeador conserva las fechas & $\boxtimes$ & Prueba \\
 \bottomrule
 \end{tabularx}
+
 \section{Conclusiones y aprendizajes}
 \begin{enumerate}
-\item Las reglas son la protección real; la interfaz no basta.
-\item El mapper aísla al dominio de Firestore.
-\item Probar con dos cuentas reales demuestra el aislamiento.
+\item Lo que de verdad protege los datos son las reglas del servidor, no la pantalla.
+\item Convertir los datos en un solo lugar evita que el resto de la aplicación dependa de Firestore.
+\item Probar con dos cuentas reales demuestra que cada usuario solo ve lo suyo.
 \end{enumerate}
 \section{Declaración de originalidad y uso de herramientas de IA}
-Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los retos, las pruebas, configurar Firebase, ejecutar las verificaciones, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, configurar Firebase, ejecutar las comprobaciones, tomar las capturas y redactar el archivo README y este informe, a partir de la guía de la sesión. En el trabajo se usaron varios agentes de IA, también para revisar y mejorar este informe. Me corresponde revisar y poder explicar lo que entrego.
+
 \section{Referencias}
 Firebase. (2026). \emph{Cloud Firestore data model}. \url{https://firebase.google.com/docs/firestore/data-model}
 
