@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
+  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}\vspace*{2cm}
+\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
+{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
+Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
+{\Large\bfseries\color{unsaacred} Entregable D2 -- Navegación protegida con GoRouter}\\[2mm]
+Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 4\\
+Edmil Jampier Saire Bustamante -- Código 174449\\
+Docente: Mtro. Ing. Yover Collantes Valer
+\end{center}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Datos generales}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 4 (18 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable D2 y tres retos \\
+\bottomrule
+\end{tabularx}
+\section{Resumen del trabajo}
+La navegación imperativa se reemplazó por GoRouter con un guardián de sesión, pestañas con estado, detalle con parámetro y página de error. Se resolvieron los tres retos. Con esta sesión se cierra D2: autenticación completa y rutas protegidas. La guía pide go\_router 18.1.3, que requiere Flutter 3.44; se usó 17.5.0, compatible con la versión instalada. La verificación consta de análisis sin observaciones, 72 pruebas (cinco de navegación exigidas) y una prueba de integración en el emulador.
+\section{Entorno y verificaciones}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 \\
+Dart & 3.11.1 \\
+flutter\_bloc & 9.1.1 \\
+go\_router & 17.5.0 \\
+firebase\_core & 5.1.0 \\
+firebase\_auth & 7.0.1 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Pruebas}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+\noindent{\small Últimas líneas de la salida real. Estas pruebas usan repositorios falsos o en memoria.}
+\subsection{Rutas y matriz de accesos}
+\noindent\begin{tabularx}{\textwidth}{lXXl}
+\toprule Estado & Pública & Privada & Inexistente \\ \midrule
+Sin sesión & Permitida & A /login & Error \\
+Con sesión & A /home & Permitida & Error \\
+Expirada & Permitida & A /login con aviso & Error \\
+\bottomrule
+\end{tabularx}
+
+Las rutas públicas son splash, login y register; las privadas, home, profile, settings y movement/:id. \texttt{GoRouterRefreshStream} conecta el stream del \texttt{AuthBloc} con \texttt{refreshListenable}.
+
+\subsection{Integración en el emulador}
+Una prueba de integración (\texttt{integration\_test}) recorrió contra Firebase Authentication real: redirección sin sesión, registro, detalle, ruta inexistente, ajustes, perfil y cierre de sesión. Resultado: aprobada. La cuenta ficticia se eliminó.
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/sin_sesion.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/billetera.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/detalle.png}
+\caption{Acceso sin sesión, billetera y detalle.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/perfil.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/logout.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/ruta_error.png}
+\caption{Perfil, cierre de sesión y página de error.}
+\end{figure}
+\newpage
+\section{Reto 1 -- Enlace profundo}
+\subsection{Objetivo y alcance}
+Abrir un movimiento desde fuera de la app.
+\subsection{Diseño de la solución}
+Se declara el esquema \texttt{wallet} en el manifiesto. Si la sesión aún no se resolvió, el destino se guarda en el parámetro \texttt{from}.
+\subsection{Implementación}
+\begin{lstlisting}
+adb shell am start -a android.intent.action.VIEW \
+  -d wallet://app/movement/tx-001
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Dos pruebas de navegación (con y sin sesión) y verificación manual en el emulador.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.40\textwidth]{imagenes/enlace_sin_sesion.png}\hfill\includegraphics[width=0.40\textwidth]{imagenes/enlace_con_sesion.png}
+\caption{El mismo enlace sin sesión y con sesión (APK final, con un movimiento ficticio).}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+Sin sesión, tras ingresar se muestra el inicio: el destino pendiente solo se conserva mientras se restaura una sesión existente.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Abre el detalle con sesión & $\boxtimes$ & Figura y prueba \\
+Pide acceso sin sesión & $\boxtimes$ & Figura y prueba \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 2 -- Sesión expirada}
+\subsection{Objetivo y alcance}
+Volver al acceso y distinguir la expiración de un cierre voluntario.
+\subsection{Diseño de la solución}
+El \texttt{AuthBloc} marca los cierres voluntarios; un usuario nulo inesperado es una expiración. El token no se guarda en la app: lo administra el SDK, y una copia propia podría desactualizarse o filtrarse.
+\subsection{Implementación}
+\begin{lstlisting}
+AuthUnauthenticated() =>
+  path == AppRoutes.splash || AppRoutes.isPrivate(path)
+      ? AppRoutes.login : null,
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba de navegación desde /profile con el stream emitiendo null.
+\subsection{Evidencias}
+La expiración se simuló con el repositorio falso.
+\subsection{Dificultades y decisiones}
+Se detectó que el aviso permanecía tras volver a entrar; se corrigió y se añadió una prueba.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+No confunde cierre con expiración & $\boxtimes$ & Prueba \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 3 -- Ajustes con parámetros}
+\subsection{Objetivo y alcance}
+Agregar una tercera rama con subruta validada.
+\subsection{Diseño de la solución}
+\texttt{/settings/:section} admite apariencia y privacidad; otro valor muestra un mensaje.
+\subsection{Implementación}
+\begin{lstlisting}
+GoRoute(path: ':section', name: AppRoutes.settingsSectionName, ...)
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Dos pruebas: sección válida y parámetro inválido.
+\subsection{Evidencias}
+\begin{figure}[H]\centering
+\includegraphics[width=0.40\textwidth]{imagenes/ajustes.png}\hfill\includegraphics[width=0.40\textwidth]{imagenes/ajustes_seccion.png}
+\caption{Lista de ajustes y sección de privacidad.}
+\end{figure}
+
+\subsection{Dificultades y decisiones}
+Cada rama conserva su pila con StatefulShellRoute.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Tres ramas conservadas & $\boxtimes$ & Figura \\
+El parámetro se valida & $\boxtimes$ & Prueba \\
+\bottomrule
+\end{tabularx}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Un solo redirect concentra las reglas de acceso y es fácil de probar.
+\item El guardián organiza la navegación; la protección de los datos corresponde al backend.
+\item Las capturas revelan defectos de experiencia que las pruebas no cubrían.
+\end{enumerate}
+\section{Declaración de originalidad y uso de herramientas de IA}
+Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los retos, las pruebas, configurar Firebase, ejecutar las verificaciones, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+\section{Referencias}
+Flutter Team. (2026). \emph{go\_router}. \url{https://pub.dev/packages/go_router}
+
+Flutter Team. (2026). \emph{Deep linking}. \url{https://docs.flutter.dev/ui/navigation/deep-linking}
+\end{document}

@@ -1,12 +1,10 @@
-# Wallet UNSAAC - Sesión 3: autenticación con Firebase y AuthBloc
+# Wallet UNSAAC - Sesión 4: navegación protegida con GoRouter
 
-Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II. Avance de D2.
+Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 60 pruebas aprobadas (sin conexión a Firebase)
-- Prueba manual contra Firebase: registro, sesión persistente, nombre, cierre,
-  contraseña incorrecta y recuperación de contraseña
+- flutter test: 72 pruebas aprobadas
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.
@@ -41,32 +39,45 @@ No es autenticación real y no guarda nada en disco.
 | too-many-requests | Demasiados intentos. Espera. |
 | otros | Ocurrió un error inesperado. |
 
-## Estructura
-    lib/core/                  tema, configuración, utilidades
-    lib/features/auth/         domain, data, presentation
-    lib/features/wallet/       domain, data, presentation
+## Rutas
+| Ruta | Acceso | Pantalla |
+|---|---|---|
+| /splash | público | espera de sesión |
+| /login, /register | público | acceso y registro |
+| /home, /profile, /settings | privado | pestañas (StatefulShellRoute) |
+| /settings/:section | privado | apariencia o privacidad |
+| /movement/:id | privado | detalle |
+| otra | -- | página de error |
 
-## Retos
-1. Recuperación de contraseña con mensaje genérico.
-2. Nombre para mostrar. Un nombre vacío no se guarda y se avisa.
-3. Distinción entre cierre voluntario y sesión expirada. El token no se guarda
-   en la app: lo administra el SDK de Firebase.
+## Matriz de accesos
+| Estado | Pública | Privada | Inexistente |
+|---|---|---|---|
+| Sin sesión | permitida | redirige a /login | error |
+| Con sesión | redirige a /home | permitida | error |
+| Sesión expirada | permitida | redirige a /login y avisa | error |
 
-## Pruebas
-| Archivo | Cubre |
-|---|---|
-| test/auth_bloc_test.dart | sesión, acceso, registro, cierre y retos |
-| test/auth_widget_test.dart | formularios e integración |
-| test/auth_validators_test.dart | validaciones |
-| test/auth_error_mapper_test.dart | traducción de errores |
-| test/movements_bloc_test.dart y otras | billetera (sesiones anteriores) |
+refreshListenable recibe GoRouterRefreshStream, que notifica en cada estado del
+AuthBloc para reevaluar el guardián. go reemplaza la ubicación, push apila una
+pantalla y pop vuelve atrás.
 
-## Lista de D2 parcial
-- [x] Registro, acceso y cierre
-- [x] Sesión persistente
-- [x] AuthGate decide la pantalla
-- [x] Mensajes comprensibles
-- [x] Pruebas del bloc y de widget
-- [x] analyze y test en verde
-- [x] README sin credenciales
-- [ ] Rutas protegidas y pruebas de navegación (Sesión 4)
+Enlace profundo (Android): wallet://app/movement/tx-001
+
+    adb shell am start -a android.intent.action.VIEW -d wallet://app/movement/tx-001
+
+go_router: se usa 17.5.0. La guía pide 18.1.3, que requiere Flutter 3.44.
+
+## Pruebas de navegación (test/navigation_test.dart)
+1. Sin sesión, /home redirige a /login.
+2. Con sesión, /login redirige a /home.
+3. Cerrar sesión desde el perfil vuelve al login.
+4. El detalle lee el parámetro.
+5. Una ruta inexistente muestra la página de error.
+
+Los retos se prueban en test/navigation_challenges_test.dart.
+
+## Lista de D2
+- [x] Registro, acceso, cierre y sesión persistente
+- [x] Rutas protegidas con redirect y refreshListenable
+- [x] Navegación inferior, detalle y página de error
+- [x] Cinco pruebas de navegación
+- [x] README y sin credenciales

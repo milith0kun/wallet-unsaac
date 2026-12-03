@@ -8,7 +8,7 @@ import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_state.dart';
 class AccountMenu extends StatelessWidget {
   const AccountMenu({super.key});
 
-  Future<void> _rename(BuildContext context) async {
+  static Future<void> rename(BuildContext context) async {
     final bloc = context.read<AuthBloc>();
     var text = '';
     final name = await showDialog<String>(
@@ -31,7 +31,7 @@ class AccountMenu extends StatelessWidget {
     if (name != null) bloc.add(AuthDisplayNameChanged(name));
   }
 
-  Future<void> _logout(BuildContext context) async {
+  static Future<void> logout(BuildContext context) async {
     final bloc = context.read<AuthBloc>();
     final accepted = await showDialog<bool>(
       context: context,
@@ -60,7 +60,7 @@ class AccountMenu extends StatelessWidget {
     return PopupMenuButton<String>(
       tooltip: 'Cuenta de ${state.user.label}',
       icon: CircleAvatar(radius: 14, child: Text(state.user.initial)),
-      onSelected: (v) => v == 'name' ? _rename(context) : _logout(context),
+      onSelected: (v) => v == 'name' ? rename(context) : logout(context),
       itemBuilder: (_) => [
         PopupMenuItem(enabled: false, child: Text(state.user.label)),
         const PopupMenuItem(value: 'name', child: Text('Cambiar nombre')),

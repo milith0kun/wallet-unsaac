@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_event.dart';
 import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_state.dart';
@@ -36,12 +38,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AuthBloc, AuthState>(
-      listener: (context, state) {
-        if (state is AuthAuthenticated) {
-          Navigator.of(context).popUntil((route) => route.isFirst);
-        }
-      },
+    return BlocBuilder<AuthBloc, AuthState>(
       builder: (context, state) => AuthScaffold(
         title: 'Crea tu cuenta',
         children: [
@@ -75,7 +72,9 @@ class _RegisterPageState extends State<RegisterPage> {
             child: const Text('Registrarme'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => context.canPop()
+                ? context.pop()
+                : context.goNamed(AppRoutes.loginName),
             child: const Text('Ya tengo cuenta'),
           ),
         ],
