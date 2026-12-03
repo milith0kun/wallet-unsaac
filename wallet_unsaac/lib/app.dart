@@ -13,6 +13,7 @@ import 'package:wallet_unsaac/core/theme/app_theme.dart';
 import 'package:wallet_unsaac/core/theme/theme_cubit.dart';
 import 'package:wallet_unsaac/core/theme/theme_preferences.dart';
 import 'package:wallet_unsaac/core/theme/theme_state.dart';
+import 'package:wallet_unsaac/features/wallet/data/repositories/firestore_wallet_repository.dart';
 import 'package:wallet_unsaac/features/wallet/data/repositories/in_memory_wallet_repository.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_bloc.dart';
@@ -42,7 +43,11 @@ class WalletApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<WalletRepository>(
-          create: (_) => walletRepository ?? InMemoryWalletRepository(),
+          create: (_) =>
+              walletRepository ??
+              (backendStatus.isReady
+                  ? FirestoreWalletRepository()
+                  : InMemoryWalletRepository()),
         ),
         RepositoryProvider<AuthRepository>(
           create: (_) =>
@@ -71,8 +76,7 @@ class WalletApp extends StatelessWidget {
           BlocProvider(
             lazy: false,
             create: (context) =>
-                MovementsBloc(context.read<WalletRepository>())
-                  ..add(const MovementsStarted()),
+                MovementsBloc(context.read<WalletRepository>()),
           ),
         ],
         child: _RouterView(backendStatus: backendStatus),
@@ -98,6 +102,28 @@ class _RouterViewState extends State<_RouterView> {
     authBloc: context.read<AuthBloc>(),
     backendStatus: widget.backendStatus,
   );
+
+  /// Usuario cuyos movimientos se están observando.
+  String? _uid;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncMovements(context.read<AuthBloc>().state);
+  }
+
+  /// Cada usuario ve solo sus datos: se resuscribe al cambiar de cuenta.
+  void _syncMovements(AuthState state) {
+    final movements = context.read<MovementsBloc>();
+    if (state is AuthAuthenticated && state.user.uid != _uid) {
+      if (_uid != null) movements.add(const MovementsStopped());
+      _uid = state.user.uid;
+      movements.add(const MovementsStarted());
+    } else if (state is AuthUnauthenticated && _uid != null) {
+      _uid = null;
+      movements.add(const MovementsStopped());
+    }
+  }
 
   @override
   void dispose() {
@@ -137,6 +163,13 @@ class _RouterViewState extends State<_RouterView> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (_, state) => _syncMovements(state),
+      child: _messages(),
+    );
+  }
+
+  Widget _messages() {
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) => previous != current,
       listener: _notify,

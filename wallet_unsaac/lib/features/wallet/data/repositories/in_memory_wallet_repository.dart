@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:wallet_unsaac/features/wallet/domain/entities/movement.dart';
 import 'package:wallet_unsaac/features/wallet/domain/entities/wallet_summary.dart';
 import 'package:wallet_unsaac/features/wallet/domain/repositories/wallet_repository.dart';
@@ -11,18 +13,39 @@ class InMemoryWalletRepository implements WalletRepository {
   final Duration latency;
   final List<Movement> _movements;
 
+  final _changes = StreamController<void>.broadcast();
+
   @override
-  Future<WalletSummary> loadSummary() => _run(() {});
+  Future<WalletSummary> loadSummary() => _run(() {}, notify: false);
+
+  @override
+  Stream<WalletSummary> watchSummary() => _watch(_snapshot);
+
+  @override
+  Stream<WalletSummary> watchMonth(DateTime month) => _watch(() {
+    final start = DateTime(month.year, month.month);
+    final end = DateTime(month.year, month.month + 1);
+    final list =
+        _snapshot().movements
+            .where((m) => !m.date.isBefore(start) && m.date.isBefore(end))
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return WalletSummary(movements: list);
+  });
 
   @override
   Future<WalletSummary> addMovement(Movement movement) =>
       _run(() => _movements.add(movement));
 
   @override
-  Future<WalletSummary> updateMovement(Movement movement) => _run(() {
-    final index = _movements.indexWhere((m) => m.id == movement.id);
-    if (index == -1) throw Exception('Movimiento inexistente');
-    _movements[index] = movement;
+  Future<WalletSummary> updateMovement(Movement movement) =>
+      _run(() => _movements[_indexOf(movement.id)] = movement);
+
+  @override
+  Future<WalletSummary> softDelete(String id) => _run(() {
+    final index = _movements.indexWhere((m) => m.id == id);
+    if (index == -1) return;
+    _movements[index] = _movements[index].withDeletedAt(DateTime.now());
   });
 
   @override
@@ -30,12 +53,46 @@ class InMemoryWalletRepository implements WalletRepository {
       _run(() => _movements.removeWhere((m) => m.id == id));
 
   @override
-  Future<WalletSummary> clearMovements() => _run(_movements.clear);
+  Future<WalletSummary> clearMovements() => _run(() {
+    final now = DateTime.now();
+    for (var i = 0; i < _movements.length; i++) {
+      if (!_movements[i].isDeleted) {
+        _movements[i] = _movements[i].withDeletedAt(now);
+      }
+    }
+  });
 
-  Future<WalletSummary> _run(void Function() change) async {
+  int _indexOf(String id) {
+    final index = _movements.indexWhere((m) => m.id == id);
+    if (index == -1) throw Exception('Movimiento inexistente');
+    return index;
+  }
+
+  WalletSummary _snapshot() => WalletSummary(
+    movements: List<Movement>.unmodifiable(
+      _movements.where((m) => !m.isDeleted),
+    ),
+  );
+
+  Stream<WalletSummary> _watch(WalletSummary Function() read) => Stream.multi((
+    controller,
+  ) async {
+    if (latency > Duration.zero) await Future<void>.delayed(latency);
+    if (controller.isClosed) return;
+    final subscription = _changes.stream.listen((_) => controller.add(read()));
+    controller
+      ..onCancel = subscription.cancel
+      ..add(read());
+  });
+
+  Future<WalletSummary> _run(
+    void Function() change, {
+    bool notify = true,
+  }) async {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
     change();
-    return WalletSummary(movements: List<Movement>.unmodifiable(_movements));
+    if (notify) _changes.add(null);
+    return _snapshot();
   }
 
   static final List<Movement> _demoMovements = [

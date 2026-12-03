@@ -1,10 +1,10 @@
-# Wallet UNSAAC - Sesión 4: navegación protegida con GoRouter
+# Wallet UNSAAC - Sesión 5: Cloud Firestore
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 72 pruebas aprobadas
+- flutter test: 79 pruebas aprobadas
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.
@@ -39,45 +39,44 @@ No es autenticación real y no guarda nada en disco.
 | too-many-requests | Demasiados intentos. Espera. |
 | otros | Ocurrió un error inesperado. |
 
-## Rutas
-| Ruta | Acceso | Pantalla |
+## Modelo
+users/{uid}/transactions/{txId}. El id es el del documento.
+
+| Campo | Tipo | Restricción |
 |---|---|---|
-| /splash | público | espera de sesión |
-| /login, /register | público | acceso y registro |
-| /home, /profile, /settings | privado | pestañas (StatefulShellRoute) |
-| /settings/:section | privado | apariencia o privacidad |
-| /movement/:id | privado | detalle |
-| otra | -- | página de error |
+| title | string | 1 a 120 |
+| category | string | hasta 60 |
+| amount | number | mayor que 0 |
+| type | string | income o expense |
+| date | timestamp | fecha del movimiento |
+| deletedAt | timestamp o null | borrado lógico |
+| createdAt, updatedAt | timestamp | hora del servidor |
+| createdBy | string | uid del autor, inmutable |
 
-## Matriz de accesos
-| Estado | Pública | Privada | Inexistente |
-|---|---|---|---|
-| Sin sesión | permitida | redirige a /login | error |
-| Con sesión | redirige a /home | permitida | error |
-| Sesión expirada | permitida | redirige a /login y avisa | error |
+## Reglas, índice y caché
+    firebase deploy --only firestore
 
-refreshListenable recibe GoRouterRefreshStream, que notifica en cada estado del
-AuthBloc para reevaluar el guardián. go reemplaza la ubicación, push apila una
-pantalla y pop vuelve atrás.
+| Operación | Dueño | Otro usuario |
+|---|---|---|
+| Leer o escribir | permitido | denegado |
+| Datos inválidos, autoría o createdAt alterados | denegado | denegado |
+| Eliminar | permitido | denegado |
 
-Enlace profundo (Android): wallet://app/movement/tx-001
+- firestore.indexes.json declara un índice compuesto (type, date). Las consultas
+  actuales (orden y rango por date) usan el índice automático de un campo.
+- La caché local de Firestore está activa por defecto en Android: permite leer
+  sin conexión y sincroniza al volver. No sustituye a las reglas ni al índice.
 
-    adb shell am start -a android.intent.action.VIEW -d wallet://app/movement/tx-001
+## Integración contra Firebase
+Requiere un emulador y la configuración real. Crea cuentas ficticias y las borra.
 
-go_router: se usa 17.5.0. La guía pide 18.1.3, que requiere Flutter 3.44.
+    flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/firestore_test.dart
 
-## Pruebas de navegación (test/navigation_test.dart)
-1. Sin sesión, /home redirige a /login.
-2. Con sesión, /login redirige a /home.
-3. Cerrar sesión desde el perfil vuelve al login.
-4. El detalle lee el parámetro.
-5. Una ruta inexistente muestra la página de error.
+## Retos
+1. watchMonth(mes): rango de fechas ordenado. 2. Borrado lógico con softDelete.
+3. Auditoría con createdAt, updatedAt y createdBy.
 
-Los retos se prueban en test/navigation_challenges_test.dart.
-
-## Lista de D2
-- [x] Registro, acceso, cierre y sesión persistente
-- [x] Rutas protegidas con redirect y refreshListenable
-- [x] Navegación inferior, detalle y página de error
-- [x] Cinco pruebas de navegación
-- [x] README y sin credenciales
+## Lista de D3 (base)
+- [x] Colección por usuario, mapper y repositorio con snapshots()
+- [x] Reglas publicadas y aislamiento probado con dos usuarios
+- [x] Índice y caché documentados

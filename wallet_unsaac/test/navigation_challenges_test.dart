@@ -69,7 +69,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tu sesión expiró.'), findsOneWidget);
     auth.changes.add(user);
-    await tester.pumpAndSettle();
+    // Con el reloj simulado la resuscripción de datos no termina de asentarse,
+    // así que solo se avanza lo necesario para la animación del aviso.
+    await tester.pump();
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     expect(find.text('Tu sesión expiró.'), findsNothing);
   });
 }

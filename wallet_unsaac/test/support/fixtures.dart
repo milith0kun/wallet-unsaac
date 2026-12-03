@@ -35,10 +35,18 @@ class FailingRepository extends InMemoryWalletRepository {
       canLoad ? super.loadSummary() : Future.error(Exception('lectura'));
 
   @override
+  Stream<WalletSummary> watchSummary() =>
+      canLoad ? super.watchSummary() : Stream.error(Exception('lectura'));
+
+  @override
   Future<WalletSummary> addMovement(Movement movement) =>
       Future.error(Exception('alta'));
 
   @override
   Future<WalletSummary> removeMovement(String id) =>
+      Future.error(Exception('baja'));
+
+  @override
+  Future<WalletSummary> softDelete(String id) =>
       Future.error(Exception('baja'));
 }

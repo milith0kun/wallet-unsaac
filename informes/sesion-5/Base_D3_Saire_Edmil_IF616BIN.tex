@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,inputencoding=utf8,
+  extendedchars=true,literate={…}{{...}}1 {«}{{"}}1 {»}{{"}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}\vspace*{2cm}
+\includegraphics[width=2.4cm]{imagenes/unsaac_logo.png}\\[2mm]
+{\scshape Universidad Nacional de San Antonio Abad del Cusco}\\
+Escuela Profesional de Ingeniería Informática y de Sistemas\\[3mm]
+{\Large\bfseries\color{unsaacred} Cloud Firestore: modelo, reglas y repositorio (base de D3)}\\[2mm]
+Desarrollo de Software II (IF616BIN) -- Unidad II, Sesión 5\\
+Edmil Jampier Saire Bustamante -- Código 174449\\
+Docente: Mtro. Ing. Yover Collantes Valer
+\end{center}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Datos generales}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 5 (23 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Base de D3 y tres retos \\
+\bottomrule
+\end{tabularx}
+\section{Resumen del trabajo}
+Los movimientos se guardan en \texttt{users/\{uid\}/transactions} con reglas de aislamiento y validación publicadas. El repositorio expone un stream que consume el \texttt{MovementsBloc}, que se vuelve a suscribir al cambiar de usuario. La base se creó en la región southamerica-west1. La verificación consta de análisis sin observaciones, 79 pruebas y una integración real con dos usuarios.
+\section{Entorno y verificaciones}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 \\
+Dart & 3.11.1 \\
+flutter\_bloc & 9.1.1 \\
+go\_router & 17.5.0 \\
+firebase\_core & 5.1.0 \\
+firebase\_auth & 7.0.1 \\
+cloud\_firestore & 7.1.0 \\
+bloc\_concurrency & 0.3.1 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\noindent{\small Imagen generada a partir de la salida real del comando.}
+\subsection{Pruebas}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+\noindent{\small Últimas líneas de la salida real. Estas pruebas usan repositorios falsos o en memoria.}
+\subsection{Modelo de datos}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule Campo & Tipo y restricción \\ \midrule
+title / category & string, 1--120 / hasta 60 \\
+amount & number mayor que 0 \\
+type & income o expense \\
+date & timestamp \\
+deletedAt & timestamp o null \\
+createdAt, updatedAt, createdBy & auditoría \\
+\bottomrule
+\end{tabularx}
+Se usa una subcolección porque la ruta expresa la propiedad: la consulta no filtra por uid y la regla se escribe una vez. El índice compuesto (type, date) queda declarado; las consultas actuales usan el índice automático. La caché local está activa por defecto; no se ensayó el uso sin conexión.
+\subsection{Aislamiento entre dos usuarios}
+\noindent\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+
+\noindent{\small Imagen generada a partir de la salida real. Se probó contra el servicio publicado, no con el simulador de la consola.}
+\begin{figure}[H]\centering
+\includegraphics[width=0.31\textwidth]{imagenes/usuario_a.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/usuario_b.png}\hfill\includegraphics[width=0.31\textwidth]{imagenes/usuario_a_de_vuelta.png}
+\caption{A guarda un movimiento, B no lo ve y A lo recupera.}
+\end{figure}
+\newpage
+\section{Reto 1 -- Consulta por rango de fechas}
+\subsection{Objetivo y alcance}
+Observar solo los movimientos de un mes.
+\subsection{Diseño de la solución}
+Intervalo cerrado al inicio y abierto al final, en orden descendente. Usa el índice automático de date.
+\subsection{Implementación}
+\begin{lstlisting}
+.where('date',
+  isGreaterThanOrEqualTo: Timestamp.fromDate(start),
+  isLessThan: Timestamp.fromDate(end))
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba del rango y del orden con el repositorio en memoria.
+\subsection{Evidencias}
+Sin pantalla propia: es una operación del repositorio.
+\subsection{Dificultades y decisiones}
+La consulta de Firestore no se ejecutó contra el servidor; la prueba cubre la implementación en memoria.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+No trae otros meses & $\boxtimes$ & Prueba en memoria \\
+Índice documentado & $\boxtimes$ & README \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 2 -- Borrado lógico}
+\subsection{Objetivo y alcance}
+Ocultar sin destruir.
+\subsection{Diseño de la solución}
+\texttt{softDelete} escribe \texttt{deletedAt}; los activos se filtran en el cliente.
+\subsection{Implementación}
+\begin{lstlisting}
+Future<WalletSummary> softDelete(String id) =>
+    _patch(id, {'deletedAt': FieldValue.serverTimestamp()});
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba: desaparece de la lista y puede recuperarse por su id.
+\subsection{Evidencias}
+Ver pruebas del repositorio.
+\subsection{Dificultades y decisiones}
+Filtrar en el cliente evita otro índice, a cambio de leer también los eliminados.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El id se conserva & $\boxtimes$ & Prueba \\
+Reglas permiten el campo & $\boxtimes$ & firestore.rules \\
+\bottomrule
+\end{tabularx}
+\newpage
+\section{Reto 3 -- Auditoría de escrituras}
+\subsection{Objetivo y alcance}
+Impedir que se falsifique la autoría.
+\subsection{Diseño de la solución}
+Las reglas exigen hora del servidor y que \texttt{createdAt} y \texttt{createdBy} no cambien. Si el cliente pudiera cambiar \texttt{createdBy}, podría atribuir escrituras a otra persona.
+\subsection{Implementación}
+\begin{lstlisting}
+request.resource.data.createdAt == resource.data.createdAt
+&& request.resource.data.createdBy == resource.data.createdBy
+\end{lstlisting}
+\subsection{Pruebas ejecutadas}
+Prueba del mapper y tres casos denegados en la integración real.
+\subsection{Evidencias}
+Ver la salida de reglas.
+\subsection{Dificultades y decisiones}
+serverTimestamp llega nulo en la lectura local previa a la confirmación; el mapper lo tolera.
+\subsection{Autoevaluación}
+\noindent\begin{tabularx}{\textwidth}{Xcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+No se falsifica la autoría & $\boxtimes$ & Integración \\
+El mapper conserva fechas & $\boxtimes$ & Prueba \\
+\bottomrule
+\end{tabularx}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Las reglas son la protección real; la interfaz no basta.
+\item El mapper aísla al dominio de Firestore.
+\item Probar con dos cuentas reales demuestra el aislamiento.
+\end{enumerate}
+\section{Declaración de originalidad y uso de herramientas de IA}
+Utilicé un asistente de IA (Claude, de Anthropic) para generar el código de los pasos del taller y de los retos, las pruebas, configurar Firebase, ejecutar las verificaciones, tomar las capturas y redactar el README y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar el contenido entregado.
+\section{Referencias}
+Firebase. (2026). \emph{Cloud Firestore data model}. \url{https://firebase.google.com/docs/firestore/data-model}
+
+Firebase. (2026). \emph{Security rules conditions}. \url{https://firebase.google.com/docs/firestore/security/rules-conditions}
+\end{document}
