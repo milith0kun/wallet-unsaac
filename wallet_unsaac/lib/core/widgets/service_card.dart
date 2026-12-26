@@ -43,11 +43,7 @@ class ServiceCard extends StatelessWidget {
 
 /// Mensaje de error con su botón para volver a intentarlo.
 class ServiceError extends StatelessWidget {
-  const ServiceError({
-    super.key,
-    required this.message,
-    required this.onRetry,
-  });
+  const ServiceError({super.key, required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;

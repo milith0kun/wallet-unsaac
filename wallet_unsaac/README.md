@@ -1,10 +1,10 @@
-# Wallet UNSAAC - Sesión 7: APIs REST y manejo de errores
+# Wallet UNSAAC - Sesión 8: panel y gráficas
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 135 pruebas aprobadas
+- flutter test: 138 pruebas aprobadas
 
 ## Servicios externos
 | Servicio | URL | Uso |
@@ -32,6 +32,13 @@ Las direcciones y claves entran con `--dart-define` (`OPEN_METEO_BASE_URL`,
 Servidor apagado: `flutter run --dart-define=OPEN_METEO_BASE_URL=https://host-invalido.example`.
 La tarjeta muestra el error con «Reintentar» y la billetera sigue funcionando, porque
 el clima tiene su propio bloc y repositorio.
+
+## Panel
+`DashboardCalculator` (dominio) filtra por tipo y fechas, suma en céntimos y entrega
+indicadores, categorías, meses y saldo acumulado. La pantalla solo dibuja con
+`fl_chart`. Sin filtro de tipo, el gráfico circular muestra egresos.
+Incluye comparación de egresos con el mes anterior y exportación CSV al portapapeles
+(solo categoría y total). El guion de la demo E3 está en `docs/guion_demo.md`.
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.

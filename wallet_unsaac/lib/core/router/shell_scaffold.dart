@@ -20,7 +20,7 @@ class ShellScaffold extends StatelessWidget {
         ),
         NavigationDestination(
           icon: Icon(Icons.bar_chart_outlined),
-          label: 'Resumen',
+          label: 'Panel',
         ),
         NavigationDestination(
           icon: Icon(Icons.person_outline),

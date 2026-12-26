@@ -10,8 +10,7 @@ enum ApiFailureReason {
   unknown;
 
   /// Solo tiene sentido repetir la petición ante fallos pasajeros.
-  bool get isTransient =>
-      this == network || this == timeout || this == server;
+  bool get isTransient => this == network || this == timeout || this == server;
 }
 
 class ApiException implements Exception {

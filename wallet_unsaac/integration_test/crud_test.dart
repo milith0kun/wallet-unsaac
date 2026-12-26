@@ -107,7 +107,7 @@ void main() {
     await tester.tap(find.byTooltip('Restaurar'));
     await waitFor(tester, find.text('La papelera está vacía.'));
     expect((await stored()).single['deletedAt'], isNull);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pump(const Duration(seconds: 2));
     await reveal(tester, find.text('Libro de redes'));
     await shot(tester, 'restaurado');

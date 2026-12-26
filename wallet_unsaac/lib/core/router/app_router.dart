@@ -13,7 +13,7 @@ import 'package:wallet_unsaac/features/auth/presentation/pages/login_page.dart';
 import 'package:wallet_unsaac/features/auth/presentation/pages/profile_page.dart';
 import 'package:wallet_unsaac/features/auth/presentation/pages/register_page.dart';
 import 'package:wallet_unsaac/features/settings/settings_page.dart';
-import 'package:wallet_unsaac/features/stats/presentation/stats_page.dart';
+import 'package:wallet_unsaac/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/pages/movement_detail_page.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
 
@@ -68,9 +68,9 @@ class AppRouter {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: AppRoutes.stats,
-                  name: AppRoutes.statsName,
-                  builder: (_, _) => const StatsPage(),
+                  path: AppRoutes.dashboard,
+                  name: AppRoutes.dashboardName,
+                  builder: (_, _) => const DashboardPage(),
                 ),
               ],
             ),

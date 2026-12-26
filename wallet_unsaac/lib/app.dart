@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:wallet_unsaac/features/exchange/data/er_api_exchange_repository.dart';
 import 'package:wallet_unsaac/features/exchange/domain/exchange_rate.dart';
 import 'package:wallet_unsaac/features/exchange/presentation/exchange_bloc.dart';
@@ -202,6 +203,10 @@ class _RouterViewState extends State<_RouterView> {
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, themeState) => MaterialApp.router(
           title: 'Wallet UNSAAC',
+          // Calendario y botones del sistema en español.
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           debugShowCheckedModeBanner: false,
           scaffoldMessengerKey: _messenger,
           themeMode: themeState.mode,

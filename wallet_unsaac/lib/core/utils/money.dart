@@ -19,3 +19,6 @@ abstract final class MoneyFormat {
     return '$day/$month/${date.year}';
   }
 }
+
+/// Texto que reemplaza a un importe oculto.
+const hiddenAmount = '••••••';

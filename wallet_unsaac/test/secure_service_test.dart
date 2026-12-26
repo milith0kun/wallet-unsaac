@@ -9,7 +9,11 @@ import 'package:wallet_unsaac/features/secure/secure_service_card.dart';
 void main() {
   String? sent;
 
-  Future<void> check(WidgetTester tester, {required String token, int? status}) {
+  Future<void> check(
+    WidgetTester tester, {
+    required String token,
+    int? status,
+  }) {
     final client = ApiClient(
       client: MockClient((request) async {
         sent = request.headers['Authorization'];
