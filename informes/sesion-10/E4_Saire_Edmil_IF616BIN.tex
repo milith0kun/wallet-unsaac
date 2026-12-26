@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
+\begin{document}
+\begin{titlepage}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 10}\\[3mm]
+{\Large Entregable E4 -- Publicación y cierre}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 10 (16 de diciembre de 2026)\\ \hline
+Producto & Entregable E4 y retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-10}{\texttt{sesion-10}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/888df7343efd63f49331e72f8a78d1c835c93e34}{\texttt{888df73}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
+\end{titlepage}
+\tableofcontents\newpage
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lL}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 10 (16 de diciembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable E4 y retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-10}{\texttt{sesion-10}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/888df7343efd63f49331e72f8a78d1c835c93e34}{\texttt{888df73}} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
+\section{Resumen del trabajo}
+En esta última sesión preparé la aplicación para publicarla: subí la versión a 10.0.0+10, generé mi almacén de claves, configuré la firma en Gradle y compilé un App Bundle firmado y ofuscado, que verifiqué con \texttt{bundletool} instalando el resultado en el emulador. Escribí los manuales, el guion del video, el póster y los textos de la ficha.
+
+\textbf{No publiqué en Google Play.} No tengo una cuenta de desarrollador (tiene costo), así que no hay pista interna ni instalación desde Play, y lo dejo indicado como pendiente. El video también falta grabarlo.
+
+\section{Entorno y verificaciones}
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & bundletool & 1.18.3 \\
+Dart & 3.11.1 & JDK & 21 (Android Studio) \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}.}
+
+\section{Firma y App Bundle}
+\subsection{Almacén de claves}
+\begin{lstlisting}
+keytool -genkeypair -keystore android/keystore/wallet-unsaac.jks
+  -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias wallet
+\end{lstlisting}
+Las contraseñas están en \texttt{android/key.properties}. Ese archivo y el almacén no se suben a git; en el repositorio solo está \texttt{key.properties.example}.
+\subsection{Firma condicional en Gradle}
+\begin{lstlisting}[title={android/app/build.gradle.kts (extracto)}]
+signingConfig = signingConfigs.getByName(
+    if (keystoreFile.exists()) "release" else "debug",
+)
+\end{lstlisting}
+\subsection{Compilación y verificación}
+\begin{lstlisting}
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+bundletool build-apks --bundle=app-prod-release.aab --output=wallet.apks --mode=universal
+\end{lstlisting}
+\includegraphics[width=\textwidth]{imagenes/terminal_aab.png}
+
+{\small Tamaño del paquete y certificado con el que quedó firmado.}
+
+\subsection{Instalación en el emulador}
+Instalé el APK universal que genera \texttt{bundletool} a partir del AAB y probé el acceso, un movimiento, el clima y el panel contra Firebase. No reemplaza la prueba desde Play, pero confirma que el paquete firmado se instala y funciona.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/rel_billetera.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/rel_clima.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/rel_panel.png}
+\caption{Aplicación instalada desde el paquete firmado.}
+\end{figure}
+
+\section{Ficha de Google Play}
+Dejé preparado en \texttt{docs/publicacion.md} el nombre, las descripciones, la categoría, la seguridad de los datos y la clasificación.
+\begin{figure}[!htbp]\centering
+\includegraphics[height=3cm]{imagenes/icono_512.png}\hspace{1cm}\includegraphics[height=3cm]{imagenes/grafico_1024x500.png}
+\caption{Ícono y gráfico destacado.}
+\end{figure}
+
+\begin{tabularx}{\textwidth}{LLc}
+\toprule Dato & Uso & Compartido \\ \midrule
+Correo y nombre & Iniciar sesión y saludar & No \\
+Movimientos que escribe el usuario & Funcionamiento & No \\
+\bottomrule
+\end{tabularx}
+La guía pone en su ejemplo la ubicación aproximada. Mi aplicación no la pide (usa las coordenadas fijas de Cusco), así que no la declaro.
+
+\section{Documentos de cierre}
+\begin{tabularx}{\textwidth}{lL}
+\toprule Archivo & Contenido \\ \midrule
+\texttt{docs/manual\_usuario.md} & Uso de la app y problemas frecuentes \\
+\texttt{docs/manual\_tecnico.md} & Arquitectura, configuración, pruebas y compilación \\
+\texttt{docs/publicacion.md} & Ficha, datos y pasos en Play Console \\
+\texttt{docs/checklist\_publicacion.md} & Estado de cada punto \\
+\texttt{docs/guion\_video.md} & Guion de 3 a 5 minutos \\
+\texttt{docs/poster.pdf} & Póster \\
+\bottomrule
+\end{tabularx}
+
+\section{Sustentación individual}
+\begin{description}[style=nextline,leftmargin=0.6cm]
+\item[¿Por qué esta arquitectura?] Cada función se separa en dominio, datos y pantalla, así puedo cambiar Firestore o la API sin tocar la interfaz y probar con datos simulados.
+\item[¿Cómo se protege una colección por usuario?] Los datos están en \texttt{users/\{uid\}} y las reglas exigen que el \texttt{uid} de la sesión sea ese.
+\item[¿Por qué un bloc y no \texttt{setState}?] Porque los datos los usan varias pantallas y los estados se prueban sin dibujar. \texttt{setState} lo uso para cosas locales, como los filtros del panel.
+\item[¿Qué prueba cubre el error de red?] La de «sin red» en \texttt{weather\_repository\_test.dart} y la de \texttt{weather\_card\_test.dart} que reintenta.
+\item[¿Cómo se firmó el AAB?] Con mi almacén de claves, leído desde \texttt{key.properties}.
+\item[¿Qué datos declara la app?] Correo, nombre y movimientos; ninguno se comparte.
+\item[¿Qué mejoraría con más tiempo?] Eliminar la cuenta desde la app, App Check y limpiar la clave del historial.
+\end{description}
+
+\Needspace{6\baselineskip}
+\section{Reto 1 -- Publicación pública controlada}
+\textbf{No realizado.} Requiere una cuenta de Play Console y la revisión de Google. Los pasos quedan en \texttt{docs/publicacion.md}; antes habría que agregar la eliminación de cuenta y publicar una política de privacidad.
+
+\Needspace{6\baselineskip}
+\section{Reto 2 -- Integración continua}
+\subsection{Implementación}
+El flujo de GitHub Actions ejecuta \texttt{flutter analyze} y \texttt{flutter test} en cada envío. Un segundo trabajo compila el AAB y guarda el paquete y los símbolos, solo si se activa la variable \texttt{FIRMAR\_EN\_CI}.
+\subsection{Secretos}
+El almacén, \texttt{key.properties}, \texttt{google-services.json} y \texttt{firebase\_options.dart} se cargan como secretos del repositorio en base64 y se reconstruyen durante el trabajo; no se versionan.
+\subsection{Estado}
+El archivo está escrito pero \textbf{todavía no se ha ejecutado en GitHub}, así que no doy el reto por cumplido hasta ver el resultado.
+
+\Needspace{6\baselineskip}
+\section{Reto 3 -- Entornos dev y prod}
+\subsection{Diseño e implementación}
+Dos \emph{flavors} con distinto identificador y nombre. \texttt{dev} siempre trabaja en modo local, así no puede mezclar datos con \texttt{prod}. Sin indicar nada se compila \texttt{prod}.
+\begin{lstlisting}
+final backendStatus = appFlavor == 'dev'
+    ? const BackendStatus.notConfigured()
+    : await FirebaseBootstrap.initialize();
+\end{lstlisting}
+\subsection{Evidencia}
+Las dos versiones quedan instaladas a la vez en el emulador, cada una con su nombre:
+
+\begin{center}\includegraphics[width=0.32\textwidth]{imagenes/dev_iconos.png}\end{center}
+\begin{figure}[H]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/dev_local.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Es la versión \texttt{dev}, con identificador \texttt{.dev} e instalada aparte de la real.
+\item Entra con la cuenta de demostración y datos en memoria.
+\end{itemize}
+\caption{Entorno de desarrollo.}
+\end{minipage}
+\end{figure}
+\subsection{Autoevaluación de los retos}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Publicación controlada & $\square$ & Sin cuenta de Play \\
+Integración continua ejecutada & $\square$ & Archivo sin ejecutar \\
+Flavors sin mezclar datos & $\boxtimes$ & Figura \\
+\bottomrule
+\end{tabularx}
+
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Publicar no es solo compilar: hay que cuidar la firma, los datos que se declaran y los requisitos de la tienda.
+\item Si se pierde el almacén de claves ya no se puede actualizar la aplicación, por eso hay que respaldarlo.
+\item A lo largo de la unidad, separar las capas fue lo que permitió agregar el clima, el panel y las pruebas sin rehacer lo anterior.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, ejecutar las comprobaciones, tomar las capturas y redactar los documentos y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar lo que entrego.
+
+\section{Referencias}
+Android Developers. (2026). \emph{Sign your app}. \url{https://developer.android.com/studio/publish/app-signing}
+
+Android Developers. (2026). \emph{bundletool}. \url{https://developer.android.com/tools/bundletool}
+
+Flutter Team. (2026). \emph{Build and release an Android app}. \url{https://docs.flutter.dev/deployment/android}
+
+Google. (2026). \emph{Play Console Help}. \url{https://support.google.com/googleplay/android-developer}
+\end{document}
