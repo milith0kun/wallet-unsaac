@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
+\begin{document}
+\begin{titlepage}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 8}\\[3mm]
+{\Large Panel, gráficas y avance del proyecto}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 8 (2 de diciembre de 2026)\\ \hline
+Producto & Entregable D4, avance E3 y tres retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-08}{\texttt{sesion-08}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/01efaff7b73e006a261e6576d7b224d3f7a8bf19}{\texttt{01efaff}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
+\end{titlepage}
+\tableofcontents\newpage
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lL}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 8 (2 de diciembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable D4, avance E3 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-08}{\texttt{sesion-08}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/01efaff7b73e006a261e6576d7b224d3f7a8bf19}{\texttt{01efaff}} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
+\section{Resumen del trabajo}
+En esta sesión convertí los movimientos en un panel: ingresos, egresos, saldo y cantidad, un gráfico circular por categoría, barras por mes, filtros por tipo y por fecha, y los tres retos (saldo acumulado, comparación con el mes anterior y exportación a CSV). El panel reemplaza a la pestaña «Resumen» que había hecho por mi cuenta en la Sesión 6, porque hacían lo mismo. De paso puse la aplicación en español para los elementos del sistema, ya que el calendario salía en inglés.
+
+El análisis no reporta problemas, pasan las 138 pruebas y el recorrido \texttt{dashboard\_test.dart} en el emulador contra Firestore. Las pantallas son del emulador y no incluyen la barra de estado de Android. El número de pruebas sube menos que las que agregué porque retiré las de la pestaña anterior.
+
+\section{Entorno y verificaciones}
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & fl\_chart & 1.3.2 \\
+Dart & 3.11.1 & flutter\_bloc & 9.1.1 \\
+cloud\_firestore & 7.1.0 & go\_router & 17.5.0 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}.}
+
+\subsection{Arquitectura y cálculo}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[ext,text width=2.4cm](f) at (0,0) {Firestore};
+\node[caja,text width=2.8cm](b) at (3.6,0) {MovementsBloc};
+\node[caja,text width=3.4cm](c) at (7.8,0) {DashboardCalculator};
+\node[caja,text width=2.6cm](p) at (12,0) {Panel y gráficas};
+\draw[fl](f)--(b);\draw[fl](b)--(c);\draw[fl](c)--(p);
+\end{tikzpicture}
+\caption{El panel usa el mismo bloc que la billetera; no hay una segunda fuente de datos.}
+\end{figure}
+
+El cálculo está en el dominio y no importa Flutter, \texttt{fl\_chart} ni Firestore. Primero filtra y después suma, así los indicadores y las gráficas siempre coinciden. Suma en céntimos para no arrastrar errores de redondeo.
+\begin{lstlisting}[title={dashboard\_data.dart (extracto)}]
+final selected = summary.movements.where(filter.accepts).toList()
+  ..sort((a, b) => a.date.compareTo(b.date));
+...
+// Sin filtro de tipo, las categorias describen en que se gasta.
+final categoryType = filter.type ?? MovementType.expense;
+\end{lstlisting}
+Me aparté de la guía en un punto: sin filtro de tipo, el gráfico circular muestra solo los egresos, porque mezclar en un mismo círculo la beca y el pasaje no dice nada.
+
+\subsection{Gráficas y decisiones de diseño}
+\begin{itemize}
+\item Categorías de mayor a menor; el porcentaje va dentro del sector solo si es al menos 8\,\%, y los demás se leen en la leyenda.
+\item Barras desde cero, dos por mes, con un margen del 25\,\% arriba y como máximo los últimos seis meses.
+\item Los colores salen del color de énfasis elegido, y cambian con el tema claro u oscuro.
+\item Con los importes ocultos tampoco se ven los ejes ni los montos de la leyenda.
+\end{itemize}
+
+\Needspace{13cm}
+\subsection{Panel con datos reales}
+Capturas del panel en el emulador, primero sin movimientos y después con datos.
+\begin{figure}[H]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/panel_vacio.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/panel_indicadores.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/panel_categorias.png}
+\caption{Estado vacío, indicadores y gráfico por categoría.}
+\end{figure}
+
+\Needspace{13cm}
+\subsection{Filtros}
+Los filtros por tipo y por fecha se combinan, y todo el panel se recalcula con lo que queda.
+\begin{figure}[H]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/filtro_egresos.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/filtro_mes.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/filtro_fechas.png}
+\caption{Solo egresos, solo este mes y el selector de fechas.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.35\textwidth]{imagenes/panel_oculto.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/panel_oscuro.png}
+\caption{Importes ocultos y modo oscuro.}
+\end{figure}
+
+\subsection{Rendimiento}
+El cálculo se guarda junto con los datos y el filtro que lo produjeron, y solo se repite si cambia alguno de los dos. Cada gráfica va dentro de un \texttt{RepaintBoundary} y la búsqueda de la billetera no reconstruye el panel. En esta sesión no medí tiempos con muchos datos; lo hago en la Sesión 9.
+
+\Needspace{6\baselineskip}
+\section{Reto 1 -- Saldo acumulado}
+\subsection{Objetivo y alcance}
+Ver cómo sube y baja el saldo en el tiempo.
+\subsection{Diseño e implementación}
+La serie se calcula en el dominio: un punto por cada día con movimientos, con el saldo al cierre. La pantalla solo la dibuja con \texttt{LineChart}.
+\begin{lstlisting}
+balance += m.isIncome ? cents : -cents;
+days[DateTime(m.date.year, m.date.month, m.date.day)] = balance;
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+La prueba usa datos conocidos y espera $-100{,}10$; $899{,}90$ y $749{,}70$. Sin datos, la gráfica muestra un mensaje.
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/panel_barras.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Las barras de tres meses.
+\item La línea del saldo acumulado.
+\item La comparación de egresos con el mes anterior (reto 2).
+\end{itemize}
+\caption{Barras, saldo acumulado y comparación.}
+\end{minipage}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\section{Reto 2 -- Comparación con el mes anterior}
+\subsection{Diseño e implementación}
+Compara los egresos de este mes con los del anterior, sin depender de los filtros. Si el mes anterior no tuvo egresos no se puede dividir, así que se avisa con un texto.
+\begin{lstlisting}
+double? get variation =>
+    previous == 0 ? null : (current - previous) / previous * 100;
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+Hay pruebas para el cálculo, para el caso de división entre cero y para el texto en pantalla. En la captura anterior se ve «7.6\,\% más que el mes anterior».
+
+\Needspace{6\baselineskip}
+\section{Reto 3 -- Exportar a CSV}
+\subsection{Diseño de la solución}
+Copia al portapapeles la categoría y el total; así no hace falta otra dependencia ni permisos. \textbf{No se exportan} títulos de movimientos, correo ni identificadores, porque pueden contener información personal. Si los importes están ocultos, el botón se desactiva.
+\subsection{Implementación}
+\begin{lstlisting}
+// Evita que una hoja de calculo ejecute el texto como formula.
+final safe = RegExp(r'^[=+\-@]').hasMatch(value) ? "'$value" : value;
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+Se prueba el formato (comas, comillas y fórmulas) y que el texto llegue al portapapeles.
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/panel_csv.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item El aviso de que el resumen se copió.
+\end{itemize}
+\caption{Exportación del resumen.}
+\end{minipage}
+\end{figure}
+\subsection{Autoevaluación de los retos}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Serie calculada en el dominio y con estado vacío & $\boxtimes$ & Prueba y figura \\
+Variación con división entre cero controlada & $\boxtimes$ & Pruebas \\
+Formato CSV probado y sin datos personales & $\boxtimes$ & Prueba \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Avance E3}
+\subsection{Guion de la demo (5 minutos)}
+\begin{tabularx}{\textwidth}{lcL}
+\toprule Parte & Tiempo & Contenido \\ \midrule
+Problema y usuario & 30 s & El estudiante no sabe en qué se le va el dinero del mes. \\
+Flujo principal & 2 min & Ingresar, registrar un egreso y ver cómo cambia el panel. \\
+Arquitectura y datos & 1 min & Capas, bloc, Firestore por usuario, reglas, clima y gráficas. \\
+Pruebas y evidencias & 45 s & Suite, capturas y reglas. \\
+Brechas y plan & 45 s & Lo que falta y en qué sesión se cierra. \\
+\bottomrule
+\end{tabularx}
+\subsection{Brechas y plan de cierre}
+\begin{tabularx}{\textwidth}{LLc}
+\toprule Brecha & Cómo se cierra & Sesión \\ \midrule
+Faltan pruebas con dependencias simuladas y de integración & mocktail e \texttt{integration\_test} & 9 \\
+No se midió el rendimiento con muchos datos & Benchmark y modo profile & 9 \\
+Las reglas no tienen prueba automática & Emulador de Firestore & 9 \\
+El paquete se firma con la clave de depuración & Keystore y AAB & 10 \\
+No hay manuales, video ni póster & Documentación de cierre & 10 \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Calcular en el dominio permite probar las cifras sin dibujar nada.
+\item Hay que filtrar antes de sumar para que todo el panel diga lo mismo.
+\item No toda gráfica sirve para cualquier dato: un círculo con ingresos y egresos mezclados confunde.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, ejecutar las comprobaciones, tomar las capturas y redactar los documentos y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar lo que entrego.
+
+\section{Referencias}
+Khoshabi, I. (2026). \emph{fl\_chart}. \url{https://pub.dev/packages/fl_chart}
+
+Bloc Library. (s. f.). \emph{Flutter bloc concepts}. \url{https://bloclibrary.dev/flutter-bloc-concepts/}
+
+Flutter Team. (2026). \emph{Material 3}. \url{https://docs.flutter.dev/ui/design/material}
+\end{document}
