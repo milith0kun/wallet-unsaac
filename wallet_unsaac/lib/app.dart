@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wallet_unsaac/features/exchange/data/er_api_exchange_repository.dart';
+import 'package:wallet_unsaac/features/exchange/domain/exchange_rate.dart';
+import 'package:wallet_unsaac/features/exchange/presentation/exchange_bloc.dart';
+import 'package:wallet_unsaac/features/weather/data/repositories/cached_weather_repository.dart';
+import 'package:wallet_unsaac/features/weather/data/repositories/open_meteo_weather_repository.dart';
+import 'package:wallet_unsaac/features/weather/domain/repositories/weather_repository.dart';
+import 'package:wallet_unsaac/features/weather/presentation/blocs/weather/weather_bloc.dart';
 import 'package:wallet_unsaac/core/config/backend_status.dart';
 import 'package:wallet_unsaac/features/auth/data/firebase_auth_repository.dart';
 import 'package:wallet_unsaac/features/auth/data/in_memory_auth_repository.dart';
@@ -29,6 +36,8 @@ class WalletApp extends StatelessWidget {
     required this.backendStatus,
     this.walletRepository,
     this.authRepository,
+    this.weatherRepository,
+    this.exchangeRepository,
   });
 
   final ThemePreferences preferences;
@@ -37,6 +46,8 @@ class WalletApp extends StatelessWidget {
   final BackendStatus backendStatus;
   final WalletRepository? walletRepository;
   final AuthRepository? authRepository;
+  final WeatherRepository? weatherRepository;
+  final ExchangeRepository? exchangeRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +66,14 @@ class WalletApp extends StatelessWidget {
               (backendStatus.isReady
                   ? FirebaseAuthRepository()
                   : InMemoryAuthRepository()),
+        ),
+        RepositoryProvider<WeatherRepository>(
+          create: (_) =>
+              weatherRepository ??
+              CachedWeatherRepository(OpenMeteoWeatherRepository()),
+        ),
+        RepositoryProvider<ExchangeRepository>(
+          create: (_) => exchangeRepository ?? ErApiExchangeRepository(),
         ),
       ],
       child: MultiBlocProvider(
@@ -77,6 +96,13 @@ class WalletApp extends StatelessWidget {
             lazy: false,
             create: (context) =>
                 MovementsBloc(context.read<WalletRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => WeatherBloc(context.read<WeatherRepository>()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                ExchangeBloc(context.read<ExchangeRepository>()),
           ),
         ],
         child: _RouterView(backendStatus: backendStatus),

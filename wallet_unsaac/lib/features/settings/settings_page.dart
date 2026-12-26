@@ -4,17 +4,20 @@ import 'package:go_router/go_router.dart';
 import 'package:wallet_unsaac/core/router/app_routes.dart';
 import 'package:wallet_unsaac/core/theme/theme_cubit.dart';
 import 'package:wallet_unsaac/core/widgets/empty_state.dart';
+import 'package:wallet_unsaac/features/secure/secure_service_card.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/cubits/privacy_cubit.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/widgets/color_seed_selector.dart';
 
 const settingsSections = {
   'apariencia': 'Apariencia',
   'privacidad': 'Privacidad',
+  'servicios': 'Servicios externos',
 };
 
 const _sectionDetails = {
   'apariencia': (Icons.palette_outlined, 'Tema claro u oscuro y color'),
   'privacidad': (Icons.lock_outline, 'Visibilidad de tus importes'),
+  'servicios': (Icons.cloud_outlined, 'Comprobar el acceso con credencial'),
 };
 
 class SettingsPage extends StatelessWidget {
@@ -54,6 +57,10 @@ class SettingsSectionPage extends StatelessWidget {
     appBar: AppBar(title: Text(settingsSections[section] ?? 'Ajustes')),
     body: switch (section) {
       'apariencia' => const _Appearance(),
+      'servicios' => ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [SecureServiceCard()],
+      ),
       'privacidad' => ListView(
         padding: const EdgeInsets.all(16),
         children: [

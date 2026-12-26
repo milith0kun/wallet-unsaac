@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wallet_unsaac/features/exchange/presentation/exchange_card.dart';
+import 'package:wallet_unsaac/features/weather/presentation/widgets/weather_card.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:wallet_unsaac/features/auth/presentation/bloc/auth_state.dart';
@@ -318,13 +320,20 @@ class _WalletContent extends StatelessWidget {
                 onCreate: () => _add(context, MovementType.expense),
               ),
           ];
+          // Van después de los movimientos; son independientes de Firestore.
+          final bottom = <Widget>[
+            const WeatherCard(),
+            const ExchangeCard(),
+            const SizedBox(height: 12),
+            BackendStatusCard(status: backendStatus),
+          ];
           return ListView.builder(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            itemCount: top.length + items.length + 1,
+            itemCount: top.length + items.length + bottom.length,
             itemBuilder: (context, index) {
               if (index < top.length) return top[index];
-              if (index == top.length + items.length) {
-                return BackendStatusCard(status: backendStatus);
+              if (index >= top.length + items.length) {
+                return bottom[index - top.length - items.length];
               }
               final item = items[index - top.length];
               if (item is DateTime) {

@@ -1,10 +1,37 @@
-# Wallet UNSAAC - Sesión 6: CRUD reactivo
+# Wallet UNSAAC - Sesión 7: APIs REST y manejo de errores
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 86 pruebas aprobadas
+- flutter test: 135 pruebas aprobadas
+
+## Servicios externos
+| Servicio | URL | Uso |
+|---|---|---|
+| Open-Meteo (CC BY 4.0) | https://api.open-meteo.com/v1/forecast | Clima de Cusco |
+| ExchangeRate-API | https://open.er-api.com/v6/latest/USD | Precio del dólar |
+| httpbin | https://httpbin.org/bearer | Servicio de prueba con credencial (no valida el valor) |
+
+| Motivo | Mensaje | Reintento automático |
+|---|---|---|
+| Sin red | Sin conexión. Revisa tu red. | Sí |
+| Tiempo agotado (8 s) | El servicio tardó demasiado en responder. | Sí |
+| 500 o más | El servicio tiene problemas. Inténtalo más tarde. | Sí |
+| 401 | La credencial falta o no es válida (401). | No |
+| 403 | La credencial no tiene permiso (403). | No |
+| 404 | No se encontró el recurso solicitado (404). | No |
+| JSON inesperado | La respuesta del servicio no es válida. | No |
+
+Se reintenta una sola vez y solo ante fallos pasajeros; después decide el usuario.
+Sin red se muestra el último clima guardado, marcado como desactualizado.
+
+Las direcciones y claves entran con `--dart-define` (`OPEN_METEO_BASE_URL`,
+`OPEN_METEO_API_KEY`, `EXCHANGE_BASE_URL`, `SERVICE_URL`, `SERVICE_TOKEN`).
+
+Servidor apagado: `flutter run --dart-define=OPEN_METEO_BASE_URL=https://host-invalido.example`.
+La tarjeta muestra el error con «Reintentar» y la billetera sigue funcionando, porque
+el clima tiene su propio bloc y repositorio.
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.
@@ -66,56 +93,3 @@ users/{uid}/transactions/{txId}. El id es el del documento.
   actuales (orden y rango por date) usan el índice automático de un campo.
 - La caché local de Firestore está activa por defecto en Android: permite leer
   sin conexión y sincroniza al volver. No sustituye a las reglas ni al índice.
-
-## Integración contra Firebase
-Requiere un emulador y la configuración real. Crea cuentas ficticias y las borra.
-
-    flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/crud_test.dart
-## Rutas (además, /trash privada: papelera)
-| Ruta | Acceso | Pantalla |
-|---|---|---|
-| /splash | público | espera de sesión |
-| /login, /register | público | acceso y registro |
-| /home, /profile, /settings | privado | pestañas (StatefulShellRoute) |
-| /settings/:section | privado | apariencia o privacidad |
-| /movement/:id | privado | detalle |
-| otra | -- | página de error |
-
-## Matriz de accesos
-| Estado | Pública | Privada | Inexistente |
-|---|---|---|---|
-| Sin sesión | permitida | redirige a /login | error |
-| Con sesión | redirige a /home | permitida | error |
-| Sesión expirada | permitida | redirige a /login y avisa | error |
-
-refreshListenable recibe GoRouterRefreshStream, que notifica en cada estado del
-AuthBloc para reevaluar el guardián. go reemplaza la ubicación, push apila una
-pantalla y pop vuelve atrás.
-
-Enlace profundo (Android): wallet://app/movement/tx-001
-
-    adb shell am start -a android.intent.action.VIEW -d wallet://app/movement/tx-001
-
-go_router: se usa 17.5.0. La guía pide 18.1.3, que requiere Flutter 3.44.
-
-## Pruebas de navegación (test/navigation_test.dart)
-1. Sin sesión, /home redirige a /login.
-2. Con sesión, /login redirige a /home.
-3. Cerrar sesión desde el perfil vuelve al login.
-4. El detalle lee el parámetro.
-5. Una ruta inexistente muestra la página de error.
-
-Los retos se prueban en test/navigation_challenges_test.dart.
-
-## CRUD y estados
-- Alta y edición con formulario validado; baja con confirmación.
-- Estados: carga, vacío, datos y error con reintento.
-- Actualización optimista con reversión si falla.
-- Búsqueda por título o categoría y filtro por tipo (en el cliente, sin índice).
-- Papelera con restauración y borrado definitivo.
-
-## Lista de D3
-- [x] CRUD por usuario y reglas verificadas
-- [x] Estados claros, formulario y confirmación
-- [x] ListView.builder con claves y saldo en el dominio
-- [x] Pruebas de bloc, widget e integración
