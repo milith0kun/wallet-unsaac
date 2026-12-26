@@ -97,12 +97,17 @@ class DashboardFilter extends Equatable {
   final DateTime? from;
   final DateTime? to;
 
+  /// Día como número (20261105). Crear un DateTime por movimiento era lo más
+  /// caro del cálculo.
+  static int dayKey(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+
   bool accepts(Movement m) {
     if (m.isDeleted) return false;
     if (type != null && m.type != type) return false;
-    final day = DateTime(m.date.year, m.date.month, m.date.day);
-    if (from != null && day.isBefore(from!)) return false;
-    if (to != null && day.isAfter(to!)) return false;
+    if (from == null && to == null) return true;
+    final day = dayKey(m.date);
+    if (from != null && day < dayKey(from!)) return false;
+    if (to != null && day > dayKey(to!)) return false;
     return true;
   }
 
@@ -140,8 +145,9 @@ abstract final class DashboardCalculator {
 
     var income = 0, expenses = 0, balance = 0;
     final categories = <String, ({int cents, int count})>{};
-    final months = <DateTime, ({int income, int expenses})>{};
-    final days = <DateTime, int>{};
+    // Claves numéricas: 202611 para el mes y 20261105 para el día.
+    final months = <int, ({int income, int expenses})>{};
+    final days = <int, int>{};
 
     // Sin filtro de tipo, las categorías describen en qué se gasta.
     final categoryType = filter.type ?? MovementType.expense;
@@ -154,9 +160,10 @@ abstract final class DashboardCalculator {
         expenses += cents;
       }
       balance += m.isIncome ? cents : -cents;
-      days[DateTime(m.date.year, m.date.month, m.date.day)] = balance;
+      final day = DashboardFilter.dayKey(m.date);
+      days[day] = balance;
 
-      final month = DateTime(m.date.year, m.date.month);
+      final month = day ~/ 100;
       final total = months[month] ?? (income: 0, expenses: 0);
       months[month] = (
         income: total.income + (m.isIncome ? cents : 0),
@@ -185,15 +192,18 @@ abstract final class DashboardCalculator {
       byMonth: [
         for (final month in months.keys.toList()..sort())
           MonthlyTotal(
-            year: month.year,
-            month: month.month,
+            year: month ~/ 100,
+            month: month % 100,
             income: months[month]!.income / 100,
             expenses: months[month]!.expenses / 100,
           ),
       ],
       balanceSeries: [
         for (final MapEntry(:key, :value) in days.entries)
-          BalancePoint(key, value / 100),
+          BalancePoint(
+            DateTime(key ~/ 10000, key ~/ 100 % 100, key % 100),
+            value / 100,
+          ),
       ],
       movementCount: selected.length,
     );

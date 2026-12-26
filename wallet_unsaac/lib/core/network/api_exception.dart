@@ -32,4 +32,15 @@ abstract final class ApiMessages {
   static const server = 'El servicio tiene problemas. Inténtalo más tarde.';
   static const invalidResponse = 'La respuesta del servicio no es válida.';
   static const unknown = 'No se pudo completar la consulta.';
+
+  static String of(ApiFailureReason reason) => switch (reason) {
+    ApiFailureReason.network => network,
+    ApiFailureReason.timeout => timeout,
+    ApiFailureReason.unauthorized => unauthorized,
+    ApiFailureReason.forbidden => forbidden,
+    ApiFailureReason.notFound => notFound,
+    ApiFailureReason.server => server,
+    ApiFailureReason.invalidResponse => invalidResponse,
+    ApiFailureReason.unknown => unknown,
+  };
 }

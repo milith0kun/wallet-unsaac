@@ -1,10 +1,10 @@
-# Wallet UNSAAC - Sesión 8: panel y gráficas
+# Wallet UNSAAC - Sesión 9: pruebas, rendimiento y seguridad
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
 ## Estado verificado
 - flutter analyze: sin observaciones
-- flutter test: 138 pruebas aprobadas
+- flutter test: 149 pruebas aprobadas
 
 ## Servicios externos
 | Servicio | URL | Uso |
@@ -39,6 +39,13 @@ indicadores, categorías, meses y saldo acumulado. La pantalla solo dibuja con
 `fl_chart`. Sin filtro de tipo, el gráfico circular muestra egresos.
 Incluye comparación de egresos con el mes anterior y exportación CSV al portapapeles
 (solo categoría y total). El guion de la demo E3 está en `docs/guion_demo.md`.
+
+## Calidad
+- 149 pruebas unitarias y de widget; integración en `integration_test/app_test.dart`.
+- Cobertura 80,7 %: [docs/cobertura.md](docs/cobertura.md)
+- [Informe de rendimiento](docs/informe_rendimiento.md)
+- [Checklist de seguridad y hallazgos](docs/seguridad.md)
+- Reglas en el emulador: `cd rules_test && npm install && npm test`
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.
