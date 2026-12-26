@@ -187,12 +187,15 @@ El flujo de GitHub Actions ejecuta \texttt{flutter analyze} y \texttt{flutter te
 \subsection{Secretos}
 El almacén, \texttt{key.properties}, \texttt{google-services.json} y \texttt{firebase\_options.dart} se cargan como secretos del repositorio en base64 y se reconstruyen durante el trabajo; no se versionan.
 \subsection{Estado}
-El archivo está escrito pero \textbf{todavía no se ha ejecutado en GitHub}, así que no doy el reto por cumplido hasta ver el resultado.
+Al subir la rama \texttt{sesion-10} el flujo se ejecutó en GitHub: el trabajo \texttt{verificar} (análisis y pruebas) terminó bien en poco más de 2 minutos. El trabajo \texttt{aab} quedó omitido porque no cargué los secretos ni activé la variable, así que en un entorno limpio todavía no se generaron el paquete ni los símbolos.
+
+\begin{center}\includegraphics[width=\textwidth]{imagenes/ci_github.png}\end{center}
+{\small \href{https://github.com/milith0kun/wallet-unsaac/actions/runs/51892666567}{Ejecución en GitHub Actions}.}
 
 \Needspace{6\baselineskip}
 \section{Reto 3 -- Entornos dev y prod}
 \subsection{Diseño e implementación}
-Dos \emph{flavors} con distinto identificador y nombre. \texttt{dev} siempre trabaja en modo local, así no puede mezclar datos con \texttt{prod}. Sin indicar nada se compila \texttt{prod}.
+Dos \emph{flavors} con distinto identificador y nombre. \texttt{dev} siempre trabaja en modo local, así no puede mezclar datos con \texttt{prod}. Sin indicar nada se compila \texttt{prod}. Las direcciones y claves de los servicios se siguen pasando con \texttt{-{}-dart-define}, así que cada entorno puede compilarse con las suyas.
 \begin{lstlisting}
 final backendStatus = appFlavor == 'dev'
     ? const BackendStatus.notConfigured()
@@ -219,7 +222,8 @@ Las dos versiones quedan instaladas a la vez en el emulador, cada una con su nom
 \begin{tabularx}{\textwidth}{Lcl}
 \toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
 Publicación controlada & $\square$ & Sin cuenta de Play \\
-Integración continua ejecutada & $\square$ & Archivo sin ejecutar \\
+Análisis y pruebas en CI & $\boxtimes$ & Ejecución en GitHub \\
+AAB y símbolos generados en CI & $\square$ & Trabajo omitido \\
 Flavors sin mezclar datos & $\boxtimes$ & Figura \\
 \bottomrule
 \end{tabularx}
