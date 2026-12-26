@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
+\begin{document}
+\begin{titlepage}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 9}\\[3mm]
+{\Large Entregable D5 -- Pruebas, rendimiento y seguridad}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 9 (14 de diciembre de 2026)\\ \hline
+Producto & Entregable D5 y tres retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-09}{\texttt{sesion-09}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/d0b12086c882cc1c1b544ce3f6908f42d50c3a90}{\texttt{d0b1208}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
+\end{titlepage}
+\tableofcontents\newpage
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lL}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 9 (14 de diciembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Entregable D5 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-09}{\texttt{sesion-09}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/d0b12086c882cc1c1b544ce3f6908f42d50c3a90}{\texttt{d0b1208}} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
+\section{Resumen del trabajo}
+En esta sesión revisé la calidad antes de publicar: agregué pruebas con dependencias simuladas, una prueba de integración del flujo principal, medí la cobertura y el rendimiento del panel y revisé reglas y secretos. Encontré dos cosas que no sabía: el cálculo del panel era lento con muchos datos (lo corregí) y la clave de Firebase sigue en el historial del repositorio (queda como hallazgo). Resolví los tres retos.
+
+El análisis no reporta problemas y pasan las 149 pruebas: las 138 anteriores, 10 nuevas y una de medición.
+
+\section{Entorno y verificaciones}
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & mocktail & 1.0.5 \\
+Dart & 3.11.1 & bloc\_test & 10.0.0 \\
+Firebase CLI & 15.11.0 & gitleaks & 8.30.1 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}. Las pruebas no usan Firebase ni internet.}
+
+\subsection{Pruebas nuevas}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Archivo & Pruebas & Qué cubre \\ \midrule
+\texttt{mocktail\_auth\_bloc\_test.dart} & 4 & Acceso, error, sesión restaurada, cierre \\
+\texttt{mocktail\_weather\_bloc\_test.dart} & 2 & Éxito y tiempo agotado \\
+\texttt{dashboard\_edge\_test.dart} & 2 & Filtro sin datos y saldo negativo \\
+\texttt{weather\_failure\_messages\_test.dart} & 2 & Mensaje de cada motivo de error \\
+\bottomrule
+\end{tabularx}
+\begin{lstlisting}[title={mocktail\_auth\_bloc\_test.dart (extracto)}]
+blocTest<AuthBloc, AuthState>(
+  'login correcto',
+  setUp: () => when(() => repository.signIn(any(), any()))
+      .thenAnswer((_) async => user),
+  build: () => AuthBloc(repository),
+  act: (bloc) => bloc.add(const AuthLoginRequested('a@unsaac.edu.pe', 'secreta1')),
+  expect: () => const [AuthLoading(), AuthAuthenticated(user)],
+  verify: (_) => verify(
+    () => repository.signIn('a@unsaac.edu.pe', 'secreta1')).called(1),
+);
+\end{lstlisting}
+
+\subsection{Prueba de integración}
+\texttt{app\_test.dart} abre la aplicación, entra con la cuenta de demostración, revisa la billetera, abre el panel y comprueba las gráficas. Corre en modo local para no depender de la red.
+\begin{lstlisting}
+flutter drive --profile --driver=test_driver/integration_test.dart
+  --target=integration_test/app_test.dart
+\end{lstlisting}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/flujo_billetera.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/flujo_panel.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/flujo_panel_barras.png}
+\caption{Recorrido de la prueba de integración en el emulador.}
+\end{figure}
+
+\subsection{Cobertura}
+\texttt{flutter test --coverage --exclude-tags benchmark}: \textbf{80,7\,\%} de las líneas (1794 de 2224).
+\begin{tabularx}{\textwidth}{Lrr@{\qquad}Lrr}
+\toprule Carpeta & Líneas & \% & Carpeta & Líneas & \% \\ \midrule
+features/secure & 29/29 & 100,0 & features/wallet & 640/850 & 75,3 \\
+features/weather & 134/146 & 91,8 & features/exchange & 49/66 & 74,2 \\
+features/dashboard & 344/383 & 89,8 & features/auth & 241/342 & 70,5 \\
+core & 241/269 & 89,6 & features/settings & 28/44 & 63,6 \\
+\bottomrule
+\end{tabularx}
+
+Lo más bajo son los repositorios que hablan con Firebase (0\,\%), que se comprueban en el emulador, y el selector de color, que no vale la pena perseguir. La cobertura indica qué líneas se ejecutaron, no que estén bien.
+
+\section{Rendimiento del panel}
+\subsection{Qué encontré}
+Al medir \texttt{DashboardCalculator.build} vi que creaba varios \texttt{DateTime} por cada movimiento, para filtrar y para agrupar. Los cambié por claves numéricas (20261105 para el día).
+\begin{lstlisting}
+static int dayKey(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+\end{lstlisting}
+\begin{tabularx}{\textwidth}{Lrr}
+\toprule Cálculo (mediana de 25, en la computadora) & Antes & Después \\ \midrule
+1 000 movimientos & 40,2 ms & 1,9 ms \\
+10 000 movimientos & 373,1 ms & 2,9 ms \\
+\bottomrule
+\end{tabularx}
+\subsection{Cuadros en el emulador}
+\texttt{perf\_test.dart} carga 5 000 movimientos, abre el panel y cambia el filtro de fechas tres veces, en modo \emph{profile}. Lo corrí con el código de la sesión 8 y con el corregido.
+\begin{lstlisting}
+flutter drive --profile --no-dds --driver=test_driver/integration_test.dart
+  --target=integration_test/perf_test.dart
+\end{lstlisting}
+\begin{tabularx}{\textwidth}{Lrr}
+\toprule Medida (87 cuadros) & Antes & Después \\ \midrule
+Construcción, promedio & 2,9 ms & 1,8 ms \\
+Construcción, percentil 90 & 11,4 ms & 3,7 ms \\
+Construcción, peor cuadro & 24,8 ms & 16,0 ms \\
+Cuadros que pasan el presupuesto (construcción) & 4 & 0 \\
+Rasterizado, promedio & 8,6 ms & 7,5 ms \\
+Rasterizado, percentil 90 & 14,1 ms & 9,6 ms \\
+Cuadros que pasan el presupuesto (rasterizado) & 8 & 2 \\
+\bottomrule
+\end{tabularx}
+
+Es una sola corrida de cada versión y en un emulador que dibuja por software, así que sirve para comparar una con otra, no como tiempo de un teléfono real. Lo que se corrigió es el cálculo, que afecta a la construcción; las diferencias de rasterizado pueden deberse en parte a la variación del emulador.
+\subsection{Vista en DevTools}
+Con \texttt{flutter run -{}-profile -t integration\_test/perf\_app.dart} abrí la app con los 5 000 movimientos y miré la pestaña \emph{Performance} mientras cambiaba los filtros.
+
+\includegraphics[width=\textwidth]{imagenes/devtools.png}
+
+{\small Cuadros del código ya corregido. Las barras celestes (construcción) son bajas; los cuadros rojos, que superan los 16 ms, se deben sobre todo al rasterizado, que en este emulador lo hace la CPU. Habría que repetirlo en un teléfono.}
+
+\section{Seguridad}
+\subsection{Checklist}
+\begin{tabularx}{\textwidth}{Ll}
+\toprule Punto & Resultado \\ \midrule
+Reglas publicadas, no en modo de prueba & Cumple \\
+Cada usuario solo accede a lo suyo & Cumple (probado) \\
+Validación de campos en las reglas & Cumple (probado) \\
+Claves de servicios con \texttt{--dart-define} & Cumple \\
+Sin tokens en registros ni capturas & Cumple \\
+\texttt{.gitignore} cubre credenciales y firma & Cumple \\
+Sin secretos en el historial & \textbf{No cumple} \\
+\bottomrule
+\end{tabularx}
+\subsection{Ofuscación}
+\begin{lstlisting}
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+\end{lstlisting}
+Los símbolos no se suben al repositorio y se guardan con cada versión para leer los errores. Ofuscar no protege los datos: de eso se encargan las reglas.
+
+\subsection{Revisión por pares}
+\textbf{Pendiente.} Falta intercambiar el repositorio con un compañero, que ejecute el análisis y las pruebas, y registrar sus observaciones aquí. Los hallazgos de la siguiente lista son de mi propia revisión.
+
+\subsection{Hallazgos priorizados}
+\begin{tabularx}{\textwidth}{clLl}
+\toprule N.º & Prioridad & Hallazgo & Estado \\ \midrule
+1 & Media & Clave de Firebase en el historial del repositorio público y en la rama \texttt{sesion-01} & Pendiente \\
+2 & Media & No se puede eliminar la cuenta desde la app (Google Play lo pide) & Pendiente \\
+3 & Media & Panel lento con muchos movimientos & Corregido \\
+4 & Baja & No está activado App Check & Pendiente \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Reto 1 -- Pruebas automáticas de las reglas}
+\subsection{Objetivo y alcance}
+Probar \texttt{firestore.rules} sin tocar producción.
+\subsection{Diseño e implementación}
+En \texttt{rules\_test} uso el emulador de Firestore y \texttt{@firebase/rules-unit-testing}. Requiere Node, Java 21 y Firebase CLI.
+\begin{lstlisting}
+cd rules_test
+npm install
+npm test
+\end{lstlisting}
+\begin{lstlisting}[title={rules.test.js (extracto)}]
+test('otro usuario no puede leerlo ni borrarlo', async () => {
+  const other = env.authenticatedContext('beto');
+  await assertFails(getDoc(ref(other)));
+  await assertFails(deleteDoc(ref(other)));
+});
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Evidencias}
+\includegraphics[width=\textwidth]{imagenes/terminal_reglas.png}
+
+{\small Resultado en consola (se filtraron los mensajes del emulador).}
+\subsection{Comparación con lo que hacía antes}
+Antes comprobaba las reglas con \texttt{rules.dart} contra el proyecto real, creando y borrando cuentas. Ahora es más rápido, no deja datos y cubre los datos inválidos uno por uno. La prueba real sigue sirviendo para confirmar que lo publicado es lo mismo.
+
+\Needspace{6\baselineskip}
+\section{Reto 2 -- Benchmark del panel}
+\subsection{Diseño e implementación}
+\texttt{dashboard\_benchmark\_test.dart} genera 1 000 y 10 000 movimientos y toma la mediana de 25 ejecuciones.
+\begin{lstlisting}
+final watch = Stopwatch()..start();
+DashboardCalculator.build(summary);
+times.add(watch.elapsedMicroseconds);
+\end{lstlisting}
+\subsection{Decisión sobre \texttt{compute}}
+No lo uso. Después de la corrección, 10 000 movimientos tardan unos 3 ms en la computadora, por debajo de los 16 ms de un cuadro; pasar la lista a otro hilo costaría más en copiarla que en calcular. En un teléfono modesto el tiempo será mayor, así que habría que volver a medir si la lista crece mucho.
+
+\Needspace{6\baselineskip}
+\section{Reto 3 -- Escaneo de secretos}
+\subsection{Implementación y resultado}
+\begin{lstlisting}
+gitleaks git . --log-opts="--all" --redact
+\end{lstlisting}
+Revisó 33 commits y dio tres avisos:
+
+\begin{tabularx}{\textwidth}{llL}
+\toprule Archivo & Commit & Valoración \\ \midrule
+\texttt{google-services.json} & b37b862 & Clave de API de Firebase \\
+\texttt{firebase\_options.dart} & b37b862 & La misma clave \\
+\texttt{integration\_test/support.dart} & 14f6e92 & Falso positivo: contraseña de las cuentas de prueba \\
+\bottomrule
+\end{tabularx}
+
+La clave de Firebase identifica al proyecto y no da acceso a los datos sin pasar por las reglas, pero el criterio del reto pide que no quede en el historial y todavía no lo cumplo. Lo que corresponde es restringirla en Google Cloud al paquete y la huella de la app, rotarla y después limpiar el historial, que obliga a reescribir las ramas publicadas.
+
+\subsection{Autoevaluación de los retos}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+Las reglas se prueban sin tocar producción & $\boxtimes$ & Consola \\
+La decisión sobre \texttt{compute} se basa en números & $\boxtimes$ & Tabla \\
+No hay secretos en el historial & $\square$ & Hallazgo 1 \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Medir antes de optimizar mostró un problema que a simple vista no se notaba con pocos datos.
+\item Las pruebas de reglas en el emulador son rápidas y no ensucian la base real.
+\item Borrar un archivo no borra su historial: las credenciales hay que cuidarlas desde el primer commit.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, ejecutar las comprobaciones, tomar las capturas y redactar los documentos y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar lo que entrego.
+
+\section{Referencias}
+Angelov, F. (2026). \emph{mocktail} (Versión 1.0.5). \url{https://pub.dev/packages/mocktail}
+
+Flutter Team. (2026). \emph{Integration testing}. \url{https://docs.flutter.dev/testing/integration-tests}
+
+Firebase. (2026). \emph{Test your Cloud Firestore security rules}. \url{https://firebase.google.com/docs/firestore/security/test-rules-emulator}
+
+Gitleaks. (2026). \emph{gitleaks}. \url{https://github.com/gitleaks/gitleaks}
+
+OWASP Foundation. (2026). \emph{MASVS}. \url{https://mas.owasp.org/MASVS/}
+\end{document}
