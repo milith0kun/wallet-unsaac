@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern,graphicx,xcolor,geometry,titlesec,listings,hyperref}
+\usepackage{booktabs,tabularx,float,amssymb,needspace,tikz,caption,enumitem,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\geometry{margin=2.2cm}
+\definecolor{unsaacred}{RGB}{122,31,43}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=unsaacred}
+\titleformat{\section}{\large\bfseries\color{unsaacred}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\emergencystretch=2em
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,rulecolor=\color{black!30},
+ columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+ literate={Ú}{{{\'U}}}1 {É}{{{\'E}}}1 {Á}{{{\'A}}}1 {…}{{{...}}}1 {¿}{{{?`}}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {•}{{$\bullet$}}1}
+\tikzset{caja/.style={draw=unsaacred,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=8mm,fill=unsaacred!4},
+ ext/.style={caja,fill=black!8,draw=black!55},
+ fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+ et/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\shot}[2][0.29]{\includegraphics[height=0.29\textheight,width=#1\textwidth,keepaspectratio]{imagenes/#2.png}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\raggedbottom
+\usepackage{array,colortbl}
+\definecolor{unsaacdark}{RGB}{85,22,32}
+\definecolor{unsaacbeige}{RGB}{242,230,216}
+\definecolor{unsaacline}{RGB}{214,190,160}
+\begin{document}
+\begin{titlepage}
+\centering\sffamily
+{\color{unsaacred}\bfseries
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO\\[2mm]
+\footnotesize FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA\\[2mm]
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS\par}
+\vspace{4mm}
+\makebox[0.68\textwidth]{\includegraphics[height=2.4cm]{imagenes/portada_unsaac.png}\hfill\includegraphics[height=2.4cm]{imagenes/portada_escuela.jpg}}\par
+\vfill
+{\color{unsaacdark}\bfseries
+{\LARGE DESARROLLO DE SOFTWARE II}\\[3mm]
+Código IF616BIN --- Semestre Académico 2026-II\\[10mm]
+{\large INFORME --- SESIÓN 7}\\[3mm]
+{\Large APIs REST y manejo de errores}\\[3mm]
+{\Large Wallet UNSAAC}\par}
+\vspace{7mm}
+{\color{black!60}\itshape Segunda Unidad Didáctica: integración con servicios web y APIs\par}
+\vfill
+{\small\renewcommand{\arraystretch}{1.5}\arrayrulecolor{unsaacline}
+\begin{tabular}{|>{\columncolor{unsaacbeige}\leavevmode\color{unsaacred}\bfseries}p{0.27\textwidth}|p{0.63\textwidth}|}
+\hline
+Estudiante & Edmil Jampier Saire Bustamante\\ \hline
+Código de estudiante & 174449\\ \hline
+Asignatura & Desarrollo de Software II (IF616BIN)\\ \hline
+Unidad / Sesión & Unidad II -- Sesión 7 (30 de noviembre de 2026)\\ \hline
+Producto & Base del entregable D4 y tres retos\\ \hline
+Modalidad & Individual\\ \hline
+Docente & Mtro. Ing. Yover Collantes Valer\\ \hline
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac}\\ \hline
+Rama y commit & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-07}{\texttt{sesion-07}} \quad \href{https://github.com/milith0kun/wallet-unsaac/commit/1ccb057edd61cfe8bbd3ba59fd700878a6cf0541}{\texttt{1ccb057}}\\ \hline
+\end{tabular}\par}
+\vfill
+{\color{black!60}\itshape Escuela Profesional de Ingeniería Informática y de Sistemas\\
+Semestre Académico 2026-II · Cusco, Perú\par}
+\end{titlepage}
+\tableofcontents\newpage
+\section{Datos generales}
+\begin{tabularx}{\textwidth}{lL}
+\toprule Campo & Información \\ \midrule
+Nombre & Edmil Jampier Saire Bustamante \\
+Código & 174449 \\
+Escuela & Ingeniería Informática y de Sistemas \\
+Asignatura & Desarrollo de Software II (IF616BIN) \\
+Unidad / sesión & Unidad II -- Sesión 7 (30 de noviembre de 2026) \\
+Docente & Mtro. Ing. Yover Collantes Valer \\
+Producto & Base del entregable D4 y tres retos \\
+Repositorio & \url{https://github.com/milith0kun/wallet-unsaac} \\
+Rama & \href{https://github.com/milith0kun/wallet-unsaac/tree/sesion-07}{\texttt{sesion-07}} \\
+Commit del código & \href{https://github.com/milith0kun/wallet-unsaac/commit/1ccb057edd61cfe8bbd3ba59fd700878a6cf0541}{\texttt{1ccb057}} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent El código de esta entrega es el de la rama y el commit indicados. El repositorio no incluye mi configuración de Firebase; para conectarlo hay que ejecutar \texttt{flutterfire configure}.
+
+\section{Resumen del trabajo}
+En esta sesión conecté la billetera con un servicio externo. La tarjeta del clima consulta Open-Meteo, convierte el JSON en un objeto \texttt{Weather} y muestra cada situación: sin consultar, cargando, con datos o con error y botón para reintentar. El clima va aparte de Firestore: si el servicio falla, el saldo y los movimientos siguen funcionando. Resolví los tres retos: un segundo servicio (tipo de cambio), la caché de la última respuesta y un servicio que pide credencial.
+
+El análisis no reporta problemas, pasan las 135 pruebas y dos recorridos en el emulador contra Firebase y los servicios reales: \texttt{weather\_test.dart} y \texttt{offline\_server\_test.dart}. Las pantallas son del emulador; las toma la prueba automática y no incluyen la barra de estado de Android.
+
+\section{Entorno y verificaciones}
+\begin{tabularx}{\textwidth}{lL@{\qquad}lL}
+\toprule Herramienta & Versión & Herramienta & Versión \\ \midrule
+Flutter & 3.41.4 & http & 1.6.0 \\
+Dart & 3.11.1 & flutter\_bloc & 9.1.1 \\
+cloud\_firestore & 7.1.0 & shared\_preferences & 2.5 \\
+\bottomrule
+\end{tabularx}
+\subsection{Análisis estático y pruebas}
+\includegraphics[width=\textwidth]{imagenes/terminal_analyze.png}
+
+\includegraphics[width=\textwidth]{imagenes/terminal_test.png}
+
+{\small Consola después de ejecutar \texttt{flutter analyze} y \texttt{flutter test}. Las pruebas unitarias no usan internet ni Firebase.}
+
+\subsection{Arquitectura}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[caja,text width=2.6cm](c) at (0,0) {WeatherCard};
+\node[caja,text width=2.6cm](b) at (3.9,0) {WeatherBloc};
+\node[caja,text width=3.2cm](k) at (8,0) {Repositorio con caché};
+\node[caja,text width=3.2cm](r) at (8,-1.7) {Repositorio de Open-Meteo};
+\node[caja,text width=2.6cm](h) at (3.9,-1.7) {ApiClient};
+\node[ext](o) at (0,-1.7) {Open-Meteo};
+\draw[fl](c)--(b);\draw[fl](b)--(k);\draw[fl](k)--(r);\draw[fl](r)--(h);\draw[fl](h)--(o);
+\end{tikzpicture}
+\caption{La pantalla no conoce HTTP ni JSON. El manejo de errores está en un solo lugar, \texttt{ApiClient}, que usan los tres servicios.}
+\end{figure}
+
+\subsection{Errores, mensajes y reintentos}
+\begin{tabularx}{\textwidth}{lLc}
+\toprule Motivo & Mensaje & Reintento automático \\ \midrule
+Sin red & Sin conexión. Revisa tu red. & Sí \\
+Tiempo agotado (8 s) & El servicio tardó demasiado en responder. & Sí \\
+500 o más & El servicio tiene problemas. Inténtalo más tarde. & Sí \\
+401 & La credencial falta o no es válida (401). & No \\
+403 & La credencial no tiene permiso (403). & No \\
+404 & No se encontró el recurso solicitado (404). & No \\
+JSON inesperado & La respuesta del servicio no es válida. & No \\
+\bottomrule
+\end{tabularx}
+
+Solo se reintenta una vez y solo ante fallos pasajeros; después decide el usuario con «Reintentar». Repetir una petición con credencial mala no la arregla.
+
+\subsection{Implementación}
+\begin{lstlisting}[title={api\_client.dart (extracto)}]
+for (var attempt = 0; ; attempt++) {
+  try {
+    return await _get(uri, token);
+  } on ApiException catch (error) {
+    if (!error.reason.isTransient || attempt >= retries) rethrow;
+    await Future<void>.delayed(retryDelay);
+  }
+}
+\end{lstlisting}
+\begin{lstlisting}[title={open\_meteo\_weather\_repository.dart: la Uri de la consulta}]
+Uri get uri => Uri.parse(baseUrl).replace(
+  path: '/v1/forecast',
+  queryParameters: {
+    'latitude': '${ApiConfig.cuscoLatitude}',
+    'longitude': '${ApiConfig.cuscoLongitude}',
+    'current': 'temperature_2m,weather_code,wind_speed_10m',
+    'timezone': 'America/Lima',
+  },
+);
+\end{lstlisting}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.315\textwidth]{imagenes/clima_inicial.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/clima_sin_red.png}\hfill\includegraphics[width=0.315\textwidth]{imagenes/clima_listo.png}
+\caption{Antes de consultar, sin red y después de reintentar con la red encendida. El corte se hizo apagando el wifi y los datos del emulador.}
+\end{figure}
+
+\subsection{Servidor apagado}
+Compilé la aplicación con una dirección que no existe:
+\begin{lstlisting}
+flutter run --dart-define=OPEN_METEO_BASE_URL=https://host-invalido.example
+\end{lstlisting}
+La tarjeta muestra el error y el botón, pero el saldo y los movimientos siguen ahí. Esto pasa porque el clima tiene su propio bloc y su propio repositorio; Firestore no depende de él.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.35\textwidth]{imagenes/servidor_apagado.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/servidor_apagado_crud.png}
+\caption{Error del clima y billetera operativa con el servidor apagado.}
+\end{figure}
+
+\subsection{Configuración con \texttt{--dart-define}}
+Open-Meteo no pide clave. Aun así, las direcciones y las claves se leen con \texttt{String.fromEnvironment} en \texttt{api\_config.dart}: \texttt{OPEN\_METEO\_BASE\_URL}, \texttt{OPEN\_METEO\_API\_KEY}, \texttt{EXCHANGE\_BASE\_URL}, \texttt{SERVICE\_URL} y \texttt{SERVICE\_TOKEN}. Ninguna clave está escrita en el código.
+
+\Needspace{6\baselineskip}
+\section{Reto 1 -- Segunda fuente REST}
+\subsection{Objetivo y alcance}
+Agregar otra API sin afectar el clima ni los movimientos.
+\subsection{Diseño de la solución}
+Elegí el tipo de cambio de \texttt{open.er-api.com}: no pide clave y en una billetera sirve saber cuánto es el saldo en dólares. Tiene su entidad, contrato, mapper, repositorio, bloc y tarjeta. El servicio pide citar la fuente, así que la tarjeta dice «Rates By Exchange Rate API».
+\subsection{Implementación}
+\begin{lstlisting}[title={er\_api\_exchange\_repository.dart (extracto)}]
+final rates = json['rates'];
+final pen = rates is Map<String, dynamic> ? rates['PEN'] : null;
+final updated = json['time_last_update_unix'];
+if (json['result'] != 'success' || pen is! num || pen <= 0 || updated is! int) {
+  throw const ApiException(
+    ApiFailureReason.invalidResponse, ApiMessages.invalidResponse);
+}
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+\texttt{exchange\_test.dart} usa \texttt{MockClient}: respuesta correcta, respuesta sin el valor en soles, error 500 y los estados del bloc.
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/dolar.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item El precio del dólar del día en soles.
+\item El saldo de la billetera convertido a dólares.
+\item La fecha del dato y la fuente.
+\end{itemize}
+\caption{Segunda fuente, junto al clima.}
+\end{minipage}
+\end{figure}
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+La segunda fuente no rompe la primera ni el CRUD & $\boxtimes$ & Figuras y pruebas \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Reto 2 -- Caché de la última respuesta}
+\subsection{Objetivo y alcance}
+Si no hay red, mostrar el último clima conocido dejando claro que es antiguo.
+\subsection{Diseño de la solución}
+\texttt{CachedWeatherRepository} envuelve al repositorio real: cuando la consulta funciona guarda la respuesta en \texttt{SharedPreferences}; cuando falla por red, tiempo o error del servidor, devuelve la guardada con su hora. Un 401 o una respuesta inválida no se tapan con datos viejos. La clave del servicio no se guarda, porque \texttt{SharedPreferences} es un archivo sin cifrar.
+\subsection{Implementación}
+\begin{lstlisting}
+} on WeatherException catch (error) {
+  if (!error.reason.isTransient) rethrow;
+  final last = await _load();
+  if (last == null) rethrow;
+  return last;
+}
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+\texttt{weather\_cache\_test.dart} cubre: sin red con caché, sin red sin caché, un 401 y que no se guarden credenciales.
+\begin{figure}[!htbp]
+\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=\linewidth]{imagenes/clima_cache.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Qué se ve en la captura}
+\begin{itemize}
+\item Con la red apagada se pidió actualizar.
+\item Se muestra el dato guardado con la marca «Desactualizado» y su hora.
+\item El botón pasa a decir «Reintentar».
+\end{itemize}
+\caption{Clima tomado de la caché.}
+\end{minipage}
+\end{figure}
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+El usuario distingue dato actual de dato en caché & $\boxtimes$ & Figura y prueba \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Reto 3 -- Servicio autenticado}
+\subsection{Objetivo y alcance}
+Enviar una credencial sin escribirla en el código y explicar los errores 401 y 403.
+\subsection{Diseño de la solución}
+En Ajustes, «Servicios externos», hay una comprobación que envía \texttt{Authorization: Bearer}. Usé \texttt{httpbin.org/bearer}, un servicio de prueba: exige la cabecera pero \textbf{no valida el valor}, así que demuestra el envío y el 401, no un control de acceso real. El 403 lo comprobé con \texttt{MockClient}.
+\subsection{Implementación}
+\begin{lstlisting}
+flutter run --dart-define=SERVICE_TOKEN=mi-token
+
+headers: {
+  'Accept': 'application/json',
+  if (token.isNotEmpty) 'Authorization': 'Bearer $token',
+},
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\subsection{Pruebas y evidencias}
+\texttt{secure\_service\_test.dart} revisa la cabecera enviada, que la credencial no aparezca en pantalla y los mensajes de 401 y 403.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.35\textwidth]{imagenes/servicio_aceptado.png}\hspace{0.06\textwidth}\includegraphics[width=0.35\textwidth]{imagenes/servicio_401.png}
+\caption{Con credencial y compilada sin ella (401).}
+\end{figure}
+\subsection{Restringir y rotar la clave}
+Una clave real se limita en el panel del proveedor a las operaciones y aplicaciones que la necesitan, se le pone vencimiento y, si se filtra, se revoca y se genera otra. Como \texttt{--dart-define} deja el valor dentro del paquete, una clave sensible debería quedarse en un servidor propio y no en la aplicación.
+\subsection{Autoevaluación}
+\begin{tabularx}{\textwidth}{Lcl}
+\toprule Criterio de aceptación & Cumple & Evidencia \\ \midrule
+La clave no está en el repositorio & $\boxtimes$ & \texttt{api\_config.dart} \\
+El error de credencial es claro & $\boxtimes$ & Figura y pruebas \\
+\bottomrule
+\end{tabularx}
+
+\Needspace{6\baselineskip}
+\section{Conclusiones y aprendizajes}
+\begin{enumerate}
+\item Separar los motivos de error permite decidir cuándo vale la pena reintentar.
+\item Un servicio externo no debe poder bloquear lo principal de la aplicación.
+\item Con \texttt{MockClient} se prueban errores que sería difícil provocar contra el servicio real.
+\end{enumerate}
+
+\section{Declaración de originalidad y uso de herramientas de IA}
+Usé un asistente de inteligencia artificial (Claude, de Anthropic) para generar el código del taller y de los retos y las pruebas, ejecutar las comprobaciones, tomar las capturas y redactar los documentos y este informe, a partir de la guía de la sesión. Me corresponde revisar y poder explicar lo que entrego.
+
+\section{Referencias}
+Dart Team. (2026). \emph{http} (Versión 1.6.0). \url{https://pub.dev/packages/http}
+
+Flutter Team. (2026). \emph{Fetch data from the internet}. \url{https://docs.flutter.dev/cookbook/networking/fetch-data}
+
+Open-Meteo. (2026). \emph{Documentation}. \url{https://open-meteo.com/en/docs}
+
+ExchangeRate-API. (2026). \emph{Open access endpoint}. \url{https://www.exchangerate-api.com/docs/free}
+\end{document}
