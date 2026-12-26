@@ -27,6 +27,7 @@ flutter run
 | 7 (base D4) | rama `sesion-07`, etiqueta `sesion-07` | `informes/sesion-7/Base_D4_Saire_Edmil_IF616BIN.pdf` |
 | 8 (D4) | rama `sesion-08`, etiqueta `sesion-08` | `informes/sesion-8/D4_Saire_Edmil_IF616BIN.pdf` |
 | 9 (D5) | rama `sesion-09`, etiqueta `sesion-09` | `informes/sesion-9/D5_Saire_Edmil_IF616BIN.pdf` |
+| 10 (E4) | rama `sesion-10`, etiqueta `sesion-10` | `informes/sesion-10/E4_Saire_Edmil_IF616BIN.pdf` |
 
 La documentación vigente (autenticación, configuración de Firebase y pruebas) está en [`wallet_unsaac/README.md`](wallet_unsaac/README.md).
-`google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local (`estudiante@unsaac.edu.pe` / `wallet123`). `wallet_unsaac.apk` corresponde a la Sesión 9.
+`google-services.json` no se versiona y `lib/firebase_options.dart` es una plantilla: sin ellos la app compila y funciona en modo local (`estudiante@unsaac.edu.pe` / `wallet123`). `wallet_unsaac.apk` corresponde a la Sesión 10.
