@@ -1,4 +1,4 @@
-# Wallet UNSAAC - Sesión 9: pruebas, rendimiento y seguridad
+# Wallet UNSAAC - Sesión 10: publicación y cierre
 
 Desarrollo de Software II (IF616BIN), UNSAAC, 2026-II.
 
@@ -46,6 +46,18 @@ Incluye comparación de egresos con el mes anterior y exportación CSV al portap
 - [Informe de rendimiento](docs/informe_rendimiento.md)
 - [Checklist de seguridad y hallazgos](docs/seguridad.md)
 - Reglas en el emulador: `cd rules_test && npm install && npm test`
+
+## Publicación
+    flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+
+La firma se lee de `android/key.properties` (ver `key.properties.example`).
+Entornos: `flutter run --flavor dev` (modo local) y `flutter run` (prod).
+
+- [Publicación en Play](docs/publicacion.md) y [checklist](docs/checklist_publicacion.md)
+- [Manual de usuario](docs/manual_usuario.md) y [manual técnico](docs/manual_tecnico.md)
+- [Guion del video](docs/guion_video.md) y [póster](docs/poster.pdf)
+
+Pendiente: cuenta de Play Console, pista interna, video y revisión por pares.
 
 ## Puesta en marcha
 Probado con Flutter 3.41.4.

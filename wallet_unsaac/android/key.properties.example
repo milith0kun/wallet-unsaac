@@ -1,0 +1,6 @@
+# Copiar a android/key.properties (no se versiona) y completar.
+storePassword=CAMBIAR
+keyPassword=CAMBIAR
+keyAlias=wallet
+# Relativa a android/app/
+storeFile=../keystore/wallet-unsaac.jks

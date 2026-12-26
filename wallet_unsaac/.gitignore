@@ -51,3 +51,7 @@ key.properties
 *.jks
 *.keystore
 serviceAccountKey.json
+
+# Almacén de claves
+android/keystore/
+android/key.properties
